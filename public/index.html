@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="COCPEH — Collectif pour la Coopération, l'Éducation et le Progrès d'Haïti. ONG internationale œuvrant pour le développement durable d'Haïti." />
+  <meta name="keywords" content="COCPEH, ONG Haiti, développement humanitaire, aide Haïti, organisation internationale" />
+  <meta property="og:title" content="COCPEH — ONG Internationale pour Haïti" />
+  <meta property="og:description" content="12 500+ bénéficiaires. 24 projets actifs. Un avenir meilleur pour Haïti." />
+  <meta property="og:type" content="website" />
+  <title>COCPEH — ONG Internationale pour le Développement d'Haïti</title>
+  <link rel="stylesheet" href="/css/design-system.css" />
+  <link rel="stylesheet" href="/css/home.css" />
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Navigation principale">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="/" class="navbar-brand" aria-label="COCPEH - Accueil">
+        <div class="navbar-logo">C</div>
+        <div>
+          <div class="navbar-name">COCPEH</div>
+          <div class="navbar-tagline">ONG Internationale</div>
+        </div>
+      </a>
+
+      <ul class="navbar-nav">
+        <li><a href="/" class="nav-link active" data-i18n="nav.home">Accueil</a></li>
+        <li><a href="/pages/about.html" class="nav-link" data-i18n="nav.about">À Propos</a></li>
+        <li><a href="/pages/impact.html" class="nav-link" data-i18n="nav.impact">Impact</a></li>
+        <li><a href="/pages/projects.html" class="nav-link" data-i18n="nav.projects">Projets</a></li>
+        <li><a href="/pages/get-involved.html" class="nav-link" data-i18n="nav.involved">S'Impliquer</a></li>
+        <li><a href="/pages/news.html" class="nav-link" data-i18n="nav.news">Actualités</a></li>
+        <li><a href="/pages/contact.html" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+
+      <div class="navbar-actions">
+        <div class="lang-switcher" role="group" aria-label="Sélecteur de langue">
+          <button class="lang-btn active" onclick="setLang('fr')" aria-label="Français">FR</button>
+          <button class="lang-btn" onclick="setLang('en')" aria-label="English">EN</button>
+          <button class="lang-btn" onclick="setLang('ht')" aria-label="Kreyòl">HT</button>
+        </div>
+        <a href="/pages/donate.html" class="btn btn-primary btn-sm" data-i18n="nav.donate">
+          <i class="ph ph-heart"></i> Faire un Don
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu mobile" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true">
+  <a href="/" class="mobile-nav-link">Accueil</a>
+  <a href="/pages/about.html" class="mobile-nav-link">À Propos</a>
+  <a href="/pages/impact.html" class="mobile-nav-link">Impact</a>
+  <a href="/pages/projects.html" class="mobile-nav-link">Projets</a>
+  <a href="/pages/get-involved.html" class="mobile-nav-link">S'Impliquer</a>
+  <a href="/pages/news.html" class="mobile-nav-link">Actualités</a>
+  <a href="/pages/contact.html" class="mobile-nav-link">Contact</a>
+  <a href="/pages/donate.html" class="btn btn-primary mt-xl">❤️ Faire un Don</a>
+</div>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero" id="hero" aria-label="Section principale">
+  <div class="hero-bg" id="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <!-- Floating elements -->
+  <div class="hero-float hero-float-1" aria-hidden="true"></div>
+  <div class="hero-float hero-float-2" aria-hidden="true"></div>
+
+  <div class="container hero-content">
+    <div class="hero-label animate-up" style="animation-delay:0.1s">
+      <i class="ph ph-globe-hemisphere-west"></i>
+      <span data-i18n="hero.label">ONG Internationale · Haïti</span>
+    </div>
+
+    <h1 class="hero-title animate-up" style="animation-delay:0.2s" data-i18n="hero.title">
+      Bâtir un <span class="gradient-text">Haïti</span><br>Meilleur Ensemble
+    </h1>
+
+    <p class="hero-subtitle animate-up" style="animation-delay:0.3s" data-i18n="hero.subtitle">
+      COCPEH unit les communautés, les ressources et la solidarité internationale pour créer un changement durable et transformateur en Haïti.
+    </p>
+
+    <div class="hero-actions animate-up" style="animation-delay:0.4s">
+      <a href="/pages/donate.html" class="btn btn-primary btn-lg" id="hero-donate-btn">
+        <i class="ph ph-heart-straight"></i>
+        <span data-i18n="hero.cta1">Faire un Don</span>
+      </a>
+      <a href="/pages/get-involved.html" class="btn btn-secondary btn-lg">
+        <i class="ph ph-handshake"></i>
+        <span data-i18n="hero.cta2">Nous Rejoindre</span>
+      </a>
+      <a href="/pages/impact.html" class="hero-learn-more">
+        <i class="ph ph-arrow-down"></i>
+        <span data-i18n="hero.cta3">Découvrir Notre Impact</span>
+      </a>
+    </div>
+
+    <!-- Trust badges -->
+    <div class="hero-badges animate-up" style="animation-delay:0.5s">
+      <div class="hero-badge">
+        <i class="ph ph-shield-check"></i>
+        <span>Don sécurisé HTTPS</span>
+      </div>
+      <div class="hero-badge">
+        <i class="ph ph-certificate"></i>
+        <span>ONG certifiée</span>
+      </div>
+      <div class="hero-badge">
+        <i class="ph ph-eye"></i>
+        <span>Transparence totale</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator" aria-hidden="true">
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ===== STATS STRIP ===== -->
+<section class="stats-section" id="stats" aria-label="Statistiques d'impact">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card" data-reveal data-reveal-delay="1">
+        <span class="stat-number" data-target="12500" data-suffix="+">0</span>
+        <div class="stat-label" data-i18n="stats.beneficiaries">Bénéficiaires</div>
+      </div>
+      <div class="stat-card" data-reveal data-reveal-delay="2">
+        <span class="stat-number" data-target="24" data-suffix="">0</span>
+        <div class="stat-label" data-i18n="stats.projects">Projets Actifs</div>
+      </div>
+      <div class="stat-card" data-reveal data-reveal-delay="3">
+        <span class="stat-number" data-target="12" data-suffix=" ans">0</span>
+        <div class="stat-label" data-i18n="stats.years">Années d'Impact</div>
+      </div>
+      <div class="stat-card" data-reveal data-reveal-delay="4">
+        <span class="stat-number" data-target="350" data-suffix="+">0</span>
+        <div class="stat-label" data-i18n="stats.volunteers">Volontaires</div>
+      </div>
+      <div class="stat-card" data-reveal data-reveal-delay="5">
+        <span class="stat-number" data-target="18" data-suffix="">0</span>
+        <div class="stat-label" data-i18n="stats.partners">Partenaires</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MISSION SECTION ===== -->
+<section class="section mission-section" id="mission" data-reveal>
+  <div class="container">
+    <div class="grid-2" style="align-items:center; gap:64px">
+      <div>
+        <span class="section-label" data-i18n="mission.label">Notre Mission</span>
+        <h2 class="section-title" data-i18n="mission.title">Changer des Vies, Transformer des Communautés</h2>
+        <p data-i18n="mission.p1">COCPEH — <strong>Collectif pour la Coopération, l'Éducation et le Progrès d'Haïti</strong> — est une organisation non gouvernementale dédiée au développement durable humain, social et économique d'Haïti.</p>
+        <p data-i18n="mission.p2">Depuis plus de 12 ans, nous travaillons main dans la main avec les communautés locales, les institutions internationales et le secteur privé pour créer des solutions durables aux défis complexes que traverse Haïti.</p>
+        <div class="mission-pillars">
+          <div class="pillar">
+            <div class="pillar-icon" style="background:rgba(200,150,62,0.1)">
+              <i class="ph ph-graduation-cap" style="color:var(--accent)"></i>
+            </div>
+            <div>
+              <h4 data-i18n="mission.pillar1">Éducation</h4>
+              <p data-i18n="mission.pillar1desc">Accès à une éducation de qualité pour tous</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon" style="background:rgba(0,180,216,0.1)">
+              <i class="ph ph-heart" style="color:var(--teal)"></i>
+            </div>
+            <div>
+              <h4 data-i18n="mission.pillar2">Santé</h4>
+              <p data-i18n="mission.pillar2desc">Soins accessibles à toutes les communautés</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon" style="background:rgba(46,196,182,0.1)">
+              <i class="ph ph-tree" style="color:var(--success)"></i>
+            </div>
+            <div>
+              <h4 data-i18n="mission.pillar3">Développement Durable</h4>
+              <p data-i18n="mission.pillar3desc">Impact à long terme pour les générations futures</p>
+            </div>
+          </div>
+        </div>
+        <a href="/pages/about.html" class="btn btn-outline mt-lg" data-i18n="mission.cta">Découvrir notre histoire</a>
+      </div>
+      <div class="mission-visual">
+        <div class="mission-img-container animate-float">
+          <img src="/images/mission.jpg" alt="Équipe COCPEH sur le terrain" loading="lazy"
+            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22 viewBox=%220 0 600 400%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%230A2342%22/%3E%3Ctext x=%22300%22 y=%22200%22 text-anchor=%22middle%22 fill=%22%23C8963E%22 font-size=%2226%22 font-family=%22sans-serif%22%3ECOCPEH%20en%20Action%3C/text%3E%3C/svg%3E'" />
+          <div class="mission-badge-float">
+            <i class="ph ph-star-four"></i>
+            <span>ONG Certifiée</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== IMPACT PREVIEW ===== -->
+<section class="section section--ivory" id="impact-preview" aria-label="Aperçu de l'impact">
+  <div class="container">
+    <div class="text-center mb-xl">
+      <span class="section-label">Notre Impact 2023</span>
+      <h2 class="section-title centered" data-reveal>Des Résultats Concrets et Mesurables</h2>
+      <p class="section-subtitle centered" data-reveal>Chaque dollar donné est tracé, chaque projet est évalué. Voici quelques réalisations concrètes de l'année passée.</p>
+    </div>
+    <div class="impact-cards grid-3">
+      <div class="impact-card card" data-reveal data-reveal-delay="1">
+        <div class="impact-card-header" style="background: linear-gradient(135deg,#0A2342,#1a3a5c)">
+          <i class="ph ph-graduation-cap"></i>
+          <div class="impact-number">3</div>
+        </div>
+        <div class="impact-card-body">
+          <h3>Écoles Construites</h3>
+          <p>450 élèves supplémentaires ont maintenant accès à une éducation de qualité grâce à nos nouvelles infrastructures.</p>
+          <div class="progress-bar mt-md">
+            <div class="progress-fill" style="width:75%" data-width="75"></div>
+          </div>
+          <span class="text-sm text-accent font-bold mt-sm" style="display:block">75% de l'objectif annuel atteint</span>
+        </div>
+      </div>
+      <div class="impact-card card" data-reveal data-reveal-delay="2">
+        <div class="impact-card-header" style="background: linear-gradient(135deg,#00B4D8,#2EC4B6)">
+          <i class="ph ph-drop"></i>
+          <div class="impact-number">12</div>
+        </div>
+        <div class="impact-card-body">
+          <h3>Puits Artésiens</h3>
+          <p>3 500 personnes ont désormais accès à l'eau potable propre grâce à nos forages dans l'Artibonite.</p>
+          <div class="progress-bar mt-md">
+            <div class="progress-fill" style="width:90%" data-width="90"></div>
+          </div>
+          <span class="text-sm text-accent font-bold mt-sm" style="display:block">90% de l'objectif annuel atteint</span>
+        </div>
+      </div>
+      <div class="impact-card card" data-reveal data-reveal-delay="3">
+        <div class="impact-card-header" style="background: linear-gradient(135deg,#C8963E,#e0b060)">
+          <i class="ph ph-first-aid-kit"></i>
+          <div class="impact-number">8</div>
+        </div>
+        <div class="impact-card-body">
+          <h3>Communes Médicales</h3>
+          <p>Une clinique mobile itinérante dessert 8 communes réculées, offrant soins primaires et prévention.</p>
+          <div class="progress-bar mt-md">
+            <div class="progress-fill" style="width:60%" data-width="60"></div>
+          </div>
+          <span class="text-sm text-accent font-bold mt-sm" style="display:block">60% de l'objectif annuel atteint</span>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-xl">
+      <a href="/pages/impact.html" class="btn btn-primary">
+        <i class="ph ph-chart-bar"></i> Voir tout l'impact
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS MAP PREVIEW ===== -->
+<section class="section" id="projects-preview" aria-label="Carte des projets">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;gap:64px">
+      <div data-reveal>
+        <span class="section-label">Nos Programmes</span>
+        <h2 class="section-title">8 Projets Actifs Partout en Haïti</h2>
+        <p>De l'éducation à la santé, de l'agriculture au logement — nos programmes couvrent tous les départements d'Haïti pour un impact maximal.</p>
+        <div class="project-themes mt-lg">
+          <div class="theme-tag"><i class="ph ph-graduation-cap"></i> Éducation</div>
+          <div class="theme-tag"><i class="ph ph-drop"></i> Eau & Santé</div>
+          <div class="theme-tag"><i class="ph ph-plant"></i> Agriculture</div>
+          <div class="theme-tag"><i class="ph ph-house"></i> Logement</div>
+          <div class="theme-tag"><i class="ph ph-soccer-ball"></i> Jeunesse</div>
+          <div class="theme-tag"><i class="ph ph-currency-dollar"></i> Micro-finance</div>
+        </div>
+        <a href="/pages/projects.html" class="btn btn-teal mt-xl">
+          <i class="ph ph-map-pin"></i> Voir tous les projets
+        </a>
+      </div>
+      <div class="map-preview-container" data-reveal data-reveal-delay="2">
+        <div id="preview-map"></div>
+        <div class="map-legend">
+          <div class="legend-item"><span class="legend-dot active"></span> Actif</div>
+          <div class="legend-item"><span class="legend-dot completed"></span> Complété</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section section--dark testimonials-section" id="testimonials" aria-label="Témoignages">
+  <div class="container">
+    <div class="text-center mb-xl">
+      <span class="section-label">Témoignages</span>
+      <h2 class="section-title centered text-white" data-reveal>Des Vies Transformées</h2>
+    </div>
+    <div class="testimonials-carousel" id="testimonials-carousel">
+      <div class="testimonials-track" id="testimonials-track">
+        <div class="testimonial-card card-glass">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Grâce à COCPEH, ma fille peut maintenant aller à l'école. C'est un miracle pour notre famille. Merci du fond du cœur."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:var(--accent)">M</div>
+            <div>
+              <strong>Marie-Claire Desroches</strong>
+              <span>Mère bénéficiaire, Cap-Haïtien</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card card-glass">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The COCPEH team built a well in our community. For the first time, our children don't have to walk 2 hours for clean water."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:var(--teal)">J</div>
+            <div>
+              <strong>Jean-Robert Pierre</strong>
+              <span>Communauté rurale, Artibonite</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card card-glass">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"COCPEH ban nou fòmasyon agrikòl ki chanje lavi nou. Kounye a, nou kapab bay fanmi nou manje ak travay nou."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:var(--success)">T</div>
+            <div>
+              <strong>Tifannie Joseph</strong>
+              <span>Agrikultriz, Depatman Lwès</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card card-glass">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"En tant que partenaire institutionnel, nous pouvons confirmer que COCPEH est un modèle de transparence et d'efficacité dans le secteur humanitaire."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:var(--primary-light)">U</div>
+            <div>
+              <strong>Dr. Anne Marchetti</strong>
+              <span>Représentante UNICEF Haïti</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" id="prev-testimonial" aria-label="Précédent"><i class="ph ph-arrow-left"></i></button>
+        <div class="carousel-dots" id="carousel-dots"></div>
+        <button class="carousel-btn" id="next-testimonial" aria-label="Suivant"><i class="ph ph-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PARTNERS ===== -->
+<section class="section partners-section" id="partners" aria-label="Partenaires">
+  <div class="container">
+    <div class="text-center mb-xl">
+      <span class="section-label">Ils Nous Font Confiance</span>
+      <h2 class="section-title centered" data-reveal>Nos Partenaires Internationaux</h2>
+    </div>
+    <div class="partners-scroll" aria-label="Logos des partenaires">
+      <div class="partners-track" id="partners-track">
+        <div class="partner-logo">UNICEF</div>
+        <div class="partner-logo">PNUD</div>
+        <div class="partner-logo">OMS</div>
+        <div class="partner-logo">Croix-Rouge</div>
+        <div class="partner-logo">USAID</div>
+        <div class="partner-logo">UE</div>
+        <div class="partner-logo">AFD</div>
+        <div class="partner-logo">IDB</div>
+        <!-- Duplicate for infinite scroll -->
+        <div class="partner-logo">UNICEF</div>
+        <div class="partner-logo">PNUD</div>
+        <div class="partner-logo">OMS</div>
+        <div class="partner-logo">Croix-Rouge</div>
+        <div class="partner-logo">USAID</div>
+        <div class="partner-logo">UE</div>
+        <div class="partner-logo">AFD</div>
+        <div class="partner-logo">IDB</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DONATE CTA ===== -->
+<section class="section donate-cta-section" id="donate-cta" aria-label="Appel aux dons">
+  <div class="container">
+    <div class="donate-cta-inner">
+      <div class="donate-cta-content">
+        <span class="section-label" style="color:rgba(255,255,255,0.7)">Agissez Maintenant</span>
+        <h2 class="text-white" data-i18n="donate_cta.title">Votre Don Change une Vie Aujourd'hui</h2>
+        <p style="color:rgba(255,255,255,0.8);font-size:1.1rem;max-width:500px">25€ offrent un kit scolaire complet. 50€ finance une consultation médicale. 100€ construit un point d'eau potable.</p>
+        <div class="quick-amounts" id="quick-amounts">
+          <button class="amount-btn" data-amount="25">25€</button>
+          <button class="amount-btn active" data-amount="50">50€</button>
+          <button class="amount-btn" data-amount="100">100€</button>
+          <button class="amount-btn" data-amount="250">250€</button>
+        </div>
+        <div class="donate-cta-actions">
+          <a href="/pages/donate.html" class="btn btn-primary btn-lg" id="quick-donate-btn">
+            <i class="ph ph-heart-straight"></i> Faire un Don de <span id="selected-amount">50€</span>
+          </a>
+          <a href="/pages/donate.html?freq=monthly" class="btn btn-secondary">
+            <i class="ph ph-arrows-clockwise"></i> Don mensuel
+          </a>
+        </div>
+      </div>
+      <div class="donate-cta-visual" aria-hidden="true">
+        <div class="donation-ring">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="12"/>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="var(--accent)" stroke-width="12" stroke-dasharray="502" stroke-dashoffset="125" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+          </svg>
+          <div class="ring-label">
+            <span class="ring-percent">75%</span>
+            <span>de l'objectif</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="section section--ivory newsletter-section" id="newsletter">
+  <div class="container">
+    <div class="newsletter-inner" data-reveal>
+      <div>
+        <span class="section-label">Restez Informé</span>
+        <h2 class="section-title" data-i18n="newsletter.title">Recevez Nos Actualités</h2>
+        <p>Rejoignez 2 000+ abonnés qui suivent l'impact de COCPEH sur le terrain.</p>
+      </div>
+      <form class="newsletter-form" id="newsletter-form" novalidate>
+        <div class="newsletter-inputs">
+          <input type="text" class="form-control" id="nl-name" placeholder="Votre prénom" autocomplete="given-name" />
+          <input type="email" class="form-control" id="nl-email" placeholder="Votre email *" required autocomplete="email" />
+          <button type="submit" class="btn btn-primary">
+            <i class="ph ph-paper-plane-tilt"></i> S'inscrire
+          </button>
+        </div>
+        <p class="text-sm" style="color:var(--mid-gray);margin-top:8px">
+          <i class="ph ph-lock-simple"></i> 100% gratuit · Désabonnement facile · Pas de spam
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="navbar-brand" style="margin-bottom:16px">
+          <div class="navbar-logo">C</div>
+          <div>
+            <div class="navbar-name">COCPEH</div>
+            <div class="navbar-tagline">ONG Internationale</div>
+          </div>
+        </div>
+        <p>Collectif pour la Coopération, l'Éducation et le Progrès d'Haïti. Enregistrée en Haïti et reconnue internationalement.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+          <a href="#" class="social-btn" aria-label="Twitter/X"><i class="ph ph-twitter-logo"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+          <a href="#" class="social-btn" aria-label="YouTube"><i class="ph ph-youtube-logo"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-heading">Organisation</h4>
+        <ul class="footer-links">
+          <li><a href="/pages/about.html">À Propos</a></li>
+          <li><a href="/pages/impact.html">Notre Impact</a></li>
+          <li><a href="/pages/projects.html">Nos Projets</a></li>
+          <li><a href="/pages/news.html">Actualités</a></li>
+          <li><a href="/pages/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Agir</h4>
+        <ul class="footer-links">
+          <li><a href="/pages/donate.html">Faire un Don</a></li>
+          <li><a href="/pages/get-involved.html">Devenir Bénévole</a></li>
+          <li><a href="/pages/get-involved.html#partner">Partenariat</a></li>
+          <li><a href="/pages/get-involved.html#member">Adhérer</a></li>
+          <li><a href="/pages/donate.html#transparent">Transparence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Contact</h4>
+        <ul class="footer-links">
+          <li><i class="ph ph-map-pin"></i> Port-au-Prince, Haïti</li>
+          <li><i class="ph ph-envelope"></i> info@cocpeh.org</li>
+          <li><i class="ph ph-phone"></i> +509 XX XX XX XX</li>
+          <li><i class="ph ph-whatsapp-logo"></i> WhatsApp Business</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 COCPEH. Tous droits réservés.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Politique de confidentialité</a>
+        <a href="#">Conditions d'utilisation</a>
+        <a href="#">Mentions légales</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Container -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

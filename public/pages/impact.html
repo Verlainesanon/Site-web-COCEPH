@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Impact de COCPEH — Chiffres clés, graphiques, résultats concrets et rapports annuels téléchargeables."/>
+  <title>Notre Impact — COCPEH ONG Internationale</title>
+  <link rel="stylesheet" href="/css/design-system.css"/>
+  <link rel="stylesheet" href="/css/pages.css"/>
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="container"><div class="navbar-inner">
+    <a href="/" class="navbar-brand"><div class="navbar-logo">C</div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></a>
+    <ul class="navbar-nav">
+      <li><a href="/" class="nav-link">Accueil</a></li>
+      <li><a href="/pages/about.html" class="nav-link">À Propos</a></li>
+      <li><a href="/pages/impact.html" class="nav-link active">Impact</a></li>
+      <li><a href="/pages/projects.html" class="nav-link">Projets</a></li>
+      <li><a href="/pages/get-involved.html" class="nav-link">S'Impliquer</a></li>
+      <li><a href="/pages/news.html" class="nav-link">Actualités</a></li>
+      <li><a href="/pages/contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <div class="lang-switcher"><button class="lang-btn active" onclick="setLang('fr')">FR</button><button class="lang-btn" onclick="setLang('en')">EN</button><button class="lang-btn" onclick="setLang('ht')">HT</button></div>
+      <a href="/pages/donate.html" class="btn btn-primary btn-sm"><i class="ph ph-heart"></i> Faire un Don</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div></div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="/" class="mobile-nav-link">Accueil</a><a href="/pages/about.html" class="mobile-nav-link">À Propos</a>
+  <a href="/pages/impact.html" class="mobile-nav-link">Impact</a><a href="/pages/projects.html" class="mobile-nav-link">Projets</a>
+  <a href="/pages/get-involved.html" class="mobile-nav-link">S'Impliquer</a><a href="/pages/news.html" class="mobile-nav-link">Actualités</a>
+  <a href="/pages/contact.html" class="mobile-nav-link">Contact</a><a href="/pages/donate.html" class="btn btn-primary mt-xl">Faire un Don</a>
+</div>
+
+<header class="page-header">
+  <div class="container page-header-content">
+    <nav class="breadcrumb"><a href="/">Accueil</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">Impact</span></nav>
+    <h1>Notre Impact Chiffré</h1>
+    <p>Données vérifiées, résultats mesurés. La preuve par les faits.</p>
+    <div class="header-seal"><i class="ph ph-shield-check"></i> Rapport audité par un cabinet indépendant</div>
+  </div>
+</header>
+
+<!-- Chiffres Clés -->
+<section class="section stats-section" id="stats">
+  <div class="container">
+    <div class="text-center mb-xl">
+      <span class="section-label" style="color:rgba(255,255,255,0.7)">2023 — Record Historique</span>
+      <h2 class="section-title centered text-white" data-reveal>Des Chiffres Qui Parlent</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card" data-reveal data-reveal-delay="1"><span class="stat-number" data-target="12500" data-suffix="+">0</span><div class="stat-label">Bénéficiaires Totaux</div></div>
+      <div class="stat-card" data-reveal data-reveal-delay="2"><span class="stat-number" data-target="24" data-suffix="">0</span><div class="stat-label">Projets Actifs</div></div>
+      <div class="stat-card" data-reveal data-reveal-delay="3"><span class="stat-number" data-target="8" data-suffix="">0</span><div class="stat-label">Puits Construits</div></div>
+      <div class="stat-card" data-reveal data-reveal-delay="4"><span class="stat-number" data-target="3" data-suffix="">0</span><div class="stat-label">Écoles Construites</div></div>
+      <div class="stat-card" data-reveal data-reveal-delay="5"><span class="stat-number" data-target="85" data-suffix="">0</span><div class="stat-label">Maisons Reconstruites</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Charts -->
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-xl">
+      <span class="section-label">Analyse Données</span>
+      <h2 class="section-title centered" data-reveal>Évolution de Notre Impact</h2>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card card" data-reveal>
+        <h3 class="chart-title">Bénéficiaires par An</h3>
+        <canvas id="chart-beneficiaries" height="250"></canvas>
+      </div>
+      <div class="chart-card card" data-reveal data-reveal-delay="2">
+        <h3 class="chart-title">Répartition par Thématique</h3>
+        <canvas id="chart-themes" height="250"></canvas>
+      </div>
+      <div class="chart-card card" data-reveal data-reveal-delay="1">
+        <h3 class="chart-title">Budget Alloué par Domaine</h3>
+        <canvas id="chart-budget" height="250"></canvas>
+      </div>
+      <div class="chart-card card" data-reveal data-reveal-delay="3">
+        <h3 class="chart-title">Projets par Département</h3>
+        <canvas id="chart-departments" height="250"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Résultats concrets -->
+<section class="section section--ivory">
+  <div class="container">
+    <div class="text-center mb-xl">
+      <span class="section-label">Résultats Concrets</span>
+      <h2 class="section-title centered" data-reveal>Avant / Après : La Preuve par les Faits</h2>
+    </div>
+    <div class="results-grid">
+      <div class="result-card card" data-reveal>
+        <div class="result-before-after">
+          <div class="result-before"><span class="result-label before">Avant</span><div class="result-stat text-danger">72%</div><p>des enfants sans accès à l'école dans les zones rurales</p></div>
+          <div class="result-arrow"><i class="ph ph-arrow-right"></i></div>
+          <div class="result-after"><span class="result-label after">Après</span><div class="result-stat text-success">23%</div><p>grâce à la construction de 3 nouvelles écoles</p></div>
+        </div>
+        <div class="result-theme"><i class="ph ph-graduation-cap"></i> Éducation · Cap-Haïtien</div>
+      </div>
+      <div class="result-card card" data-reveal data-reveal-delay="2">
+        <div class="result-before-after">
+          <div class="result-before"><span class="result-label before">Avant</span><div class="result-stat text-danger">4h</div><p>de marche pour atteindre une source d'eau potable</p></div>
+          <div class="result-arrow"><i class="ph ph-arrow-right"></i></div>
+          <div class="result-after"><span class="result-label after">Après</span><div class="result-stat text-success">0</div><p>puits artésien accessible à moins de 500m</p></div>
+        </div>
+        <div class="result-theme"><i class="ph ph-drop"></i> Eau Potable · Artibonite</div>
+      </div>
+      <div class="result-card card" data-reveal data-reveal-delay="3">
+        <div class="result-before-after">
+          <div class="result-before"><span class="result-label before">Avant</span><div class="result-stat text-danger">0</div><p>structure médicale dans un rayon de 30km</p></div>
+          <div class="result-arrow"><i class="ph ph-arrow-right"></i></div>
+          <div class="result-after"><span class="result-label after">Après</span><div class="result-stat text-success">8</div><p>communes desservies par notre clinique mobile</p></div>
+        </div>
+        <div class="result-theme"><i class="ph ph-first-aid-kit"></i> Santé · Département du Sud</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Rapports téléchargeables -->
+<section class="section" id="reports">
+  <div class="container">
+    <div class="text-center mb-xl">
+      <span class="section-label">Documents Officiels</span>
+      <h2 class="section-title centered" data-reveal>Rapports Téléchargeables</h2>
+      <p class="section-subtitle centered">Toute notre documentation officielle, librement accessible. La transparence est notre engagement.</p>
+    </div>
+    <div class="reports-grid">
+      <div class="report-card card" data-reveal data-reveal-delay="1">
+        <div class="report-icon"><i class="ph ph-file-pdf"></i></div>
+        <div class="report-info">
+          <h4>Rapport Annuel 2023</h4>
+          <p>Résumé complet de nos activités, projets et réalisations en 2023.</p>
+          <div class="report-meta"><span class="badge badge-accent">PDF · 4.2 MB</span></div>
+        </div>
+        <a href="#" class="btn btn-outline btn-sm" onclick="showToast('Téléchargement simulé — Rapport 2023','info');return false;">
+          <i class="ph ph-download-simple"></i> Télécharger
+        </a>
+      </div>
+      <div class="report-card card" data-reveal data-reveal-delay="2">
+        <div class="report-icon" style="background:rgba(0,180,216,0.1)"><i class="ph ph-file-pdf" style="color:var(--teal)"></i></div>
+        <div class="report-info">
+          <h4>Rapport Financier 2023</h4>
+          <p>Bilan comptable audité, répartition des fonds et utilisation des dons.</p>
+          <div class="report-meta"><span class="badge badge-teal">PDF · 2.8 MB</span></div>
+        </div>
+        <a href="#" class="btn btn-outline btn-sm" onclick="showToast('Téléchargement simulé — Rapport Financier','info');return false;">
+          <i class="ph ph-download-simple"></i> Télécharger
+        </a>
+      </div>
+      <div class="report-card card" data-reveal data-reveal-delay="3">
+        <div class="report-icon" style="background:rgba(46,196,182,0.1)"><i class="ph ph-strategy" style="color:var(--success)"></i></div>
+        <div class="report-info">
+          <h4>Plan Stratégique 2024-2028</h4>
+          <p>Notre vision et les axes prioritaires pour les 5 prochaines années.</p>
+          <div class="report-meta"><span class="badge badge-success">PDF · 3.1 MB</span></div>
+        </div>
+        <a href="#" class="btn btn-outline btn-sm" onclick="showToast('Téléchargement simulé — Plan Stratégique','info');return false;">
+          <i class="ph ph-download-simple"></i> Télécharger
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="navbar-brand" style="margin-bottom:16px"><div class="navbar-logo">C</div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></div><p>Collectif pour la Coopération, l'Éducation et le Progrès d'Haïti.</p><div class="footer-social"><a href="#" class="social-btn"><i class="ph ph-facebook-logo"></i></a><a href="#" class="social-btn"><i class="ph ph-instagram-logo"></i></a><a href="#" class="social-btn"><i class="ph ph-linkedin-logo"></i></a></div></div>
+    <div><h4 class="footer-heading">Organisation</h4><ul class="footer-links"><li><a href="/pages/about.html">À Propos</a></li><li><a href="/pages/impact.html">Notre Impact</a></li><li><a href="/pages/projects.html">Nos Projets</a></li></ul></div>
+    <div><h4 class="footer-heading">Agir</h4><ul class="footer-links"><li><a href="/pages/donate.html">Faire un Don</a></li><li><a href="/pages/get-involved.html">Bénévolat</a></li></ul></div>
+    <div><h4 class="footer-heading">Contact</h4><ul class="footer-links"><li>Port-au-Prince, Haïti</li><li>info@cocpeh.org</li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 COCPEH. Tous droits réservés.</p><div class="footer-bottom-links"><a href="#">Confidentialité</a><a href="#">CGU</a></div></div>
+</div></footer>
+
+<div id="toast-container"></div>
+<script src="/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Animate counters
+  const stat = document.getElementById('stats');
+  if(stat){
+    const obs = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.querySelectorAll('[data-target]').forEach(el=>{
+        const target=parseInt(el.dataset.target),suffix=el.dataset.suffix||'',duration=2000,start=performance.now();
+        const update=t=>{const p=Math.min((t-start)/duration,1),eased=1-Math.pow(2,-10*p);el.textContent=Math.round(eased*target).toLocaleString('fr-FR')+suffix;if(p<1)requestAnimationFrame(update);};
+        requestAnimationFrame(update);
+      });obs.unobserve(e.target);}});
+    },{threshold:0.5});
+    obs.observe(stat);
+  }
+
+  // Charts with Chart.js
+  if(window.Chart){
+    const palette = { primary:'#0A2342', accent:'#C8963E', teal:'#00B4D8', success:'#2EC4B6', light:'#ADB5BD' };
+
+    // Beneficiaries Bar Chart
+    const ctx1 = document.getElementById('chart-beneficiaries');
+    if(ctx1) new Chart(ctx1,{type:'bar',data:{labels:['2018','2019','2020','2021','2022','2023'],datasets:[{label:'Bénéficiaires',data:[1200,2100,2800,4500,8000,12500],backgroundColor:['rgba(10,35,66,0.7)','rgba(10,35,66,0.75)','rgba(0,180,216,0.7)','rgba(0,180,216,0.75)','rgba(200,150,62,0.7)','rgba(200,150,62,0.9)'],borderRadius:8,borderSkipped:false}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,0.05)'}},x:{grid:{display:false}}}}});
+
+    // Themes Doughnut
+    const ctx2 = document.getElementById('chart-themes');
+    if(ctx2) new Chart(ctx2,{type:'doughnut',data:{labels:['Éducation','Eau & Santé','Médical','Agriculture','Logement','Jeunesse'],datasets:[{data:[30,25,20,12,8,5],backgroundColor:['#0A2342','#00B4D8','#2EC4B6','#C8963E','#e0b060','#ADB5BD'],borderWidth:3,borderColor:'#fff'}]},options:{responsive:true,cutout:'65%',plugins:{legend:{position:'bottom',labels:{padding:12,font:{family:'Montserrat',size:11}}}}}});
+
+    // Budget Horizontal Bar
+    const ctx3 = document.getElementById('chart-budget');
+    if(ctx3) new Chart(ctx3,{type:'bar',data:{labels:['Éducation','Santé','Eau','Agriculture','Logement','Admin'],datasets:[{label:'Budget %',data:[30,25,20,12,8,5],backgroundColor:'rgba(0,180,216,0.75)',borderRadius:6,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,max:35,grid:{color:'rgba(0,0,0,0.05)'},ticks:{callback:v=>v+'%'}},y:{grid:{display:false}}}}});
+
+    // Departments Bar
+    const ctx4 = document.getElementById('chart-departments');
+    if(ctx4) new Chart(ctx4,{type:'bar',data:{labels:['Ouest','Nord','Artibonite','Sud','Nippes','Nord-Est','Grand-Anse'],datasets:[{label:'Projets',data:[6,4,3,3,2,2,1],backgroundColor:'rgba(200,150,62,0.8)',borderRadius:6,borderSkipped:false}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,0.05)'},ticks:{stepSize:1}},x:{grid:{display:false}}}}});
+  }
+});
+</script>
+</body>
+</html>

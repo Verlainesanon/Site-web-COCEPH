@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="S'impliquer avec COCPEH — Bénévolat, partenariat institutionnel, adhésion membre."/>
+  <title>S'Impliquer — COCPEH ONG Internationale</title>
+  <link rel="stylesheet" href="/css/design-system.css"/>
+  <link rel="stylesheet" href="/css/pages.css"/>
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+</head>
+<body>
+<nav class="navbar scrolled" id="navbar"><div class="container"><div class="navbar-inner">
+  <a href="/" class="navbar-brand"><div class="navbar-logo">C</div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></a>
+  <ul class="navbar-nav">
+    <li><a href="/" class="nav-link">Accueil</a></li><li><a href="/pages/about.html" class="nav-link">À Propos</a></li>
+    <li><a href="/pages/impact.html" class="nav-link">Impact</a></li><li><a href="/pages/projects.html" class="nav-link">Projets</a></li>
+    <li><a href="/pages/get-involved.html" class="nav-link active">S'Impliquer</a></li><li><a href="/pages/news.html" class="nav-link">Actualités</a></li>
+    <li><a href="/pages/contact.html" class="nav-link">Contact</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <div class="lang-switcher"><button class="lang-btn active" onclick="setLang('fr')">FR</button><button class="lang-btn" onclick="setLang('en')">EN</button><button class="lang-btn" onclick="setLang('ht')">HT</button></div>
+    <a href="/pages/donate.html" class="btn btn-primary btn-sm"><i class="ph ph-heart"></i> Faire un Don</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</div></div></nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="/" class="mobile-nav-link">Accueil</a><a href="/pages/about.html" class="mobile-nav-link">À Propos</a>
+  <a href="/pages/get-involved.html" class="mobile-nav-link">S'Impliquer</a><a href="/pages/contact.html" class="mobile-nav-link">Contact</a>
+  <a href="/pages/donate.html" class="btn btn-primary mt-xl">Faire un Don</a>
+</div>
+
+<header class="page-header">
+  <div class="container page-header-content">
+    <nav class="breadcrumb"><a href="/">Accueil</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">S'Impliquer</span></nav>
+    <h1>Rejoignez Notre Mission</h1>
+    <p>Bénévole, partenaire ou membre — chaque forme d'engagement est précieuse pour COCPEH.</p>
+  </div>
+</header>
+
+<!-- Tabs -->
+<section class="section" style="padding-top:var(--space-2xl)">
+  <div class="container">
+    <div class="involve-tabs" role="tablist">
+      <button class="involve-tab active" role="tab" aria-selected="true" data-tab="volunteer" id="tab-volunteer"><i class="ph ph-handshake"></i> Bénévolat</button>
+      <button class="involve-tab" role="tab" aria-selected="false" data-tab="partner" id="tab-partner"><i class="ph ph-buildings"></i> Partenariat</button>
+      <button class="involve-tab" role="tab" aria-selected="false" data-tab="member" id="tab-member"><i class="ph ph-star"></i> Adhésion</button>
+    </div>
+
+    <!-- Volunteer Tab -->
+    <div class="involve-panel active" id="panel-volunteer" role="tabpanel">
+      <div class="grid-2" style="gap:64px;align-items:flex-start;margin-top:48px">
+        <div>
+          <span class="section-label">Bénévolat</span>
+          <h2 class="section-title">Rejoignez nos équipes sur le terrain</h2>
+          <p>COCPEH recherche des bénévoles passionnés dans de nombreux domaines : médecine, éducation, ingénierie, communication, logistique et plus encore.</p>
+          <div class="mission-types mt-xl">
+            <div class="mission-type"><div class="mission-type-icon" style="background:rgba(10,35,66,0.08)"><i class="ph ph-graduation-cap" style="color:var(--primary)"></i></div><div><h4>Enseignement</h4><p>Alphabétisation, formation professionnelle, soutien scolaire</p></div></div>
+            <div class="mission-type"><div class="mission-type-icon" style="background:rgba(0,180,216,0.1)"><i class="ph ph-first-aid-kit" style="color:var(--teal)"></i></div><div><h4>Santé</h4><p>Médecins, infirmiers, pharmaciens — toutes spécialités</p></div></div>
+            <div class="mission-type"><div class="mission-type-icon" style="background:rgba(200,150,62,0.1)"><i class="ph ph-code" style="color:var(--accent)"></i></div><div><h4>Tech & Communication</h4><p>Web, design, réseaux sociaux, documentation</p></div></div>
+            <div class="mission-type"><div class="mission-type-icon" style="background:rgba(46,196,182,0.1)"><i class="ph ph-wrench" style="color:var(--success)"></i></div><div><h4>Ingénierie & Construction</h4><p>BTP, eau, énergie renouvelable, infrastructure</p></div></div>
+          </div>
+        </div>
+        <div class="card" style="padding:40px">
+          <h3 style="margin-bottom:24px">Formulaire de candidature</h3>
+          <form id="volunteer-form" novalidate>
+            <input type="hidden" name="type" value="volunteer"/>
+            <div class="form-grid">
+              <div class="form-group"><label class="form-label" for="v-name">Nom complet *</label><input type="text" id="v-name" class="form-control" required/></div>
+              <div class="form-group"><label class="form-label" for="v-email">Email *</label><input type="email" id="v-email" class="form-control" required/></div>
+            </div>
+            <div class="form-group"><label class="form-label" for="v-phone">Téléphone</label><input type="tel" id="v-phone" class="form-control"/></div>
+            <div class="form-group"><label class="form-label" for="v-skills">Compétences / Domaines d'expertise</label><input type="text" id="v-skills" class="form-control" placeholder="Ex: Médecine, Éducation, Génie civil..."/></div>
+            <div class="form-group"><label class="form-label" for="v-availability">Disponibilité</label>
+              <select id="v-availability" class="form-control"><option value="">Choisir...</option><option>1-2 semaines</option><option>1 mois</option><option>3 mois</option><option>6 mois+</option><option>À distance (partiel)</option></select>
+            </div>
+            <div class="form-group"><label class="form-label" for="v-message">Motivation</label><textarea id="v-message" class="form-control" rows="4" placeholder="Parlez-nous de votre motivation et de ce que vous souhaitez apporter..."></textarea></div>
+            <button type="submit" class="btn btn-teal btn-lg w-full"><i class="ph ph-paper-plane-tilt"></i> Envoyer ma candidature</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Partner Tab -->
+    <div class="involve-panel" id="panel-partner" role="tabpanel" style="display:none">
+      <div class="grid-2" style="gap:64px;align-items:flex-start;margin-top:48px">
+        <div>
+          <span class="section-label">Partenariat</span>
+          <h2 class="section-title">Construisons ensemble</h2>
+          <p>COCPEH noue des partenariats avec des ONG, entreprises, universités et institutions gouvernementales qui partagent notre vision d'un Haïti meilleur.</p>
+          <div class="partner-types mt-xl">
+            <div class="partner-type card"><i class="ph ph-buildings" style="color:var(--primary);font-size:2rem"></i><h4>ONG & Associations</h4><p>Co-implémentation de projets et partage de ressources et d'expertise terrain.</p></div>
+            <div class="partner-type card"><i class="ph ph-chart-line-up" style="color:var(--accent);font-size:2rem"></i><h4>Entreprises RSE</h4><p>Mécénat, sponsoring de projets, engagement des collaborateurs.</p></div>
+            <div class="partner-type card"><i class="ph ph-graduation-cap" style="color:var(--teal);font-size:2rem"></i><h4>Universités & Recherche</h4><p>Stages, recherche-action, transfert de compétences.</p></div>
+          </div>
+        </div>
+        <div class="card" style="padding:40px">
+          <h3 style="margin-bottom:24px">Demande de partenariat</h3>
+          <form id="partner-form" novalidate>
+            <input type="hidden" name="type" value="partner"/>
+            <div class="form-group"><label class="form-label" for="p-name">Nom &amp; Organisation *</label><input type="text" id="p-name" class="form-control" required/></div>
+            <div class="form-group"><label class="form-label" for="p-email">Email professionnel *</label><input type="email" id="p-email" class="form-control" required/></div>
+            <div class="form-group"><label class="form-label" for="p-skills">Type d'organisation</label>
+              <select id="p-skills" class="form-control"><option value="">Sélectionner...</option><option>ONG / Association</option><option>Entreprise privée</option><option>Institution gouvernementale</option><option>Université / Recherche</option><option>Fondation</option></select>
+            </div>
+            <div class="form-group"><label class="form-label" for="p-message">Proposition de partenariat *</label><textarea id="p-message" class="form-control" rows="5" required placeholder="Décrivez votre organisation et la nature du partenariat envisagé..."></textarea></div>
+            <button type="submit" class="btn btn-primary btn-lg w-full"><i class="ph ph-paper-plane-tilt"></i> Soumettre la demande</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Member Tab -->
+    <div class="involve-panel" id="panel-member" role="tabpanel" id="member" style="display:none">
+      <div class="grid-2" style="gap:64px;align-items:flex-start;margin-top:48px">
+        <div>
+          <span class="section-label">Adhésion</span>
+          <h2 class="section-title">Devenez Membre COCPEH</h2>
+          <p>En adhérant à COCPEH, vous faites partie intégrante de notre organisation et bénéficiez d'un accès exclusif à notre espace membres.</p>
+          <div class="membership-tiers mt-xl">
+            <div class="membership-tier">
+              <div class="tier-badge" style="background:rgba(10,35,66,0.1);color:var(--primary)">Sympathisant</div>
+              <div class="tier-price">Gratuit</div>
+              <ul class="tier-perks"><li><i class="ph ph-check" style="color:var(--success)"></i> Newsletter exclusive</li><li><i class="ph ph-check" style="color:var(--success)"></i> Rapports d'activité</li><li><i class="ph ph-check" style="color:var(--success)"></i> Invitations événements</li></ul>
+            </div>
+            <div class="membership-tier featured">
+              <div class="tier-badge" style="background:var(--accent);color:white">Membre Actif</div>
+              <div class="tier-price">50€<span>/an</span></div>
+              <ul class="tier-perks"><li><i class="ph ph-check" style="color:var(--success)"></i> Tous les avantages Sympathisant</li><li><i class="ph ph-check" style="color:var(--success)"></i> Droit de vote AG</li><li><i class="ph ph-check" style="color:var(--success)"></i> Espace membres privé</li><li><i class="ph ph-check" style="color:var(--success)"></i> Carte de membre officielle</li></ul>
+            </div>
+            <div class="membership-tier">
+              <div class="tier-badge" style="background:var(--gradient-teal);color:white">Membre Bienfaiteur</div>
+              <div class="tier-price">200€<span>/an</span></div>
+              <ul class="tier-perks"><li><i class="ph ph-check" style="color:var(--success)"></i> Tous les avantages Actif</li><li><i class="ph ph-check" style="color:var(--success)"></i> Nom sur rapports annuels</li><li><i class="ph ph-check" style="color:var(--success)"></i> Réunions stratégiques</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="padding:40px">
+          <h3 style="margin-bottom:24px">Demande d'adhésion</h3>
+          <form id="member-form" novalidate>
+            <input type="hidden" name="type" value="member"/>
+            <div class="form-group"><label class="form-label" for="m-name">Nom complet *</label><input type="text" id="m-name" class="form-control" required/></div>
+            <div class="form-group"><label class="form-label" for="m-email">Email *</label><input type="email" id="m-email" class="form-control" required/></div>
+            <div class="form-group"><label class="form-label" for="m-skills">Niveau d'adhésion souhaité</label>
+              <select id="m-skills" class="form-control"><option value="Sympathisant">Sympathisant (Gratuit)</option><option value="Membre Actif">Membre Actif (50€/an)</option><option value="Membre Bienfaiteur">Membre Bienfaiteur (200€/an)</option></select>
+            </div>
+            <div class="form-group"><label class="form-label" for="m-message">Pourquoi souhaitez-vous adhérer ?</label><textarea id="m-message" class="form-control" rows="4"></textarea></div>
+            <button type="submit" class="btn btn-primary btn-lg w-full"><i class="ph ph-user-plus"></i> Soumettre ma demande</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="navbar-brand" style="margin-bottom:16px"><div class="navbar-logo">C</div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></div><p>Collectif pour la Coopération, l'Éducation et le Progrès d'Haïti.</p></div>
+    <div><h4 class="footer-heading">Organisation</h4><ul class="footer-links"><li><a href="/pages/about.html">À Propos</a></li><li><a href="/pages/impact.html">Notre Impact</a></li></ul></div>
+    <div><h4 class="footer-heading">Agir</h4><ul class="footer-links"><li><a href="/pages/donate.html">Faire un Don</a></li><li><a href="/pages/get-involved.html">Bénévolat</a></li></ul></div>
+    <div><h4 class="footer-heading">Contact</h4><ul class="footer-links"><li>info@cocpeh.org</li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 COCPEH.</p></div>
+</div></footer>
+<div id="toast-container"></div>
+<script src="/js/main.js"></script>
+<script>
+// Tabs
+document.querySelectorAll('.involve-tab').forEach(tab=>{tab.addEventListener('click',()=>{document.querySelectorAll('.involve-tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false');});document.querySelectorAll('.involve-panel').forEach(p=>p.style.display='none');tab.classList.add('active');tab.setAttribute('aria-selected','true');const panel=document.getElementById('panel-'+tab.dataset.tab);if(panel)panel.style.display='block';});});
+
+// Check hash
+if(window.location.hash==='#partner')document.getElementById('tab-partner')?.click();
+if(window.location.hash==='#member')document.getElementById('tab-member')?.click();
+
+// Forms handler
+async function submitInvolveForm(formId,nameId,emailId,phoneId,skillsId,availId,msgId,type){
+  const form=document.getElementById(formId);if(!form)return;
+  form.addEventListener('submit',async e=>{e.preventDefault();
+    const name=document.getElementById(nameId)?.value;const email=document.getElementById(emailId)?.value;
+    if(!name||!email){showToast('Nom et email requis.','error');return;}
+    const btn=form.querySelector('button[type="submit"]');btn.disabled=true;const orig=btn.innerHTML;btn.innerHTML='<i class="ph ph-circle-notch"></i> Envoi...';
+    try{const res=await apiPost('/volunteer',{name,email,phone:document.getElementById(phoneId)?.value||'',skills:document.getElementById(skillsId)?.value||'',availability:document.getElementById(availId)?.value||'',message:document.getElementById(msgId)?.value||'',type});
+    if(res.success){showToast(res.message,'success');form.reset();}else{showToast(res.error||'Erreur.','error');}}
+    catch{showToast('Connexion impossible.','error');}
+    finally{btn.disabled=false;btn.innerHTML=orig;}
+  });
+}
+submitInvolveForm('volunteer-form','v-name','v-email','v-phone','v-skills','v-availability','v-message','volunteer');
+submitInvolveForm('partner-form','p-name','p-email',null,'p-skills',null,'p-message','partner');
+submitInvolveForm('member-form','m-name','m-email',null,'m-skills',null,'m-message','member');
+</script>
+</body>
+</html>

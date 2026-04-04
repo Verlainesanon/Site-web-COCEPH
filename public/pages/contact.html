@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Contactez COCPEH — Formulaire de contact, localisation, réseaux sociaux et coordonnées."/>
+  <title>Contact — COCPEH ONG Internationale</title>
+  <link rel="stylesheet" href="/css/design-system.css"/>
+  <link rel="stylesheet" href="/css/pages.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+</head>
+<body>
+<nav class="navbar scrolled" id="navbar"><div class="container"><div class="navbar-inner">
+  <a href="/" class="navbar-brand"><div class="navbar-logo">C</div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></a>
+  <ul class="navbar-nav">
+    <li><a href="/" class="nav-link">Accueil</a></li><li><a href="/pages/about.html" class="nav-link">À Propos</a></li>
+    <li><a href="/pages/impact.html" class="nav-link">Impact</a></li><li><a href="/pages/projects.html" class="nav-link">Projets</a></li>
+    <li><a href="/pages/get-involved.html" class="nav-link">S'Impliquer</a></li><li><a href="/pages/news.html" class="nav-link">Actualités</a></li>
+    <li><a href="/pages/contact.html" class="nav-link active">Contact</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <div class="lang-switcher"><button class="lang-btn active" onclick="setLang('fr')">FR</button><button class="lang-btn" onclick="setLang('en')">EN</button><button class="lang-btn" onclick="setLang('ht')">HT</button></div>
+    <a href="/pages/donate.html" class="btn btn-primary btn-sm"><i class="ph ph-heart"></i> Faire un Don</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</div></div></nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="/" class="mobile-nav-link">Accueil</a><a href="/pages/contact.html" class="mobile-nav-link">Contact</a>
+  <a href="/pages/donate.html" class="btn btn-primary mt-xl">Faire un Don</a>
+</div>
+
+<header class="page-header">
+  <div class="container page-header-content">
+    <nav class="breadcrumb"><a href="/">Accueil</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">Contact</span></nav>
+    <h1>Prenons Contact</h1>
+    <p>Notre équipe répond dans les 48h ouvrables. Nous sommes à votre écoute.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:var(--space-2xl)">
+  <div class="container">
+    <div class="contact-layout">
+      <!-- Contact Form -->
+      <div class="contact-form-wrapper">
+        <div class="card" style="padding:40px">
+          <h2 style="margin-bottom:8px">Envoyez-nous un message</h2>
+          <p style="color:var(--mid-gray);font-size:0.9rem;margin-bottom:32px">Réponse garantie sous 48h ouvrables.</p>
+          <form id="contact-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group"><label class="form-label" for="c-name">Nom complet *</label><input type="text" id="c-name" class="form-control" required autocomplete="name"/></div>
+              <div class="form-group"><label class="form-label" for="c-email">Email *</label><input type="email" id="c-email" class="form-control" required autocomplete="email"/></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-subject">Sujet</label>
+              <select id="c-subject" class="form-control">
+                <option value="">Choisir un sujet...</option>
+                <option>Information générale</option><option>Don &amp; Financement</option>
+                <option>Partenariat</option><option>Bénévolat</option>
+                <option>Presse &amp; Médias</option><option>Autre</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label" for="c-message">Message *</label><textarea id="c-message" class="form-control" rows="6" required placeholder="Décrivez votre demande..."></textarea></div>
+            <div class="form-group" style="display:flex;align-items:center;gap:12px">
+              <input type="checkbox" id="c-consent" style="width:18px;height:18px;accent-color:var(--teal)"/>
+              <label for="c-consent" style="font-size:0.85rem;color:var(--dark-gray)">J'accepte que mes données soient traitées pour répondre à ma demande. <a href="#" style="color:var(--teal)">Politique de confidentialité</a></label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-full" id="contact-submit"><i class="ph ph-paper-plane-tilt"></i> Envoyer le message</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Contact Info Sidebar -->
+      <div class="contact-sidebar">
+        <div class="card contact-info-card">
+          <h3><i class="ph ph-map-pin" style="color:var(--accent)"></i> Adresse</h3>
+          <p>Rue des Nations, Port-au-Prince<br>Haïti, HT 6110</p>
+        </div>
+        <div class="card contact-info-card">
+          <h3><i class="ph ph-envelope" style="color:var(--teal)"></i> Email</h3>
+          <p><a href="mailto:info@cocpeh.org" style="color:var(--teal)">info@cocpeh.org</a><br><a href="mailto:media@cocpeh.org" style="color:var(--mid-gray);font-size:0.9rem">media@cocpeh.org</a></p>
+        </div>
+        <div class="card contact-info-card">
+          <h3><i class="ph ph-whatsapp-logo" style="color:var(--success)"></i> WhatsApp Business</h3>
+          <p><a href="https://wa.me/50900000000" style="color:var(--success)">+509 XX XX XX XX</a><br><span style="font-size:0.85rem;color:var(--mid-gray)">Lun-Ven 8h-17h (EST)</span></p>
+        </div>
+        <div class="card contact-info-card">
+          <h3><i class="ph ph-globe" style="color:var(--primary)"></i> Réseaux Sociaux</h3>
+          <div class="footer-social" style="margin-top:12px">
+            <a href="#" class="social-btn" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+            <a href="#" class="social-btn" aria-label="Twitter"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+            <a href="#" class="social-btn" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#" class="social-btn" aria-label="YouTube"><i class="ph ph-youtube-logo"></i></a>
+          </div>
+        </div>
+        <div class="card contact-info-card" style="background:var(--primary);color:white">
+          <h3 style="color:white"><i class="ph ph-question"></i> Questions Fréquentes</h3>
+          <div class="faq-mini">
+            <div class="faq-item"><strong style="color:var(--accent)">Comment faire un don ?</strong><p style="color:rgba(255,255,255,0.75);font-size:0.85rem">Via notre <a href="/pages/donate.html" style="color:var(--teal)">page de don sécurisé</a> par carte ou PayPal.</p></div>
+            <div class="faq-item"><strong style="color:var(--accent)">Puis-je visiter vos projets ?</strong><p style="color:rgba(255,255,255,0.75);font-size:0.85rem">Oui ! Contactez-nous pour organiser une visite terrain.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="contact-map-wrapper mt-xl" data-reveal>
+      <h3 style="margin-bottom:16px"><i class="ph ph-map-trifold"></i> Nous Localiser</h3>
+      <div id="contact-map"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="navbar-brand" style="margin-bottom:16px"><div class="navbar-logo">C</div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></div><p>Collectif pour la Coopération, l'Éducation et le Progrès d'Haïti.</p></div>
+    <div><h4 class="footer-heading">Organisation</h4><ul class="footer-links"><li><a href="/pages/about.html">À Propos</a></li><li><a href="/pages/impact.html">Notre Impact</a></li></ul></div>
+    <div><h4 class="footer-heading">Agir</h4><ul class="footer-links"><li><a href="/pages/donate.html">Faire un Don</a></li><li><a href="/pages/get-involved.html">Bénévolat</a></li></ul></div>
+    <div><h4 class="footer-heading">Contact</h4><ul class="footer-links"><li>Port-au-Prince, Haïti</li><li>info@cocpeh.org</li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 COCPEH. Tous droits réservés.</p><div class="footer-bottom-links"><a href="#">Confidentialité</a><a href="#">CGU</a><a href="#">Mentions légales</a></div></div>
+</div></footer>
+<div id="toast-container"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/main.js"></script>
+<script>
+document.getElementById('contact-form')?.addEventListener('submit', async e=>{
+  e.preventDefault();
+  const name=document.getElementById('c-name').value;
+  const email=document.getElementById('c-email').value;
+  const subject=document.getElementById('c-subject').value;
+  const message=document.getElementById('c-message').value;
+  const consent=document.getElementById('c-consent').checked;
+  if(!name||!email||!message){showToast('Nom, email et message sont requis.','error');return;}
+  if(!consent){showToast("Veuillez accepter la politique de confidentialité.",'error');return;}
+  const btn=document.getElementById('contact-submit');
+  btn.disabled=true;btn.innerHTML='<i class="ph ph-circle-notch"></i> Envoi en cours...';
+  try{
+    const res=await apiPost('/contact',{name,email,subject,message});
+    if(res.success){showToast(res.message,'success');document.getElementById('contact-form').reset();}
+    else{showToast(res.error||'Erreur.','error');}
+  }catch{showToast('Connexion impossible. Réessayez plus tard.','error');}
+  finally{btn.disabled=false;btn.innerHTML='<i class="ph ph-paper-plane-tilt"></i> Envoyer le message';}
+});
+
+document.addEventListener('DOMContentLoaded',()=>{
+  if(window.L){
+    const map=L.map('contact-map',{center:[18.5425,-72.3386],zoom:13,scrollWheelZoom:false});
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png').addTo(map);
+    const icon=L.divIcon({className:'',html:`<div style="width:20px;height:20px;border-radius:50%;background:var(--accent);border:3px solid white;box-shadow:0 4px 15px rgba(0,0,0,0.4)"></div>`,iconSize:[20,20],iconAnchor:[10,10]});
+    L.marker([18.5425,-72.3386],{icon}).addTo(map).bindPopup('<strong>COCPEH</strong><br>Port-au-Prince, Haïti').openPopup();
+  }
+});
+</script>
+</body>
+</html>

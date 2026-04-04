@@ -1,0 +1,252 @@
+// ============================================================
+// main.js — Core interactions for COCPEH site
+// ============================================================
+
+const API_BASE = '/api';
+const LANG_KEY = 'cocpeh_lang';
+
+// ---- Navbar Scroll Effect ----
+const navbar = document.getElementById('navbar');
+if (navbar) {
+  const handleScroll = () => {
+    if (window.scrollY > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  };
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
+}
+
+// ---- Mobile Menu ----
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+
+if (hamburger && mobileMenu) {
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  // Close on outside click
+  document.addEventListener('click', (e) => {
+    if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+  });
+}
+
+// ---- Scroll Reveal Observer ----
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('revealed');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+// ---- Animated Number Counter ----
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const duration = 2000;
+  const start = performance.now();
+
+  const update = (currentTime) => {
+    const elapsed = currentTime - start;
+    const progress = Math.min(elapsed / duration, 1);
+    // Easing: easeOutExpo
+    const eased = 1 - Math.pow(2, -10 * progress);
+    const current = Math.round(eased * target);
+    el.textContent = current.toLocaleString('fr-FR') + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+  };
+
+  requestAnimationFrame(update);
+}
+
+// Observe stat numbers
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('[data-target]').forEach(animateCounter);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+const statsSection = document.getElementById('stats');
+if (statsSection) counterObserver.observe(statsSection);
+
+// ---- Toast Notifications ----
+function showToast(message, type = 'success', duration = 5000) {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+
+  const icons = { success: '✓', error: '✕', info: 'ℹ' };
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.innerHTML = `<span>${icons[type]}</span><span>${message}</span>`;
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.animation = 'slideInRight 0.3s ease reverse forwards';
+    setTimeout(() => toast.remove(), 300);
+  }, duration);
+}
+
+// ---- Generic API Call ----
+async function apiPost(endpoint, data) {
+  const response = await fetch(`${API_BASE}${endpoint}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  return response.json();
+}
+
+async function apiGet(endpoint) {
+  const response = await fetch(`${API_BASE}${endpoint}`);
+  return response.json();
+}
+
+// ---- Newsletter Form (global) ----
+const newsletterForm = document.getElementById('newsletter-form');
+if (newsletterForm) {
+  newsletterForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('nl-email')?.value;
+    const name = document.getElementById('nl-name')?.value;
+    const btn = newsletterForm.querySelector('button[type="submit"]');
+
+    if (!email) {
+      showToast('Veuillez entrer votre adresse email.', 'error');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="loading-spinner"></span> Inscription...';
+
+    try {
+      const res = await apiPost('/newsletter', { email, name, lang: getCurrentLang() });
+      if (res.success) {
+        showToast(res.message, 'success');
+        newsletterForm.reset();
+      } else {
+        showToast(res.error || 'Une erreur est survenue.', 'error');
+      }
+    } catch {
+      showToast('Connexion impossible. Vérifiez votre connexion.', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="ph ph-paper-plane-tilt"></i> S\'inscrire';
+    }
+  });
+}
+
+// ---- Active Nav Link Highlight ----
+function setActiveNav() {
+  const path = window.location.pathname;
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === path || (path === '/' && link.getAttribute('href') === '/')) {
+      link.classList.add('active');
+    }
+  });
+}
+setActiveNav();
+
+// ---- Language System ----
+const TRANSLATIONS = {
+  fr: {
+    'nav.home': 'Accueil', 'nav.about': 'À Propos', 'nav.impact': 'Impact',
+    'nav.projects': 'Projets', 'nav.involved': "S'Impliquer", 'nav.news': 'Actualités',
+    'nav.contact': 'Contact', 'nav.donate': 'Faire un Don',
+    'hero.label': 'ONG Internationale · Haïti',
+    'hero.title': 'Bâtir un Haïti Meilleur Ensemble',
+    'hero.subtitle': "COCPEH unit les communautés, les ressources et la solidarité internationale pour créer un changement durable et transformateur en Haïti.",
+    'hero.cta1': 'Faire un Don', 'hero.cta2': 'Nous Rejoindre', 'hero.cta3': "Découvrir Notre Impact",
+    'stats.beneficiaries': 'Bénéficiaires', 'stats.projects': 'Projets Actifs',
+    'stats.years': "Années d'Impact", 'stats.volunteers': 'Volontaires', 'stats.partners': 'Partenaires',
+    'mission.label': 'Notre Mission', 'mission.title': "Changer des Vies, Transformer des Communautés",
+    'newsletter.title': 'Recevez Nos Actualités',
+    'donate_cta.title': "Votre Don Change une Vie Aujourd'hui",
+  },
+  en: {
+    'nav.home': 'Home', 'nav.about': 'About', 'nav.impact': 'Impact',
+    'nav.projects': 'Projects', 'nav.involved': 'Get Involved', 'nav.news': 'News',
+    'nav.contact': 'Contact', 'nav.donate': 'Donate',
+    'hero.label': 'International NGO · Haiti',
+    'hero.title': 'Building a Better Haiti Together',
+    'hero.subtitle': 'COCPEH unites communities, resources, and international solidarity to create lasting, transformative change in Haiti.',
+    'hero.cta1': 'Make a Donation', 'hero.cta2': 'Join Us', 'hero.cta3': 'Discover Our Impact',
+    'stats.beneficiaries': 'Beneficiaries', 'stats.projects': 'Active Projects',
+    'stats.years': 'Years of Impact', 'stats.volunteers': 'Volunteers', 'stats.partners': 'Partners',
+    'mission.label': 'Our Mission', 'mission.title': 'Changing Lives, Transforming Communities',
+    'newsletter.title': 'Get Our News',
+    'donate_cta.title': 'Your Donation Changes a Life Today',
+  },
+  ht: {
+    'nav.home': 'Akèy', 'nav.about': 'Sou Nou', 'nav.impact': 'Enpak',
+    'nav.projects': 'Pwojè', 'nav.involved': 'Enplike Ou', 'nav.news': 'Nouvèl',
+    'nav.contact': 'Kontakte', 'nav.donate': 'Fè yon Don',
+    'hero.label': 'ONG Entènasyonal · Ayiti',
+    'hero.title': 'Bati yon Ayiti Pi Bon Ansanm',
+    'hero.subtitle': 'COCPEH ini kominote yo, resous yo ak solidarite entènasyonal pou kreye yon chanjman dirab nan Ayiti.',
+    'hero.cta1': 'Fè yon Don', 'hero.cta2': 'Rantre Nan Ekip', 'hero.cta3': 'Dekouvri Enpak Nou',
+    'stats.beneficiaries': 'Benefisyè', 'stats.projects': 'Pwojè Aktif',
+    'stats.years': 'Ane Enpak', 'stats.volunteers': 'Volontè', 'stats.partners': 'Patnè',
+    'mission.label': 'Misyon Nou', 'mission.title': 'Chanje Lavi, Transfòme Kominote',
+    'newsletter.title': 'Resevwa Nouvèl Nou',
+    'donate_cta.title': 'Don Ou Chanje yon Lavi Jodi a',
+  }
+};
+
+function getCurrentLang() {
+  return localStorage.getItem(LANG_KEY) || 'fr';
+}
+
+function setLang(lang) {
+  localStorage.setItem(LANG_KEY, lang);
+  document.documentElement.lang = lang;
+
+  // Update lang buttons
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+  });
+
+  // Apply translations
+  const t = TRANSLATIONS[lang] || TRANSLATIONS['fr'];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (t[key]) el.textContent = t[key];
+  });
+}
+
+// Init language
+window.setLang = setLang;
+const initLang = getCurrentLang();
+if (initLang !== 'fr') setLang(initLang);
+
+// ---- Smooth scroll for anchor links ----
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', (e) => {
+    const target = document.querySelector(anchor.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ---- Expose globals ----
+window.showToast = showToast;
+window.apiPost = apiPost;
+window.apiGet = apiGet;

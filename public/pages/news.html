@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Actualités COCPEH — Articles, communiqués de presse, activités récentes et newsletter."/>
+  <title>Actualités — COCPEH ONG Internationale</title>
+  <link rel="stylesheet" href="/css/design-system.css"/>
+  <link rel="stylesheet" href="/css/pages.css"/>
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+</head>
+<body>
+<nav class="navbar scrolled" id="navbar"><div class="container"><div class="navbar-inner">
+  <a href="/" class="navbar-brand"><div class="navbar-logo">C</div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></a>
+  <ul class="navbar-nav">
+    <li><a href="/" class="nav-link">Accueil</a></li><li><a href="/pages/about.html" class="nav-link">À Propos</a></li>
+    <li><a href="/pages/impact.html" class="nav-link">Impact</a></li><li><a href="/pages/projects.html" class="nav-link">Projets</a></li>
+    <li><a href="/pages/get-involved.html" class="nav-link">S'Impliquer</a></li><li><a href="/pages/news.html" class="nav-link active">Actualités</a></li>
+    <li><a href="/pages/contact.html" class="nav-link">Contact</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <div class="lang-switcher"><button class="lang-btn active" onclick="setLang('fr')">FR</button><button class="lang-btn" onclick="setLang('en')">EN</button><button class="lang-btn" onclick="setLang('ht')">HT</button></div>
+    <a href="/pages/donate.html" class="btn btn-primary btn-sm"><i class="ph ph-heart"></i> Faire un Don</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</div></div></nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="/" class="mobile-nav-link">Accueil</a><a href="/pages/news.html" class="mobile-nav-link">Actualités</a>
+  <a href="/pages/contact.html" class="mobile-nav-link">Contact</a><a href="/pages/donate.html" class="btn btn-primary mt-xl">Faire un Don</a>
+</div>
+
+<header class="page-header">
+  <div class="container page-header-content">
+    <nav class="breadcrumb"><a href="/">Accueil</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">Actualités</span></nav>
+    <h1>Actualités &amp; Blog</h1>
+    <p>Les dernières nouvelles de nos projets, communiqués officiels et activités de terrain.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:var(--space-2xl)">
+  <div class="container">
+    <!-- Category filters -->
+    <div class="news-filters" id="news-filters">
+      <button class="news-filter-btn active" data-cat="">Tout</button>
+      <button class="news-filter-btn" data-cat="Santé">Santé</button>
+      <button class="news-filter-btn" data-cat="Éducation">Éducation</button>
+      <button class="news-filter-btn" data-cat="Agriculture">Agriculture</button>
+      <button class="news-filter-btn" data-cat="Partenariat">Partenariat</button>
+      <button class="news-filter-btn" data-cat="Bénévolat">Bénévolat</button>
+      <button class="news-filter-btn" data-cat="Urgence">Urgence</button>
+      <button class="news-filter-btn" data-cat="Rapport">Rapport</button>
+    </div>
+
+    <!-- Featured article -->
+    <div class="news-featured card" id="featured-article" data-reveal>
+      <div class="news-featured-img" style="background:linear-gradient(135deg,#0A2342,#00B4D8)">
+        <span class="badge badge-teal news-featured-badge">À la Une</span>
+      </div>
+      <div class="news-featured-content">
+        <div class="flex gap-sm mb-md"><span class="badge badge-accent">Urgence</span><span class="text-sm" style="color:var(--mid-gray)">25 mars 2024</span></div>
+        <h2>Distribution alimentaire d'urgence après les inondations</h2>
+        <p>COCPEH mobilise ses équipes pour distribuer une aide alimentaire d'urgence suite aux inondations récentes qui ont touché plusieurs départements d'Haïti. Plus de 500 familles bénéficieront de cette distribution.</p>
+        <a href="#" class="btn btn-primary mt-lg" onclick="showToast('Article complet bientôt disponible','info');return false;">Lire l'article complet <i class="ph ph-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <!-- Articles grid -->
+    <div class="grid-3 mt-xl" id="articles-grid">
+      <!-- Loaded dynamically -->
+    </div>
+
+    <div class="text-center mt-xl" id="load-more-news">
+      <button class="btn btn-outline" id="load-more-btn"><i class="ph ph-arrow-down"></i> Charger plus d'articles</button>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter CTA -->
+<section class="section section--ivory">
+  <div class="container">
+    <div class="newsletter-inner" data-reveal>
+      <div>
+        <span class="section-label">Newsletter</span>
+        <h2 class="section-title">Restez Informé de Notre Impact</h2>
+        <p>2 000+ abonnés reçoivent nos actualités chaque mois. Rejoignez la communauté COCPEH.</p>
+      </div>
+      <form class="newsletter-form" id="newsletter-form" novalidate>
+        <div class="newsletter-inputs">
+          <input type="text" class="form-control" id="nl-name" placeholder="Votre prénom"/>
+          <input type="email" class="form-control" id="nl-email" placeholder="Votre email *" required/>
+          <button type="submit" class="btn btn-primary"><i class="ph ph-paper-plane-tilt"></i> S'inscrire</button>
+        </div>
+        <p class="text-sm mt-sm" style="color:var(--mid-gray)"><i class="ph ph-lock-simple"></i> Gratuit · Désabonnement facile</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="navbar-brand" style="margin-bottom:16px"><div class="navbar-logo">C</div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></div><p>Collectif pour la Coopération, l'Éducation et le Progrès d'Haïti.</p></div>
+    <div><h4 class="footer-heading">Organisation</h4><ul class="footer-links"><li><a href="/pages/about.html">À Propos</a></li><li><a href="/pages/impact.html">Notre Impact</a></li></ul></div>
+    <div><h4 class="footer-heading">Agir</h4><ul class="footer-links"><li><a href="/pages/donate.html">Faire un Don</a></li><li><a href="/pages/get-involved.html">Bénévolat</a></li></ul></div>
+    <div><h4 class="footer-heading">Contact</h4><ul class="footer-links"><li>info@cocpeh.org</li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 COCPEH.</p></div>
+</div></footer>
+<div id="toast-container"></div>
+<script src="/js/main.js"></script>
+<script>
+const ARTICLES = [
+  {id:1,title:"COCPEH inaugure sa nouvelle clinique mobile dans le Sud",category:"Santé",excerpt:"La nouvelle clinique mobile de COCPEH a été inaugurée avec succès dans le département du Sud, desservant 8 communes réculées.",date:"2024-03-15",author:"Équipe COCPEH"},
+  {id:2,title:"Rapport annuel 2023 : 12 500 bénéficiaires atteints",category:"Rapport",excerpt:"Notre rapport annuel 2023 révèle un impact record avec 12 500 personnes bénéficiaires à travers tous nos programmes.",date:"2024-02-28",author:"Direction COCPEH"},
+  {id:3,title:"Nouveau partenariat avec l'UNICEF pour l'éducation",category:"Partenariat",excerpt:"COCPEH et l'UNICEF s'associent pour améliorer l'accès à l'éducation en Haïti via un programme d'infrastructures scolaires.",date:"2024-01-20",author:"Relations Internationales"},
+  {id:4,title:"Formation agricole : 200 familles transforment leur avenir",category:"Agriculture",excerpt:"200 familles ont reçu une formation en techniques agricoles modernes. Rendements améliorés de 40% en moyenne.",date:"2024-01-05",author:"Programme Agricole"},
+  {id:5,title:"Appel aux volontaires : rejoignez notre mission 2024",category:"Bénévolat",excerpt:"COCPEH lance un appel aux volontaires pour renforcer ses équipes sur le terrain. Postes disponibles dans 5 départements.",date:"2024-03-01",author:"RH COCPEH"},
+];
+
+const catColors = {Santé:'badge-teal',Rapport:'badge-accent',Partenariat:'badge-primary',Agriculture:'badge-success',Bénévolat:'badge-accent',Urgence:'badge-teal',Éducation:'badge-primary'};
+
+function formatDate(d){return new Date(d).toLocaleDateString('fr-FR',{year:'numeric',month:'long',day:'numeric'});}
+
+function renderArticle(a){
+  const colors = ['#0A2342','#00B4D8','#C8963E','#2EC4B6','#1a3a5c'];
+  const bg = colors[a.id % colors.length];
+  return `<div class="news-card card" data-cat="${a.category}">
+    <div class="news-card-img" style="background:linear-gradient(135deg,${bg}bb,${bg}66)">
+      <i class="ph ph-newspaper" style="font-size:3rem;color:white;opacity:0.3"></i>
+    </div>
+    <div class="news-card-body">
+      <div class="flex gap-sm mb-sm"><span class="badge ${catColors[a.category]||'badge-primary'}">${a.category}</span><span class="text-sm" style="color:var(--mid-gray)">${formatDate(a.date)}</span></div>
+      <h3 class="news-card-title">${a.title}</h3>
+      <p class="news-card-excerpt">${a.excerpt}</p>
+      <div class="news-card-footer">
+        <span class="text-sm" style="color:var(--mid-gray)"><i class="ph ph-user"></i> ${a.author}</span>
+        <a href="#" class="btn btn-outline btn-sm" onclick="showToast('Article complet bientôt disponible','info');return false;">Lire <i class="ph ph-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderArticles(data){document.getElementById('articles-grid').innerHTML=data.map(renderArticle).join('');}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  renderArticles(ARTICLES);
+
+  // Category filter
+  document.querySelectorAll('.news-filter-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.news-filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat=btn.dataset.cat;
+      renderArticles(cat?ARTICLES.filter(a=>a.category===cat):ARTICLES);
+    });
+  });
+
+  document.getElementById('load-more-btn')?.addEventListener('click',()=>{showToast('Tous les articles sont affichés.','info');});
+});
+</script>
+</body>
+</html>

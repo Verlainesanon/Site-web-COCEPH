@@ -16,15 +16,15 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(135deg, rgba(10,35,66,0.95) 0%, rgba(0,150,199,0.75) 60%, rgba(200,150,62,0.3) 100%),
-    url('/images/hero-bg.jpg') center/cover no-repeat;
-  background-color: #0A2342;
+    linear-gradient(135deg, rgba(27,77,62,0.92) 0%, rgba(0,77,153,0.75) 60%, rgba(230,57,70,0.3) 100%),
+    url('/images/drapeau.jpg') center/cover no-repeat;
+  background-color: #1B4D3E;
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 70% 50%, rgba(0,180,216,0.2) 0%, transparent 70%);
+  background: radial-gradient(ellipse at 70% 50%, rgba(42,121,85,0.2) 0%, transparent 70%);
 }
 
 /* Animated particles */

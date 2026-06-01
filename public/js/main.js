@@ -168,7 +168,7 @@ const TRANSLATIONS = {
   fr: {
     'nav.home': 'Accueil', 'nav.about': 'À Propos', 'nav.impact': 'Impact',
     'nav.projects': 'Projets', 'nav.involved': "S'Impliquer", 'nav.news': 'Actualités',
-    'nav.contact': 'Contact', 'nav.donate': 'Faire un Don',
+    'nav.contact': 'Contact', 'nav.donate': '<i class="ph ph-heart"></i> Faire un Don',
     'hero.label': 'ONG Internationale · Haïti',
     'hero.title': 'Bâtir un Haïti Meilleur Ensemble',
     'hero.subtitle': "COCPEH unit les communautés, les ressources et la solidarité internationale pour créer un changement durable et transformateur en Haïti.",
@@ -182,7 +182,7 @@ const TRANSLATIONS = {
   en: {
     'nav.home': 'Home', 'nav.about': 'About', 'nav.impact': 'Impact',
     'nav.projects': 'Projects', 'nav.involved': 'Get Involved', 'nav.news': 'News',
-    'nav.contact': 'Contact', 'nav.donate': 'Donate',
+    'nav.contact': 'Contact', 'nav.donate': '<i class="ph ph-heart"></i> Donate',
     'hero.label': 'International NGO · Haiti',
     'hero.title': 'Building a Better Haiti Together',
     'hero.subtitle': 'COCPEH unites communities, resources, and international solidarity to create lasting, transformative change in Haiti.',
@@ -196,7 +196,7 @@ const TRANSLATIONS = {
   ht: {
     'nav.home': 'Akèy', 'nav.about': 'Sou Nou', 'nav.impact': 'Enpak',
     'nav.projects': 'Pwojè', 'nav.involved': 'Enplike Ou', 'nav.news': 'Nouvèl',
-    'nav.contact': 'Kontakte', 'nav.donate': 'Fè yon Don',
+    'nav.contact': 'Kontakte', 'nav.donate': '<i class="ph ph-heart"></i> Fè yon Don',
     'hero.label': 'ONG Entènasyonal · Ayiti',
     'hero.title': 'Bati yon Ayiti Pi Bon Ansanm',
     'hero.subtitle': 'COCPEH ini kominote yo, resous yo ak solidarite entènasyonal pou kreye yon chanjman dirab nan Ayiti.',
@@ -226,7 +226,7 @@ function setLang(lang) {
   const t = TRANSLATIONS[lang] || TRANSLATIONS['fr'];
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n;
-    if (t[key]) el.textContent = t[key];
+    if (t[key]) el.innerHTML = t[key];
   });
 }
 
@@ -245,6 +245,50 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     }
   });
 });
+
+// ---- Fetch dynamic CMS Content ----
+async function loadCMSContent() {
+  try {
+    const res = await apiGet('/content');
+    Object.keys(res).forEach(key => {
+        // Expand TRANSLATIONS
+        TRANSLATIONS['fr'][key] = res[key].fr;
+        if(res[key].en) TRANSLATIONS['en'][key] = res[key].en;
+        if(res[key].ht) TRANSLATIONS['ht'][key] = res[key].ht;
+
+        // Automatically replace images if matching elements have data-cms-img attribute
+        if(res[key].image) {
+            const imgEls = document.querySelectorAll(`[data-cms-img="${key}"]`);
+            imgEls.forEach(el => {
+                if(el.tagName === 'IMG') el.src = res[key].image;
+                else el.style.backgroundImage = `url(${res[key].image})`;
+            });
+        }
+    });
+    // Reapply translations now that CMS data is loaded
+    setLang(getCurrentLang());
+  } catch (e) {
+    console.warn("Failed to load CMS content:", e);
+  }
+}
+loadCMSContent();
+
+// ---- Floating Contact Widget ----
+const fab = document.createElement('a');
+fab.href = '/pages/contact.html';
+fab.className = 'floating-contact-btn';
+fab.innerHTML = `<i class="ph ph-chat-circle-dots"></i>`;
+Object.assign(fab.style, {
+  position: 'fixed', bottom: '2rem', right: '2rem',
+  background: 'var(--primary)', color: '#000',
+  width: '60px', height: '60px', borderRadius: '50%',
+  display: 'flex', alignItems: 'center', justifyContent: 'center',
+  fontSize: '2rem', boxShadow: '0 8px 24px rgba(23,195,178,0.4)',
+  zIndex: '1000', transition: 'transform 0.3s'
+});
+fab.onmouseover = () => fab.style.transform = 'scale(1.1)';
+fab.onmouseout = () => fab.style.transform = 'scale(1)';
+document.body.appendChild(fab);
 
 // ---- Expose globals ----
 window.showToast = showToast;

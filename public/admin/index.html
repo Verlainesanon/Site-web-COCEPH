@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COCPEH - Admin Center</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --surface: #151b2b;
+            --surface-light: #1f293e;
+            --primary: #2EC4B6;
+            --accent: #FFB703;
+            --text: #e2e8f0;
+            --text-dim: #94a3b8;
+            --border: #2e3c54;
+            --radius: 8px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: var(--bg-color); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+        
+        .header { background: var(--surface); padding: 1rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: bold; font-size: 1.2rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
+        
+        .container { flex: 1; display: flex; padding: 2rem; max-width: 1300px; margin: 0 auto; width: 100%; gap: 2rem; }
+        
+        .nav { width: 220px; display: flex; flex-direction: column; gap: 0.5rem; }
+        .nav-link { padding: 0.75rem 1rem; border-radius: var(--radius); cursor: pointer; color: var(--text-dim); transition: 0.2s; display: flex; align-items: center; gap: 0.5rem; }
+        .nav-link:hover, .nav-link.active { background: var(--surface-light); color: var(--primary); }
+        
+        .content { flex: 1; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); padding: 2rem; min-height: 500px; overflow-y: auto;}
+        
+        .view { display: none; }
+        .view.active { display: block; }
+
+        h2 { margin-bottom: 1.5rem; font-weight: 500; font-size: 1.4rem; color: #fff; }
+        h3 { margin-bottom: 1rem; color: var(--primary); }
+        
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: var(--surface-light); padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--border); }
+        .stat-card .value { font-size: 2rem; font-weight: bold; color: var(--primary); margin-top: 0.5rem; }
+
+        input, textarea, select, button { background: var(--bg-color); color: var(--text); border: 1px solid var(--border); padding: 0.75rem 1rem; border-radius: var(--radius); width: 100%; outline: none; margin-bottom: 1rem; }
+        input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+        button { background: var(--primary); color: #000; font-weight: 600; cursor: pointer; border: none; transition: 0.2s; }
+        button:hover { opacity: 0.9; }
+
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 1rem; border-bottom: 1px solid var(--border); }
+        th { color: var(--text-dim); font-weight: 500; }
+        tr:hover td { background: rgba(255,255,255,0.02); }
+
+        .tag.new { background: var(--accent); color: #000; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+        
+        /* Grid form */
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+        /* Login Screen */
+        #login-screen { position: fixed; inset: 0; background: var(--bg-color); display: flex; align-items: center; justify-content: center; z-index: 100; }
+        .login-box { background: var(--surface); padding: 2.5rem; border-radius: var(--radius); border: 1px solid var(--border); width: 100%; max-width: 400px; }
+        .login-box h2 { text-align: center; color: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div id="login-screen">
+        <div class="login-box">
+            <h2><i class="ph ph-shield-check"></i> Accès Sécurisé</h2>
+            <p style="text-align: center; color: var(--text-dim); margin-bottom: 2rem;">Portail d'administration COCPEH</p>
+            <input type="text" id="username" placeholder="Identifiant" />
+            <input type="password" id="password" placeholder="Mot de passe" />
+            <button id="login-btn">Connexion</button>
+            <p id="login-err" style="color: #ef4444; text-align: center; display: none;">Identifiants invalides</p>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" style="display: none; height: 100vh;">
+        <header class="header">
+            <div class="logo">
+                <i class="ph ph-hexagon"></i> COCPEH CMS
+            </div>
+            <div>
+                <span id="user-display" style="margin-right: 1rem; color: var(--text-dim);"></span>
+                <button id="logout-btn" style="width: auto; padding: 0.5rem 1rem; background: var(--surface-light); color: var(--text);">Déconnexion</button>
+            </div>
+        </header>
+
+        <div class="container">
+            <aside class="nav">
+                <div class="nav-link active" data-target="dashboard"><i class="ph ph-squares-four"></i> Dashboard</div>
+                <div class="nav-link" data-target="content"><i class="ph ph-text-aa"></i> Contenus (Pages)</div>
+                <div class="nav-link" data-target="news"><i class="ph ph-newspaper"></i> Actualités</div>
+                <div class="nav-link" data-target="projects"><i class="ph ph-folders"></i> Projets & Géo</div>
+                <div class="nav-link" data-target="messages"><i class="ph ph-envelope-simple"></i> Messages</div>
+                <div class="nav-link" data-target="finances"><i class="ph ph-currency-circle-dollar"></i> Finances & Devises</div>
+                <div class="nav-link" data-target="users"><i class="ph ph-users"></i> Sécurité</div>
+            </aside>
+
+            <main class="content">
+                <!-- Dashboard -->
+                <div id="v-dashboard" class="view active">
+                    <h2>Vue d'ensemble</h2>
+                    <div class="card-grid">
+                        <div class="stat-card">
+                            <div style="color: var(--text-dim)">Total Messages</div>
+                            <div class="value" id="stat-contacts">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div style="color: var(--text-dim)">Actualités Publiées</div>
+                            <div class="value" id="stat-news">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Site Content -->
+                <div id="v-content" class="view">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h2 style="margin: 0;">Gestion des Textes & Images du Site</h2>
+                        <button id="show-add-content" style="width: auto; margin: 0;"><i class="ph ph-plus"></i> Ajouter Bloc</button>
+                    </div>
+                    <div id="form-content" style="display: none; background: var(--surface-light); padding: 1.5rem; border-radius: var(--radius); margin-bottom: 2rem;">
+                        <h3>Éditer / Créer un bloc de contenu</h3>
+                        <div class="form-row">
+                            <input type="text" id="cnt-key" placeholder="Clé unique (ex: about.history)" />
+                            <input type="text" id="cnt-page" placeholder="Page associée (ex: A Propos)" />
+                        </div>
+                        <div class="form-row-3">
+                            <textarea id="cnt-fr" placeholder="Contenu en Français..." rows="4"></textarea>
+                            <textarea id="cnt-en" placeholder="Contenu en Anglais..." rows="4"></textarea>
+                            <textarea id="cnt-ht" placeholder="Contenu en Créole..." rows="4"></textarea>
+                        </div>
+                        <input type="file" id="cnt-image" accept="image/*" />
+                        <div style="display: flex; gap: 1rem;">
+                            <button id="btn-save-content">Enregistrer le bloc</button>
+                            <button onclick="document.getElementById('form-content').style.display='none'" style="background: var(--surface); color: var(--text);">Annuler</button>
+                        </div>
+                    </div>
+                    <table id="table-content">
+                        <thead><tr><th>Page</th><th>Clé</th><th>Aperçu FR</th><th>Actions</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <!-- News -->
+                <div id="v-news" class="view">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h2 style="margin: 0;">Gestion des Actualités</h2>
+                        <button id="show-add-news" style="width: auto; margin: 0;"><i class="ph ph-plus"></i> Publier</button>
+                    </div>
+
+                    <div id="form-news" style="display: none; background: var(--surface-light); padding: 1.5rem; border-radius: var(--radius); margin-bottom: 2rem;">
+                        <h3>Nouvelle Actualité (Multi-langue)</h3>
+                        <div class="form-row-3">
+                            <input type="text" id="n-fr" placeholder="Titre (FR)" />
+                            <input type="text" id="n-en" placeholder="Titre (EN)" />
+                            <input type="text" id="n-ht" placeholder="Titre (HT)" />
+                        </div>
+                        <div class="form-row-3">
+                            <textarea id="nc-fr" placeholder="Contenu (FR)" rows="5"></textarea>
+                            <textarea id="nc-en" placeholder="Contenu (EN)" rows="5"></textarea>
+                            <textarea id="nc-ht" placeholder="Contenu (HT)" rows="5"></textarea>
+                        </div>
+                        <label>Image de l'actualité :</label>
+                        <input type="file" id="news-img" accept="image/*" />
+                        <div style="display: flex; gap: 1rem;">
+                            <button id="btn-save-news">Publier l'actualité</button>
+                            <button onclick="document.getElementById('form-news').style.display='none'" style="background: var(--surface); color: var(--text);">Annuler</button>
+                        </div>
+                    </div>
+
+                    <table id="table-news">
+                        <thead><tr><th>Date</th><th>Titre (FR)</th><th>Actions</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <!-- Projects -->
+                <div id="v-projects" class="view">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h2 style="margin: 0;">Gestion des Projets Géolocalisés</h2>
+                        <button id="show-add-project" style="width: auto; margin: 0;"><i class="ph ph-plus"></i> Ajouter Projet</button>
+                    </div>
+
+                    <div id="form-project" style="display: none; background: var(--surface-light); padding: 1.5rem; border-radius: var(--radius); margin-bottom: 2rem;">
+                        <h3>Nouveau Projet</h3>
+                        <div class="form-row-3">
+                            <input type="text" id="p-t-fr" placeholder="Titre (FR)" />
+                            <input type="text" id="p-t-en" placeholder="Titre (EN)" />
+                            <input type="text" id="p-t-ht" placeholder="Titre (HT)" />
+                        </div>
+                        <div class="form-row-3">
+                            <textarea id="p-d-fr" placeholder="Description (FR)" rows="3"></textarea>
+                            <textarea id="p-d-en" placeholder="Description (EN)" rows="3"></textarea>
+                            <textarea id="p-d-ht" placeholder="Description (HT)" rows="3"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <select id="p-dep">
+                                <option value="Ouest">Ouest</option><option value="Nord">Nord</option><option value="Artibonite">Artibonite</option>
+                                <option value="Sud">Sud</option><option value="Nippes">Nippes</option><option value="Nord-Est">Nord-Est</option>
+                                <option value="Nord-Ouest">Nord-Ouest</option><option value="Centre">Centre</option><option value="Sud-Est">Sud-Est</option><option value="Grand-Anse">Grand-Anse</option>
+                            </select>
+                            <input type="text" id="p-city" placeholder="Ville ou Localité" />
+                        </div>
+                        <div class="form-row">
+                            <input type="number" id="p-lat" placeholder="Latitude (ex: 18.54)" step="any" />
+                            <input type="number" id="p-lng" placeholder="Longitude (ex: -72.33)" step="any" />
+                        </div>
+                        <select id="p-status">
+                            <option value="active">En cours (Actif)</option>
+                            <option value="completed">Terminé (Complété)</option>
+                        </select>
+                        <label>Images / Galerie (plusieurs fichiers possibles) :</label>
+                        <input type="file" id="p-imgs" accept="image/*" multiple />
+                        <div style="display: flex; gap: 1rem;">
+                            <button id="btn-save-project">Enregistrer</button>
+                            <button onclick="document.getElementById('form-project').style.display='none'" style="background: var(--surface); color: var(--text);">Annuler</button>
+                        </div>
+                    </div>
+
+                    <table id="table-projects">
+                        <thead><tr><th>Titre</th><th>Lieu</th><th>Statut</th><th>Actions</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <!-- Messages -->
+                <div id="v-messages" class="view">
+                    <h2>Messages Reçus (Contact)</h2>
+                    <table id="table-messages">
+                        <thead><tr><th>Status</th><th>Date</th><th>Nom</th><th>Email</th><th>Actions</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <!-- Finances & Devises -->
+                <div id="v-finances" class="view">
+                    <h2>Taux de Change Automatiques</h2>
+                    <p style="color:var(--text-dim); margin-bottom:1.5rem;">Modifiez le taux de change pour l'application des dons multidevises.</p>
+                    <div style="background: var(--surface-light); padding: 1.5rem; border-radius: var(--radius); max-width: 500px;">
+                        <label>Taux USD -> HTG (Gourdes)</label>
+                        <input type="number" id="rate-usd" step="any" />
+                        <label>Taux EUR -> HTG (Gourdes)</label>
+                        <input type="number" id="rate-eur" step="any" />
+                        <button id="btn-save-rates">Sauvegarder les Taux</button>
+                    </div>
+                </div>
+
+                <!-- Users & Security -->
+                <div id="v-users" class="view">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h2 style="margin: 0;">Sécurité & Utilisateurs</h2>
+                        <button id="show-add-user" style="width: auto; margin: 0;"><i class="ph ph-user-plus"></i> Nouvel Admin</button>
+                    </div>
+                    <div id="form-user" style="display: none; background: var(--surface-light); padding: 1.5rem; border-radius: var(--radius); margin-bottom: 2rem;">
+                        <h3>Ajouter Administrateur</h3>
+                        <div class="form-row">
+                            <input type="text" id="usr-name" placeholder="Nom d'utilisateur" />
+                            <input type="password" id="usr-pass" placeholder="Mot de passe" />
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <button id="btn-save-user">Créer l'Administrateur</button>
+                            <button onclick="document.getElementById('form-user').style.display='none'" style="background: var(--surface); color: var(--text);">Annuler</button>
+                        </div>
+                    </div>
+                    <div id="form-password" style="background: var(--surface-light); padding: 1.5rem; border-radius: var(--radius); margin-bottom: 2rem;">
+                        <h3>Modifier mon mot de passe</h3>
+                        <div class="form-row">
+                            <input type="password" id="pwd-old" placeholder="Mot de passe actuel" />
+                            <input type="password" id="pwd-new" placeholder="Nouveau mot de passe (min 8 car.)" />
+                        </div>
+                        <button id="btn-change-pwd">Mettre à jour mot de passe</button>
+                    </div>
+                    <table id="table-users">
+                        <thead><tr><th>Nom d'utilisateur</th><th>Rôle</th><th>Actions</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Message -->
+    <div id="msg-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 200; align-items: center; justify-content: center;">
+        <div style="background: var(--surface); padding: 2rem; border-radius: var(--radius); width: 100%; max-width: 600px; border: 1px solid var(--border);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3 id="m-name" style="color: var(--primary);margin:0;"></h3>
+                <button onclick="document.getElementById('msg-modal').style.display='none'" style="width:auto; padding:0.3rem 0.6rem; background: transparent; color: white;">✕</button>
+            </div>
+            <p id="m-email" style="color: var(--text-dim); margin-bottom: 1.5rem;"></p>
+            <div id="m-content" style="background: var(--bg-color); padding: 1rem; border-radius: var(--radius); min-height: 100px; line-height: 1.6;"></div>
+            <br>
+            <a id="m-reply" href="" style="display: inline-block; padding: 0.8rem 1.5rem; background: var(--primary); color: #000; text-decoration: none; border-radius: var(--radius); font-weight: bold;"><i class="ph ph-paper-plane-tilt"></i> Répondre par Email</a>
+        </div>
+    </div>
+
+    <script>
+        const API = '/api/admin';
+        let token = localStorage.getItem('cocpeh_token');
+
+        // Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+                e.currentTarget.classList.add('active');
+                document.getElementById('v-' + e.currentTarget.dataset.target).classList.add('active');
+            });
+        });
+
+        // Utils for Base64 File encoding
+        const toBase64 = file => new Promise((resolve, reject) => {
+            if(!file) resolve('');
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = error => reject(error);
+        });
+
+        async function fetchAPI(endpoint, options = {}) {
+            if (!options.headers) options.headers = {};
+            options.headers['Authorization'] = 'Bearer ' + token;
+            if (!options.headers['Content-Type'] && options.body && typeof options.body === 'string') {
+                options.headers['Content-Type'] = 'application/json';
+            }
+            const res = await fetch(API + endpoint, options);
+            if (res.status === 401 || res.status === 403) { logout(); throw new Error('Unauthorized'); }
+            return res.json();
+        }
+
+        async function init() {
+            if (!token) return;
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main-app').style.display = 'flex';
+            document.getElementById('user-display').innerText = '@' + localStorage.getItem('cocpeh_user');
+
+            loadDashboard(); loadContent(); loadNews(); loadProjects(); loadMessages(); loadSettings(); loadUsers();
+        }
+
+        function logout() {
+            localStorage.removeItem('cocpeh_token');
+            localStorage.removeItem('cocpeh_user');
+            location.reload();
+        }
+        document.getElementById('logout-btn').onclick = logout;
+
+        // Login
+        document.getElementById('login-btn').onclick = async () => {
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+            try {
+                const res = await fetch(API + '/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u, password: p }) });
+                const data = await res.json();
+                if (data.token) { token = data.token; localStorage.setItem('cocpeh_token', token); localStorage.setItem('cocpeh_user', data.username); init(); } 
+                else { document.getElementById('login-err').style.display = 'block'; }
+            } catch (e) {}
+        };
+
+        async function loadDashboard() {
+            try {
+                const data = await fetchAPI('/stats');
+                document.getElementById('stat-contacts').innerText = data.contacts;
+                document.getElementById('stat-news').innerText = data.news;
+            } catch (e) {}
+        }
+
+        /* ============== CONTENT CMS ================ */
+        async function loadContent() {
+            try {
+                const data = await fetchAPI('/content');
+                const tbody = document.querySelector('#table-content tbody');
+                tbody.innerHTML = '';
+                data.forEach(c => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `<td><span class="badge" style="background:#2e3c54;padding:4px"># ${c.page}</span></td>
+                                    <td><strong>${c.key}</strong></td>
+                                    <td>${c.content_fr ? c.content_fr.substring(0,30)+'...' : (c.image_data?'[Image]':'')}</td>
+                                    <td><button onclick="delContent('${c.key}')" style="background:transparent;color:#ef4444;padding:0;"><i class="ph ph-trash"></i></button></td>`;
+                    tbody.appendChild(tr);
+                });
+            } catch(e){}
+        }
+        document.getElementById('show-add-content').onclick = () => document.getElementById('form-content').style.display='block';
+        document.getElementById('btn-save-content').onclick = async () => {
+            const file = document.getElementById('cnt-image').files[0];
+            const base64 = file ? await toBase64(file) : '';
+            await fetchAPI('/content', { method: 'POST', body: JSON.stringify({
+                key: document.getElementById('cnt-key').value,
+                page: document.getElementById('cnt-page').value,
+                content_fr: document.getElementById('cnt-fr').value,
+                content_en: document.getElementById('cnt-en').value,
+                content_ht: document.getElementById('cnt-ht').value,
+                image_data: base64
+            })});
+            document.getElementById('form-content').style.display='none';
+            loadContent();
+        };
+        window.delContent = async (k) => { if(confirm('Supprimer ?')) { await fetchAPI('/content/'+k, {method:'DELETE'}); loadContent(); } };
+
+        /* ============== NEWS ================ */
+        async function loadNews() {
+            try {
+                const news = await fetchAPI('/news');
+                const tbody = document.querySelector('#table-news tbody');
+                tbody.innerHTML = '';
+                news.forEach(n => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `<td>${new Date(n.date).toLocaleDateString('fr-FR')}</td>
+                                    <td><strong>${n.title}</strong></td>
+                                    <td><button onclick="deleteNews(${n.id})" style="background:transparent;color:#ef4444;padding:0;"><i class="ph ph-trash"></i></button></td>`;
+                    tbody.appendChild(tr);
+                });
+            } catch(e){}
+        }
+        document.getElementById('show-add-news').onclick = () => document.getElementById('form-news').style.display = 'block';
+        document.getElementById('btn-save-news').onclick = async () => {
+            const file = document.getElementById('news-img').files[0];
+            const base64 = file ? await toBase64(file) : '';
+            await fetchAPI('/news', { method: 'POST', body: JSON.stringify({
+                title: document.getElementById('n-fr').value, title_en: document.getElementById('n-en').value, title_ht: document.getElementById('n-ht').value,
+                content: document.getElementById('nc-fr').value, content_en: document.getElementById('nc-en').value, content_ht: document.getElementById('nc-ht').value,
+                image: base64
+            })});
+            document.getElementById('form-news').style.display='none'; loadNews(); loadDashboard();
+        };
+        window.deleteNews = async (id) => { if(confirm('Supprimer ?')){ await fetchAPI('/news/'+id, {method:'DELETE'}); loadNews(); } };
+
+        /* ============== PROJECTS (MULTI-IMAGE Geo) ================ */
+        async function loadProjects() {
+            try {
+                const projs = await fetchAPI('/projects');
+                const tbody = document.querySelector('#table-projects tbody');
+                tbody.innerHTML = '';
+                projs.forEach(p => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `<td><strong>${p.title}</strong></td>
+                                    <td>${p.department} - ${p.city}</td>
+                                    <td><span class="badge ${p.status==='active'?'badge-teal':'badge-success'}" style="background:var(--primary);color:#000;padding:2px 8px;border-radius:4px">${p.status}</span></td>
+                                    <td><button onclick="deleteProject(${p.id})" style="background:transparent;color:#ef4444;padding:0;"><i class="ph ph-trash"></i></button></td>`;
+                    tbody.appendChild(tr);
+                });
+            } catch(e){}
+        }
+        document.getElementById('show-add-project').onclick = () => document.getElementById('form-project').style.display = 'block';
+        document.getElementById('btn-save-project').onclick = async () => {
+            const files = document.getElementById('p-imgs').files;
+            const images = [];
+            for(let i=0; i<files.length; i++) images.push(await toBase64(files[i]));
+
+            await fetchAPI('/projects', { method: 'POST', body: JSON.stringify({
+                title: document.getElementById('p-t-fr').value, title_en: document.getElementById('p-t-en').value, title_ht: document.getElementById('p-t-ht').value,
+                description: document.getElementById('p-d-fr').value, description_en: document.getElementById('p-d-en').value, description_ht: document.getElementById('p-d-ht').value,
+                department: document.getElementById('p-dep').value, city: document.getElementById('p-city').value,
+                lat: document.getElementById('p-lat').value, lng: document.getElementById('p-lng').value,
+                status: document.getElementById('p-status').value, images
+            })});
+            document.getElementById('form-project').style.display='none'; loadProjects();
+        };
+        window.deleteProject = async (id) => { if(confirm('Supprimer ce projet ?')){ await fetchAPI('/projects/'+id,{method:'DELETE'}); loadProjects(); }};
+
+        /* ============== SETTINGS ================ */
+        async function loadSettings() {
+            const data = await fetchAPI('/settings');
+            data.forEach(s => {
+                if(s.key === 'RATE_USD') document.getElementById('rate-usd').value = s.value;
+                if(s.key === 'RATE_EUR') document.getElementById('rate-eur').value = s.value;
+            });
+        }
+        document.getElementById('btn-save-rates').onclick = async () => {
+            const eur = document.getElementById('rate-eur').value;
+            const usd = document.getElementById('rate-usd').value;
+            await fetchAPI('/settings', { method: 'POST', body: JSON.stringify({ settings: [{key:'RATE_EUR',value:eur},{key:'RATE_USD',value:usd}]}) });
+            alert("Taux sauvegardés !");
+        };
+
+        /* ============== USERS ================ */
+        async function loadUsers() {
+            try {
+                const users = await fetchAPI('/users');
+                const tbody = document.querySelector('#table-users tbody');
+                tbody.innerHTML = '';
+                users.forEach(u => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `<td><strong>${u.username}</strong></td><td>${u.role}</td>
+                                    <td><button onclick="deleteUser(${u.id})" style="background:transparent;color:#ef4444;padding:0;"><i class="ph ph-trash"></i></button></td>`;
+                    tbody.appendChild(tr);
+                });
+            } catch(e){}
+        }
+        document.getElementById('show-add-user').onclick = () => document.getElementById('form-user').style.display='block';
+        document.getElementById('btn-save-user').onclick = async () => {
+            const obj = { username: document.getElementById('usr-name').value, password: document.getElementById('usr-pass').value };
+            const res = await fetch(API+'/users',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(obj)});
+            const data = await res.json(); if(data.error) return alert(data.error);
+            document.getElementById('form-user').style.display='none'; loadUsers();
+        };
+        window.deleteUser = async (id) => { if(confirm('Supprimer cet utilisateur ?')){ await fetchAPI('/users/'+id,{method:'DELETE'}); loadUsers(); }};
+        document.getElementById('btn-change-pwd').onclick = async () => {
+            const obj = { oldPassword: document.getElementById('pwd-old').value, newPassword: document.getElementById('pwd-new').value };
+            const res = await fetch(API+'/users/password',{method:'PUT',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(obj)});
+            const data = await res.json(); if(data.error) return alert(data.error);
+            alert("Mot de passe mis à jour !");
+        };
+
+        /* ============== MESSAGES ================ */
+        async function loadMessages() {
+            try {
+                const res = await fetch('/api/contact'); 
+                const data = await res.json();
+                const tbody = document.querySelector('#table-messages tbody');
+                tbody.innerHTML = '';
+                data.contacts.forEach(c => {
+                    const tr = document.createElement('tr');
+                    const flag = c.read ? '' : '<span class="tag new">NOU</span>';
+                    tr.innerHTML = `<td>${flag}</td><td>${new Date(c.date).toLocaleDateString('fr-FR')}</td><td>${c.name}</td><td>${c.email}</td>
+                                    <td><button onclick="viewMsg(${c.id})" style="padding:0.4rem 0.8rem;width:auto;margin:0;">Ouvrir</button></td>`;
+                    tbody.appendChild(tr);
+                });
+                window._messagesData = data.contacts;
+            } catch (e) {}
+        }
+        window.viewMsg = async (id) => {
+            const msg = window._messagesData.find(x => x.id === id); if (!msg) return;
+            document.getElementById('m-name').innerText = msg.name; document.getElementById('m-email').innerText = msg.email; document.getElementById('m-content').innerText = msg.message;
+            document.getElementById('m-reply').href = `mailto:${msg.email}?subject=Réponse depuis COCPEH&body=\n\n--- Votre message ---\n${msg.message}`;
+            document.getElementById('msg-modal').style.display = 'flex';
+            if (!msg.read) { await fetchAPI('/contact/' + id + '/read', { method: 'POST' }); loadMessages(); }
+        };
+
+        if (token) init();
+    </script>
+</body>
+</html>

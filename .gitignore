@@ -5,3 +5,7 @@ mingit.zip
 mingit2/
 mingit2.zip
 .env
+backend/db/data.db
+backend/db/data.db-shm
+backend/db/data.db-wal
+backend/db/data.db-journal

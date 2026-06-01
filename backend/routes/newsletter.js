@@ -1,5 +1,16 @@
 const express = require('express');
+const helmet = require('helmet');
 const router = express.Router();
+router.use(helmet.contentSecurityPolicy({
+  directives: {
+    defaultSrc: ["'self'"],
+    scriptSrc: ["'self'", "'unsafe-inline'"],
+    styleSrc: ["'self'", "'unsafe-inline'"],
+    imgSrc: ["'self'", "data:"],
+    connectSrc: ["'self'"]
+  }
+}));
+
 const { getDB } = require('../db/database');
 
 // POST /api/newsletter

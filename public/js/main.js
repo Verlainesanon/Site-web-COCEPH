@@ -164,34 +164,9 @@ function setActiveNav() {
 setActiveNav();
 
 // ---- Language System ----
-// Translations are now loaded globally via window.TRANSLATIONS from i18n.js
-const TRANSLATIONS = window.TRANSLATIONS || {};
-
-function getCurrentLang() {
-  return localStorage.getItem(LANG_KEY) || 'fr';
-}
-
-function setLang(lang) {
-  localStorage.setItem(LANG_KEY, lang);
-  document.documentElement.lang = lang;
-
-  // Update lang buttons
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
-  });
-
-  // Apply translations
-  const t = TRANSLATIONS[lang] || TRANSLATIONS['fr'];
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.dataset.i18n;
-    if (t[key]) el.innerHTML = t[key];
-  });
-}
-
-// Init language
-window.setLang = setLang;
-const initLang = getCurrentLang();
-if (initLang !== 'fr') setLang(initLang);
+// Replaced by Google Translate Widget
+window.setLang = function() {}; // Dummy function in case it's called
+function getCurrentLang() { return 'fr'; }
 
 // ---- Smooth scroll for anchor links ----
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {

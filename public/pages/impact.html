@@ -25,7 +25,7 @@
       <li><a href="/pages/contact.html" class="nav-link" data-i18n="nav.contact">Contact</a></li>
     </ul>
     <div class="navbar-actions">
-      <div class="lang-switcher"><button class="lang-btn active" onclick="setLang('fr')">FR</button><button class="lang-btn" onclick="setLang('en')">EN</button><button class="lang-btn" onclick="setLang('ht')">HT</button></div>
+      <div id="google_translate_element" style="margin-right:16px;"></div>
       <a href="/pages/donate.html" class="btn btn-primary btn-sm" data-i18n="nav.donate"><i class="ph ph-heart"></i> Faire un Don</a>
       <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
     </div>
@@ -185,7 +185,6 @@
 </div></footer>
 
 <div id="toast-container"></div>
-<script src="/js/i18n.js"></script>
 <script src="/js/main.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -224,5 +223,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 </script>
+
+<!-- Google Translate -->
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'fr', 
+    includedLanguages: 'fr,en,ht', 
+    layout: google.translate.TranslateElement.InlineLayout.SIMPLE, 
+    autoDisplay: false
+  }, 'google_translate_element');
+}
+</script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>

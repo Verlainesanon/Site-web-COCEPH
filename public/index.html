@@ -43,11 +43,7 @@
       </ul>
 
       <div class="navbar-actions">
-        <div class="lang-switcher" role="group" aria-label="Sélecteur de langue">
-          <button class="lang-btn active" onclick="setLang('fr')" aria-label="Français">FR</button>
-          <button class="lang-btn" onclick="setLang('en')" aria-label="English">EN</button>
-          <button class="lang-btn" onclick="setLang('ht')" aria-label="Kreyòl">HT</button>
-        </div>
+        <div id="google_translate_element" style="margin-right:16px;"></div>
         <a href="/pages/donate.html" class="btn btn-primary btn-sm" data-i18n="nav.donate">
           <i class="ph ph-heart"></i> Faire un Don
         </a>
@@ -532,8 +528,21 @@
 
 <!-- Scripts -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="/js/i18n.js"></script>
+
 <script src="/js/main.js"></script>
 <script src="/js/home.js"></script>
+
+<!-- Google Translate -->
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'fr', 
+    includedLanguages: 'fr,en,ht', 
+    layout: google.translate.TranslateElement.InlineLayout.SIMPLE, 
+    autoDisplay: false
+  }, 'google_translate_element');
+}
+</script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>

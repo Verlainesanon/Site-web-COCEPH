@@ -164,50 +164,8 @@ function setActiveNav() {
 setActiveNav();
 
 // ---- Language System ----
-const TRANSLATIONS = {
-  fr: {
-    'nav.home': 'Accueil', 'nav.about': 'À Propos', 'nav.impact': 'Impact',
-    'nav.projects': 'Projets', 'nav.involved': "S'Impliquer", 'nav.news': 'Actualités',
-    'nav.contact': 'Contact', 'nav.donate': '<i class="ph ph-heart"></i> Faire un Don',
-    'hero.label': 'ONG Internationale · Haïti',
-    'hero.title': 'Bâtir un Haïti Meilleur Ensemble',
-    'hero.subtitle': "COCPEH unit les communautés, les ressources et la solidarité internationale pour créer un changement durable et transformateur en Haïti.",
-    'hero.cta1': 'Faire un Don', 'hero.cta2': 'Nous Rejoindre', 'hero.cta3': "Découvrir Notre Impact",
-    'stats.beneficiaries': 'Bénéficiaires', 'stats.projects': 'Projets Actifs',
-    'stats.years': "Années d'Impact", 'stats.volunteers': 'Volontaires', 'stats.partners': 'Partenaires',
-    'mission.label': 'Notre Mission', 'mission.title': "Changer des Vies, Transformer des Communautés",
-    'newsletter.title': 'Recevez Nos Actualités',
-    'donate_cta.title': "Votre Don Change une Vie Aujourd'hui",
-  },
-  en: {
-    'nav.home': 'Home', 'nav.about': 'About', 'nav.impact': 'Impact',
-    'nav.projects': 'Projects', 'nav.involved': 'Get Involved', 'nav.news': 'News',
-    'nav.contact': 'Contact', 'nav.donate': '<i class="ph ph-heart"></i> Donate',
-    'hero.label': 'International NGO · Haiti',
-    'hero.title': 'Building a Better Haiti Together',
-    'hero.subtitle': 'COCPEH unites communities, resources, and international solidarity to create lasting, transformative change in Haiti.',
-    'hero.cta1': 'Make a Donation', 'hero.cta2': 'Join Us', 'hero.cta3': 'Discover Our Impact',
-    'stats.beneficiaries': 'Beneficiaries', 'stats.projects': 'Active Projects',
-    'stats.years': 'Years of Impact', 'stats.volunteers': 'Volunteers', 'stats.partners': 'Partners',
-    'mission.label': 'Our Mission', 'mission.title': 'Changing Lives, Transforming Communities',
-    'newsletter.title': 'Get Our News',
-    'donate_cta.title': 'Your Donation Changes a Life Today',
-  },
-  ht: {
-    'nav.home': 'Akèy', 'nav.about': 'Sou Nou', 'nav.impact': 'Enpak',
-    'nav.projects': 'Pwojè', 'nav.involved': 'Enplike Ou', 'nav.news': 'Nouvèl',
-    'nav.contact': 'Kontakte', 'nav.donate': '<i class="ph ph-heart"></i> Fè yon Don',
-    'hero.label': 'ONG Entènasyonal · Ayiti',
-    'hero.title': 'Bati yon Ayiti Pi Bon Ansanm',
-    'hero.subtitle': 'COCPEH ini kominote yo, resous yo ak solidarite entènasyonal pou kreye yon chanjman dirab nan Ayiti.',
-    'hero.cta1': 'Fè yon Don', 'hero.cta2': 'Rantre Nan Ekip', 'hero.cta3': 'Dekouvri Enpak Nou',
-    'stats.beneficiaries': 'Benefisyè', 'stats.projects': 'Pwojè Aktif',
-    'stats.years': 'Ane Enpak', 'stats.volunteers': 'Volontè', 'stats.partners': 'Patnè',
-    'mission.label': 'Misyon Nou', 'mission.title': 'Chanje Lavi, Transfòme Kominote',
-    'newsletter.title': 'Resevwa Nouvèl Nou',
-    'donate_cta.title': 'Don Ou Chanje yon Lavi Jodi a',
-  }
-};
+// Translations are now loaded globally via window.TRANSLATIONS from i18n.js
+const TRANSLATIONS = window.TRANSLATIONS || {};
 
 function getCurrentLang() {
   return localStorage.getItem(LANG_KEY) || 'fr';

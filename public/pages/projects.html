@@ -77,7 +77,12 @@
 <section class="section" style="padding-top:var(--space-xl)">
   <div class="container">
     <!-- Interactive Map -->
-    <div class="projects-map-wrapper" data-reveal>
+    <div class="projects-map-wrapper" style="position:relative;" data-reveal>
+      <div class="osm-tools" style="position:absolute; top:20px; right:20px; z-index:1000; display:flex; gap:10px;">
+        <input type="text" id="osm-search-input" placeholder="Rechercher un lieu..." style="padding:10px 15px; border:none; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.15); font-family:var(--font-primary); outline:none;">
+        <button id="osm-search-btn" class="btn btn-teal" style="padding:10px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.15);" aria-label="Rechercher"><i class="ph ph-magnifying-glass"></i></button>
+        <button id="osm-geo-btn" class="btn btn-secondary" style="padding:10px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.15);" aria-label="Ma position" title="Ma position"><i class="ph ph-navigation-arrow"></i></button>
+      </div>
       <div id="projects-map"></div>
       <div class="map-controls">
         <div class="map-legend">
@@ -116,10 +121,10 @@
 
 <footer class="footer"><div class="container">
   <div class="footer-grid">
-    <div class="footer-brand"><div class="navbar-brand" style="margin-bottom:16px"><div class="navbar-logo"><img src="/images/logo.jpg" alt="Logo COCPEH" /></div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></div><p>Collectif pour la Coopération, l'Éducation et le Progrès d'Haïti.</p><div class="footer-social"><a href="#" class="social-btn"><i class="ph ph-facebook-logo"></i></a><a href="#" class="social-btn"><i class="ph ph-instagram-logo"></i></a><a href="#" class="social-btn"><i class="ph ph-linkedin-logo"></i></a></div></div>
+    <div class="footer-brand"><div class="navbar-brand" style="margin-bottom:16px"><div class="navbar-logo"><img src="/images/logo.jpg" alt="Logo COCPEH" /></div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></div><p>Collectif des Citoyens Progressistes pour l'Épanouissement et le Développement d'Haïti (COCPEH). Enregistrée au MAST sous le numéro STC-38795.</p><div class="footer-social"><a href="#" class="social-btn"><i class="ph ph-facebook-logo"></i></a><a href="#" class="social-btn"><i class="ph ph-instagram-logo"></i></a><a href="#" class="social-btn"><i class="ph ph-linkedin-logo"></i></a></div></div>
     <div><h4 class="footer-heading">Organisation</h4><ul class="footer-links"><li><a href="/pages/about.html">À Propos</a></li><li><a href="/pages/impact.html">Notre Impact</a></li><li><a href="/pages/projects.html">Nos Projets</a></li></ul></div>
     <div><h4 class="footer-heading">Agir</h4><ul class="footer-links"><li><a href="/pages/donate.html">Faire un Don</a></li><li><a href="/pages/get-involved.html">Bénévolat</a></li></ul></div>
-    <div><h4 class="footer-heading">Contact</h4><ul class="footer-links"><li>Port-au-Prince, Haïti</li><li>info@cocpeh.org</li></ul></div>
+    <div><h4 class="footer-heading">Contact</h4><ul class="footer-links"><li>#50, Avenue Magloire Ambroise, Port-au-Prince</li><li>cocpehorg@gmail.com</li></ul></div>
   </div>
   <div class="footer-bottom"><p>© 2024 COCPEH. Tous droits réservés.</p><div class="footer-bottom-links"><a href="#">Confidentialité</a><a href="#">CGU</a></div></div>
 </div></footer>
@@ -127,6 +132,7 @@
 <div id="toast-container"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/i18n.js"></script>
 <script src="/js/main.js"></script>
 <script>
 let PROJECTS_DATA = [];
@@ -220,7 +226,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   let map;
   if (window.L) {
     map = L.map('projects-map', { center: [18.9712, -72.3288], zoom: 7, scrollWheelZoom: false });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png').addTo(map);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
   }
 
   try {
@@ -243,6 +249,49 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch(e) {
       console.warn("Failed loading projects", e);
   }
+
+  // OpenStreetMap Search (Nominatim)
+  document.getElementById('osm-search-btn')?.addEventListener('click', async () => {
+    const q = document.getElementById('osm-search-input').value;
+    if (!q) return;
+    try {
+      const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}`);
+      const data = await res.json();
+      if (data && data.length > 0) {
+        const lat = data[0].lat;
+        const lon = data[0].lon;
+        if(map) {
+           map.setView([lat, lon], 14);
+           L.marker([lat, lon]).addTo(map).bindPopup(`<strong>Résultat:</strong><br>${data[0].display_name}`).openPopup();
+        }
+      } else {
+        alert("Lieu non trouvé.");
+      }
+    } catch (e) {
+      console.error("Erreur de recherche:", e);
+    }
+  });
+
+  // Geolocation
+  document.getElementById('osm-geo-btn')?.addEventListener('click', () => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          if(map) {
+             L.marker([lat, lon]).addTo(map).bindPopup("📍 Vous êtes ici").openPopup();
+             map.setView([lat, lon], 15);
+          }
+        },
+        (error) => {
+          alert("Impossible d'obtenir votre position. Veuillez vérifier vos autorisations.");
+        }
+      );
+    } else {
+      alert("La géolocalisation n'est pas supportée par votre navigateur.");
+    }
+  });
 
   // Filters
   function applyFilters() {

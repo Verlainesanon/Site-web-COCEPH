@@ -74,15 +74,15 @@
       <div class="contact-sidebar">
         <div class="card contact-info-card">
           <h3><i class="ph ph-map-pin" style="color:var(--accent)"></i> Adresse</h3>
-          <p>Rue des Nations, Port-au-Prince<br>Haïti, HT 6110</p>
+          <p>#50, Avenue Magloire Ambroise<br>#50, Avenue Magloire Ambroise, Port-au-Prince, Haïti</p>
         </div>
         <div class="card contact-info-card">
           <h3><i class="ph ph-envelope" style="color:var(--teal)"></i> Email</h3>
-          <p><a href="mailto:info@cocpeh.org" style="color:var(--teal)">info@cocpeh.org</a><br><a href="mailto:media@cocpeh.org" style="color:var(--mid-gray);font-size:0.9rem">media@cocpeh.org</a></p>
+          <p><a href="mailto:cocpehorg@gmail.com" style="color:var(--teal)">cocpehorg@gmail.com</a><br><a href="mailto:media@cocpeh.org" style="color:var(--mid-gray);font-size:0.9rem">media@cocpeh.org</a></p>
         </div>
         <div class="card contact-info-card">
           <h3><i class="ph ph-whatsapp-logo" style="color:var(--success)"></i> WhatsApp Business</h3>
-          <p><a href="https://wa.me/50900000000" style="color:var(--success)">+509 XX XX XX XX</a><br><span style="font-size:0.85rem;color:var(--mid-gray)">Lun-Ven 8h-17h (EST)</span></p>
+          <p><a href="https://wa.me/50937534350" style="color:var(--success)">+509 3753-4350</a><br><a href="https://wa.me/50948219280" style="color:var(--success)">+509 4821-9280</a><br><a href="https://wa.me/50948872863" style="color:var(--success)">+509 4887-2863</a><br><span style="font-size:0.85rem;color:var(--mid-gray)">Lun-Ven 8h-17h (EST)</span></p>
         </div>
         <div class="card contact-info-card">
           <h3><i class="ph ph-globe" style="color:var(--primary)"></i> Réseaux Sociaux</h3>
@@ -114,15 +114,16 @@
 
 <footer class="footer"><div class="container">
   <div class="footer-grid">
-    <div class="footer-brand"><div class="navbar-brand" style="margin-bottom:16px"><div class="navbar-logo"><img src="/images/logo.jpg" alt="Logo COCPEH" /></div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></div><p>Collectif pour la Coopération, l'Éducation et le Progrès d'Haïti.</p></div>
+    <div class="footer-brand"><div class="navbar-brand" style="margin-bottom:16px"><div class="navbar-logo"><img src="/images/logo.jpg" alt="Logo COCPEH" /></div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></div><p>Collectif des Citoyens Progressistes pour l'Épanouissement et le Développement d'Haïti (COCPEH). Enregistrée au MAST sous le numéro STC-38795.</p></div>
     <div><h4 class="footer-heading">Organisation</h4><ul class="footer-links"><li><a href="/pages/about.html">À Propos</a></li><li><a href="/pages/impact.html">Notre Impact</a></li></ul></div>
     <div><h4 class="footer-heading">Agir</h4><ul class="footer-links"><li><a href="/pages/donate.html">Faire un Don</a></li><li><a href="/pages/get-involved.html">Bénévolat</a></li></ul></div>
-    <div><h4 class="footer-heading">Contact</h4><ul class="footer-links"><li>Port-au-Prince, Haïti</li><li>info@cocpeh.org</li></ul></div>
+    <div><h4 class="footer-heading">Contact</h4><ul class="footer-links"><li>#50, Avenue Magloire Ambroise, Port-au-Prince</li><li>cocpehorg@gmail.com</li></ul></div>
   </div>
   <div class="footer-bottom"><p>© 2024 COCPEH. Tous droits réservés.</p><div class="footer-bottom-links"><a href="#">Confidentialité</a><a href="#">CGU</a><a href="#">Mentions légales</a></div></div>
 </div></footer>
 <div id="toast-container"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/i18n.js"></script>
 <script src="/js/main.js"></script>
 <script>
 document.getElementById('contact-form')?.addEventListener('submit', async e=>{
@@ -147,9 +148,9 @@ document.getElementById('contact-form')?.addEventListener('submit', async e=>{
 document.addEventListener('DOMContentLoaded',()=>{
   if(window.L){
     const map=L.map('contact-map',{center:[18.5425,-72.3386],zoom:13,scrollWheelZoom:false});
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png').addTo(map);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
     const icon=L.divIcon({className:'',html:`<div style="width:20px;height:20px;border-radius:50%;background:var(--accent);border:3px solid white;box-shadow:0 4px 15px rgba(0,0,0,0.4)"></div>`,iconSize:[20,20],iconAnchor:[10,10]});
-    L.marker([18.5425,-72.3386],{icon}).addTo(map).bindPopup('<strong>COCPEH</strong><br>Port-au-Prince, Haïti').openPopup();
+    L.marker([18.5425,-72.3386],{icon}).addTo(map).bindPopup('<strong>COCPEH</strong><br>#50, Avenue Magloire Ambroise, Port-au-Prince, Haïti').openPopup();
   }
 });
 </script>

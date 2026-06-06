@@ -280,15 +280,72 @@ fab.className = 'floating-contact-btn';
 fab.innerHTML = `<i class="ph ph-chat-circle-dots"></i>`;
 Object.assign(fab.style, {
   position: 'fixed', bottom: '2rem', right: '2rem',
-  background: 'var(--primary)', color: '#000',
+  background: 'var(--gradient-accent)',
+  color: 'var(--white)',
   width: '60px', height: '60px', borderRadius: '50%',
   display: 'flex', alignItems: 'center', justifyContent: 'center',
-  fontSize: '2rem', boxShadow: '0 8px 24px rgba(23,195,178,0.4)',
-  zIndex: '1000', transition: 'transform 0.3s'
+  fontSize: '1.8rem', boxShadow: '0 8px 30px rgba(230,57,70,0.35)',
+  zIndex: '1000', transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)'
 });
-fab.onmouseover = () => fab.style.transform = 'scale(1.1)';
-fab.onmouseout = () => fab.style.transform = 'scale(1)';
+fab.onmouseover = () => {
+  fab.style.transform = 'scale(1.1) translateY(-3px)';
+  fab.style.boxShadow = '0 12px 35px rgba(230,57,70,0.5)';
+};
+fab.onmouseout = () => {
+  fab.style.transform = 'scale(1) translateY(0)';
+  fab.style.boxShadow = '0 8px 30px rgba(230,57,70,0.35)';
+};
 document.body.appendChild(fab);
+
+// ---- 3D Card Tilt Effect ----
+function initTilt() {
+  const cards = document.querySelectorAll('.card, .stat-card, .impact-card, .team-card, .report-card, .project-card, .mv-card');
+  
+  cards.forEach(card => {
+    // Ensure parent has perspective for proper 3D rendering
+    const parent = card.parentElement;
+    if (parent && !parent.style.perspective) {
+      parent.style.perspective = '1000px';
+    }
+    
+    card.style.transformStyle = 'preserve-3d';
+    // Backing up original transition
+    const originalTransition = card.style.transition || 'all var(--transition-base)';
+
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const width = rect.width;
+      const height = rect.height;
+      
+      // Compute tilt angle (max 10 degrees)
+      const rotateX = ((y / height) - 0.5) * -10;
+      const rotateY = ((x / width) - 0.5) * 10;
+      
+      card.style.transition = 'transform 0.1s ease';
+      card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transition = 'transform 0.5s ease, box-shadow 0.5s ease';
+      card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0)';
+      // Restore default transition after reset animation completes
+      setTimeout(() => {
+        card.style.transition = originalTransition;
+      }, 500);
+    });
+  });
+}
+
+// Enable 3D Tilt for desktop/mouse users only
+const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+if (!isTouchDevice) {
+  document.addEventListener('DOMContentLoaded', () => {
+    // Run after a slight delay to ensure elements are fully styled
+    setTimeout(initTilt, 100);
+  });
+}
 
 // ---- Expose globals ----
 window.showToast = showToast;

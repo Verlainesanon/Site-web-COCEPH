@@ -174,6 +174,54 @@
 .stats-section {
   background: var(--primary);
   padding: var(--space-2xl) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.stats-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 77, 153, 0.15) 0%, transparent 80%);
+  pointer-events: none;
+}
+
+.stat-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.02));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.stat-card:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), 0 0 15px rgba(230, 57, 70, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.stat-card:hover .stat-number {
+  transform: scale(1.05);
+}
+
+.stat-number {
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 /* ---- Mission ---- */
@@ -237,7 +285,21 @@
 .mission-badge-float i { font-size: 1.2rem; color: var(--accent); }
 
 /* ---- Impact Cards ---- */
-.impact-card { display: flex; flex-direction: column; }
+.impact-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px rgba(10, 35, 66, 0.08);
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+  position: relative;
+}
+
+.impact-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(10, 35, 66, 0.15);
+}
 
 .impact-card-header {
   padding: var(--space-xl);
@@ -245,15 +307,58 @@
   align-items: center;
   justify-content: space-between;
   color: var(--white);
-  font-size: 2.5rem;
+  position: relative;
+  overflow: hidden;
 }
 
-.impact-card-header i { font-size: 2rem; opacity: 0.7; }
-.impact-number { font-family: var(--font-title); font-size: 3.5rem; font-weight: 900; }
+.impact-card-header i {
+  font-size: 2.2rem;
+  opacity: 0.8;
+  z-index: 2;
+  transition: transform 0.4s ease;
+}
+.impact-card:hover .impact-card-header i {
+  transform: rotate(-15deg) scale(1.1);
+}
+
+/* Organic Morphing Blob Number Bubble */
+.impact-number {
+  position: relative;
+  font-family: var(--font-title);
+  font-size: 3.2rem;
+  font-weight: 900;
+  color: var(--white);
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.impact-number::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  animation: morph-blob 6s ease-in-out infinite alternate;
+  z-index: -1;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes morph-blob {
+  0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 45% 55% 60% 40% / 50% 60% 40% 50%; }
+  100% { border-radius: 35% 65% 45% 55% / 60% 40% 60% 40%; }
+}
 
 .impact-card-body { padding: var(--space-xl); flex: 1; }
-.impact-card-body h3 { margin-bottom: var(--space-sm); font-size: 1.1rem; }
-.impact-card-body p { font-size: 0.9rem; margin-bottom: 0; }
+.impact-card-body h3 { margin-bottom: var(--space-sm); font-size: 1.1rem; color: var(--primary); }
+.impact-card-body p { font-size: 0.9rem; margin-bottom: 0; color: var(--dark-gray); }
 
 /* ---- Projects Preview Map ---- */
 .map-preview-container {

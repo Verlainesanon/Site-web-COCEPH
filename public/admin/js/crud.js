@@ -3,7 +3,7 @@
 
 import { api, can } from './api.js';
 import { buildForm } from './form.js';
-import { el, esc, toast, confirmAction, openModal, emptyState, squelette, etatErreur, messageReseau, downloadCsv } from './ui.js';
+import { el, esc, toast, confirmAction, openModal, emptyState, squelette, etatErreur, messageReseau, downloadCsv, rail } from './ui.js';
 import { icon as renderIcon } from './icons.js';
 
 const PAGE_SIZE = 15;
@@ -99,14 +99,14 @@ export function createCrudView(config) {
           ? `<button class="icon-btn" data-edit title="Modifier">${renderIcon('pencil-simple')}</button>
              <button class="icon-btn danger" data-del title="Supprimer">${renderIcon('trash')}</button>`
           : '';
-        return `<tr data-id="${esc(row[idField])}">${cells}<td class="row-actions">${extra}${write}</td></tr>`;
+        return `<tr data-id="${esc(row[idField])}"><td class="col-rail">${rail(row)}</td>${cells}<td class="row-actions">${extra}${write}</td></tr>`;
       })
       .join('');
 
     host.innerHTML = `
       <div class="table-wrap">
         <table>
-          <thead><tr>${head}<th class="col-actions">Actions</th></tr></thead>
+          <thead><tr><th class="col-rail"><span class="sr-only">Etat</span></th>${head}<th class="col-actions">Actions</th></tr></thead>
           <tbody>${body}</tbody>
         </table>
       </div>
@@ -127,9 +127,11 @@ export function createCrudView(config) {
   function openForm(record) {
     const mode = record ? 'edit' : 'create';
     const form = buildForm(fields, record || {});
+    const enveloppe = el(`<div class="forme-avec-rail">${record ? rail(record) : ''}<div class="forme-corps"></div></div>`);
+    enveloppe.querySelector('.forme-corps').appendChild(form.node);
     const modal = openModal({
       title: `${mode === 'edit' ? 'Modifier' : 'Ajouter'} — ${label}`,
-      body: form.node,
+      body: enveloppe,
       width: '860px',
       actions: [
         { label: 'Annuler', className: 'btn-ghost', onClick: ({ close }) => close() },

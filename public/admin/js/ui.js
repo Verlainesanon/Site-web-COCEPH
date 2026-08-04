@@ -185,6 +185,21 @@ export function surveillerConnexion(hote) {
   afficher();
 }
 
+// Rail de provenance : l'element signature du socle. Il porte l'etat de
+// publication, la source de l'information et sa derniere modification.
+export function rail(fiche = {}) {
+  const statut = fiche.status || fiche.publication_status || 'published';
+  const classe = { published: 'publie', draft: 'brouillon', scheduled: 'planifie' }[statut] || 'publie';
+
+  const source = fiche.source_note ? `Source : ${fiche.source_note}` : 'Source non renseignee';
+  const date = fiche.updated_at || fiche.created_at;
+  const auteur = fiche.author || fiche.actor || fiche.uploaded_by;
+  const modif = date ? `Modifie le ${fmtDate(date)}${auteur ? ' par ' + auteur : ''}` : '';
+
+  const infobulle = esc([source, modif].filter(Boolean).join(' — '));
+  return `<span class="rail rail--${classe}" title="${infobulle}" aria-label="${infobulle}"></span>`;
+}
+
 // Export CSV cote client (les listes admin sont deja en memoire).
 export function downloadCsv(filename, rows, columns) {
   const header = columns.map((c) => `"${c.label.replace(/"/g, '""')}"`).join(',');

@@ -83,3 +83,37 @@ test("un message d erreur redige par l api reste affiche tel quel", async () => 
   const texte = messageReseau(new Error('Le titre est obligatoire.'));
   assert.strictEqual(texte, 'Le titre est obligatoire.');
 });
+
+test('le rail distingue publie, brouillon et planifie', async () => {
+  const { rail } = await chargerAdmin('ui.js');
+  assert.match(rail({ status: 'published' }), /rail--publie/);
+  assert.match(rail({ status: 'draft' }), /rail--brouillon/);
+  assert.match(rail({ status: 'scheduled' }), /rail--planifie/);
+});
+
+test('le rail lit aussi le statut de publication des projets', async () => {
+  const { rail } = await chargerAdmin('ui.js');
+  assert.match(rail({ publication_status: 'draft' }), /rail--brouillon/);
+});
+
+test('sans statut, le rail considere la fiche publiee', async () => {
+  const { rail } = await chargerAdmin('ui.js');
+  assert.match(rail({}), /rail--publie/);
+});
+
+test('le rail expose la source dans son infobulle', async () => {
+  const { rail } = await chargerAdmin('ui.js');
+  const html = rail({ status: 'published', source_note: 'Entretien terrain, mars 2026' });
+  assert.ok(html.includes('Entretien terrain, mars 2026'));
+});
+
+test("le rail signale l absence de source plutot que de la taire", async () => {
+  const { rail } = await chargerAdmin('ui.js');
+  assert.match(rail({ status: 'published' }), /source non renseignee/i);
+});
+
+test("le rail neutralise le contenu fourni par l utilisateur", async () => {
+  const { rail } = await chargerAdmin('ui.js');
+  const html = rail({ source_note: '"><script>alert(1)</script>' });
+  assert.ok(!html.includes('<script>'));
+});

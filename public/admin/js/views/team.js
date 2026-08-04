@@ -4,7 +4,7 @@ import { esc, statusBadge } from '../ui.js';
 export default createCrudView({
   id: 'team',
   label: 'Equipe',
-  icon: 'ph-users-three',
+  icon: 'users-three',
   description: 'Membres affiches sur la page A propos.',
   endpoint: '/team',
   searchFields: ['name', 'role_fr'],

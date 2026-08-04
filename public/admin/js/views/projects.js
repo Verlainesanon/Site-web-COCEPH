@@ -6,7 +6,7 @@ const DEPARTMENTS = ['Ouest', 'Nord', 'Nord-Est', 'Nord-Ouest', 'Artibonite', 'C
 export default createCrudView({
   id: 'projects',
   label: 'Projets',
-  icon: 'ph-folders',
+  icon: 'folders',
   description: 'Projets geolocalises affiches sur la carte du site.',
   endpoint: '/projects',
   searchFields: ['title', 'city', 'department'],

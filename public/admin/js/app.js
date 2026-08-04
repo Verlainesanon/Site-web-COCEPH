@@ -2,6 +2,7 @@
 
 import { session, login, logout, can } from './api.js';
 import { el, esc, toast } from './ui.js';
+import { icon } from './icons.js';
 
 import dashboard from './views/dashboard.js';
 import content from './views/content.js';
@@ -76,7 +77,7 @@ function renderNav() {
       const items = group.items
         .filter((i) => can(i.minRole))
         .map((i) => `<button class="nav-link" data-target="${esc(i.view.id)}">
-            <i class="ph ${i.view.icon}"></i><span>${esc(i.view.label)}</span></button>`)
+            ${icon(i.view.icon)}<span>${esc(i.view.label)}</span></button>`)
         .join('');
       return items ? `<div class="nav-group"><span class="nav-group-title">${esc(group.group)}</span>${items}</div>` : '';
     })
@@ -110,7 +111,19 @@ async function navigate(id) {
   }
 }
 
-function showApp() {
+// Le sprite est injecte une seule fois, avant tout rendu de vue.
+async function chargerSprite() {
+  const hote = document.getElementById('sprite-icones');
+  if (!hote || hote.childElementCount) return;
+  try {
+    hote.innerHTML = await (await fetch('/admin/icons.svg')).text();
+  } catch (err) {
+    console.warn('Sprite d icones indisponible :', err.message);
+  }
+}
+
+async function showApp() {
+  await chargerSprite();
   document.getElementById('login-screen').style.display = 'none';
   document.getElementById('main-app').style.display = 'flex';
   document.getElementById('user-display').textContent = '@' + (session.username || '');
@@ -155,5 +168,7 @@ window.addEventListener('hashchange', () => {
   if (id && id !== current && views.has(id)) navigate(id);
 });
 
+// Le sprite doit etre disponible des l'affichage de l'ecran de connexion, avant showApp().
+chargerSprite();
 setupLogin();
 if (session.token) showApp();

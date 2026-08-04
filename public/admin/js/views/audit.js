@@ -2,6 +2,7 @@
 
 import { api } from '../api.js';
 import { el, esc, toast, spinner, emptyState, downloadCsv } from '../ui.js';
+import { icon } from '../icons.js';
 
 const COLUMNS = [
   { field: 'created_at', label: 'Horodatage' },
@@ -23,7 +24,7 @@ async function load() {
     logs = await api('/audit?limit=300');
     renderLogs();
   } catch (err) {
-    host.innerHTML = emptyState(err.message, 'ph-lock');
+    host.innerHTML = emptyState(err.message, 'lock');
   }
 }
 
@@ -31,7 +32,7 @@ function renderLogs() {
   const host = root.querySelector('[data-logs]');
   const q = filter.trim().toLowerCase();
   const list = q ? logs.filter((l) => `${l.action} ${l.actor_username} ${l.entity_type}`.toLowerCase().includes(q)) : logs;
-  if (!list.length) return (host.innerHTML = emptyState('Aucune entree dans le journal.', 'ph-clock-counter-clockwise'));
+  if (!list.length) return (host.innerHTML = emptyState('Aucune entree dans le journal.', 'clock-counter-clockwise'));
 
   host.innerHTML = `
     <div class="table-wrap">
@@ -56,13 +57,13 @@ function render(container) {
     <section class="view" data-view="audit">
       <header class="view-head">
         <div>
-          <h2><i class="ph ph-clock-counter-clockwise"></i> Journal d'audit</h2>
+          <h2>${icon('clock-counter-clockwise')} Journal d'audit</h2>
           <p class="view-desc">Trace de toutes les actions d'administration.</p>
         </div>
         <div class="view-actions">
           <input type="search" class="search-input" placeholder="Filtrer..." data-search />
-          <button class="btn-ghost" data-export><i class="ph ph-download-simple"></i> CSV</button>
-          <button class="btn-ghost" data-refresh><i class="ph ph-arrows-clockwise"></i></button>
+          <button class="btn-ghost" data-export>${icon('download-simple')} CSV</button>
+          <button class="btn-ghost" data-refresh>${icon('arrows-clockwise')}</button>
         </div>
       </header>
       <div data-logs></div>
@@ -86,4 +87,4 @@ function render(container) {
   return root;
 }
 
-export default { id: 'audit', label: 'Journal d\'audit', icon: 'ph-clock-counter-clockwise', render, load, reload: load };
+export default { id: 'audit', label: 'Journal d\'audit', icon: 'clock-counter-clockwise', render, load, reload: load };

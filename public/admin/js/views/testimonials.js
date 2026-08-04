@@ -4,7 +4,7 @@ import { esc, truncate, statusBadge } from '../ui.js';
 export default createCrudView({
   id: 'testimonials',
   label: 'Temoignages',
-  icon: 'ph-quotes',
+  icon: 'quotes',
   description: 'Paroles de beneficiaires et de partenaires.',
   endpoint: '/testimonials',
   searchFields: ['author_name', 'quote_fr'],

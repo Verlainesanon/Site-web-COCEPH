@@ -4,7 +4,7 @@ import { esc, fmtDate, truncate, openModal } from '../ui.js';
 export default createCrudView({
   id: 'volunteers',
   label: 'Benevoles',
-  icon: 'ph-hand-heart',
+  icon: 'hand-heart',
   description: 'Candidatures recues via le formulaire S\'impliquer.',
   endpoint: '/volunteers',
   searchFields: ['name', 'email', 'skills', 'availability'],
@@ -38,7 +38,7 @@ export default createCrudView({
   rowActions: [
     {
       label: 'Voir la candidature',
-      icon: 'ph-eye',
+      icon: 'eye',
       onClick: (row) => openModal({
         title: row.name,
         body: `<p class="preview-meta">${esc(row.email)} — ${esc(row.phone || 'sans telephone')} — ${fmtDate(row.created_at)}</p>

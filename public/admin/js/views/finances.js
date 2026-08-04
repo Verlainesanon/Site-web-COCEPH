@@ -1,5 +1,6 @@
 import { api, can } from '../api.js';
 import { el, esc, fmtDate, fmtMoney, statusBadge, toast, spinner, emptyState, downloadCsv, openModal } from '../ui.js';
+import { icon } from '../icons.js';
 
 const SETTING_KEYS = [
   { key: 'RATE_USD', label: 'Taux USD -> HTG' },
@@ -40,7 +41,7 @@ async function load() {
   }
 
   if (!can('treasurer')) {
-    host.innerHTML = emptyState('Acces reserve au tresorier et au proprietaire.', 'ph-lock');
+    host.innerHTML = emptyState('Acces reserve au tresorier et au proprietaire.', 'lock');
     return;
   }
 
@@ -51,7 +52,7 @@ async function load() {
     renderDonations(host);
     await loadReport(root.querySelector('#report-year').value);
   } catch (err) {
-    host.innerHTML = emptyState(err.message, 'ph-warning');
+    host.innerHTML = emptyState(err.message, 'warning');
   }
 }
 
@@ -69,7 +70,7 @@ function renderStats(stats) {
 }
 
 function renderDonations(host) {
-  if (!donations.length) return (host.innerHTML = emptyState('Aucun don enregistre.', 'ph-hand-coins'));
+  if (!donations.length) return (host.innerHTML = emptyState('Aucun don enregistre.', 'hand-coins'));
   const rows = donations
     .map((d) => `<tr data-id="${esc(d.id)}">
       <td>${fmtDate(d.created_at)}</td>
@@ -79,9 +80,9 @@ function renderDonations(host) {
       <td>${esc(d.provider || '-')}</td>
       <td>${statusBadge(d.status, 'pending')}</td>
       <td class="row-actions">
-        <button class="icon-btn" data-receipt title="Voir le recu"><i class="ph ph-receipt"></i></button>
-        <button class="icon-btn" data-send title="Envoyer le recu par email"><i class="ph ph-paper-plane-tilt"></i></button>
-        <button class="icon-btn" data-status title="Changer le statut"><i class="ph ph-arrows-clockwise"></i></button>
+        <button class="icon-btn" data-receipt title="Voir le recu">${icon('receipt')}</button>
+        <button class="icon-btn" data-send title="Envoyer le recu par email">${icon('paper-plane-tilt')}</button>
+        <button class="icon-btn" data-status title="Changer le statut">${icon('arrows-clockwise')}</button>
       </td>
     </tr>`)
     .join('');
@@ -112,7 +113,7 @@ async function loadReport(year) {
       </div>
       <p class="view-desc">Total ${report.year} : <strong>${esc(fmtMoney(report.total_htg, 'HTG'))}</strong> sur ${report.total_paid} don(s) payes.</p>`;
   } catch (err) {
-    host.innerHTML = emptyState(err.message, 'ph-warning');
+    host.innerHTML = emptyState(err.message, 'warning');
   }
 }
 
@@ -161,11 +162,11 @@ function render(container) {
     <section class="view" data-view="finances">
       <header class="view-head">
         <div>
-          <h2><i class="ph ph-currency-circle-dollar"></i> Finances</h2>
+          <h2>${icon('currency-circle-dollar')} Finances</h2>
           <p class="view-desc">Taux de change, moyens de paiement et suivi des dons.</p>
         </div>
         <div class="view-actions">
-          <button class="btn-ghost" data-export><i class="ph ph-download-simple"></i> CSV</button>
+          <button class="btn-ghost" data-export>${icon('download-simple')} CSV</button>
         </div>
       </header>
 
@@ -244,4 +245,4 @@ function render(container) {
   return root;
 }
 
-export default { id: 'finances', label: 'Finances', icon: 'ph-currency-circle-dollar', render, load, reload: load };
+export default { id: 'finances', label: 'Finances', icon: 'currency-circle-dollar', render, load, reload: load };

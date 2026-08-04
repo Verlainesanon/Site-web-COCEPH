@@ -4,6 +4,7 @@
 import { api, can } from './api.js';
 import { buildForm } from './form.js';
 import { el, esc, toast, confirmAction, openModal, emptyState, spinner, downloadCsv } from './ui.js';
+import { icon as renderIcon } from './icons.js';
 
 const PAGE_SIZE = 15;
 
@@ -25,7 +26,7 @@ export function createCrudView(config) {
   const {
     id,
     label,
-    icon = 'ph-table',
+    icon = 'table',
     endpoint,
     idField = 'id',
     writeRole = 'editor',
@@ -79,7 +80,7 @@ export function createCrudView(config) {
 
     const head = columns
       .map((c) => {
-        const active = state.sort === c.field ? ` <i class="ph ph-caret-${state.dir === 'asc' ? 'up' : 'down'}"></i>` : '';
+        const active = state.sort === c.field ? ` ${renderIcon('caret-' + (state.dir === 'asc' ? 'up' : 'down'))}` : '';
         return c.sortable === false
           ? `<th>${esc(c.label)}</th>`
           : `<th class="sortable" data-sort="${esc(c.field)}">${esc(c.label)}${active}</th>`;
@@ -92,11 +93,11 @@ export function createCrudView(config) {
           .map((c) => `<td>${c.render ? c.render(row) : esc(row[c.field])}</td>`)
           .join('');
         const extra = rowActions
-          .map((a, i) => `<button class="icon-btn ${a.className || ''}" data-extra="${i}" title="${esc(a.label)}"><i class="ph ${a.icon}"></i></button>`)
+          .map((a, i) => `<button class="icon-btn ${a.className || ''}" data-extra="${i}" title="${esc(a.label)}">${renderIcon(a.icon)}</button>`)
           .join('');
         const write = canWrite()
-          ? `<button class="icon-btn" data-edit title="Modifier"><i class="ph ph-pencil-simple"></i></button>
-             <button class="icon-btn danger" data-del title="Supprimer"><i class="ph ph-trash"></i></button>`
+          ? `<button class="icon-btn" data-edit title="Modifier">${renderIcon('pencil-simple')}</button>
+             <button class="icon-btn danger" data-del title="Supprimer">${renderIcon('trash')}</button>`
           : '';
         return `<tr data-id="${esc(row[idField])}">${cells}<td class="row-actions">${extra}${write}</td></tr>`;
       })
@@ -174,7 +175,7 @@ export function createCrudView(config) {
     try {
       rows = transformList(await api(endpoint));
     } catch (err) {
-      root.querySelector('[data-table-host]').innerHTML = emptyState(err.message, 'ph-warning');
+      root.querySelector('[data-table-host]').innerHTML = emptyState(err.message, 'warning');
       return;
     }
     renderTable();
@@ -185,13 +186,13 @@ export function createCrudView(config) {
       <section class="view" data-view="${esc(id)}">
         <header class="view-head">
           <div>
-            <h2><i class="ph ${icon}"></i> ${esc(label)}</h2>
+            <h2>${renderIcon(icon)} ${esc(label)}</h2>
             ${description ? `<p class="view-desc">${esc(description)}</p>` : ''}
           </div>
           <div class="view-actions">
             ${searchFields.length ? '<input type="search" class="search-input" placeholder="Rechercher..." data-search />' : ''}
-            <button class="btn-ghost" data-export title="Exporter en CSV"><i class="ph ph-download-simple"></i> CSV</button>
-            ${canWrite() ? '<button class="btn-primary" data-add><i class="ph ph-plus"></i> Ajouter</button>' : ''}
+            <button class="btn-ghost" data-export title="Exporter en CSV">${renderIcon('download-simple')} CSV</button>
+            ${canWrite() ? `<button class="btn-primary" data-add>${renderIcon('plus')} Ajouter</button>` : ''}
           </div>
         </header>
         <div data-table-host></div>

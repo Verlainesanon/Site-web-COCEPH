@@ -4,7 +4,7 @@ import { esc, statusBadge } from '../ui.js';
 export default createCrudView({
   id: 'partners',
   label: 'Partenaires',
-  icon: 'ph-handshake',
+  icon: 'handshake',
   description: 'Organisations partenaires affichees sur le site.',
   endpoint: '/partners',
   searchFields: ['name'],

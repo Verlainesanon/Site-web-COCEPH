@@ -4,7 +4,7 @@ import { esc, statusBadge } from '../ui.js';
 export default createCrudView({
   id: 'impact',
   label: 'Chiffres d\'impact',
-  icon: 'ph-chart-line-up',
+  icon: 'chart-line-up',
   description: 'Indicateurs affiches sur la page Impact et la page d\'accueil.',
   endpoint: '/impact',
   searchFields: ['key', 'label_fr'],

@@ -4,7 +4,7 @@ import { esc, statusBadge } from '../ui.js';
 export default createCrudView({
   id: 'reports',
   label: 'Rapports',
-  icon: 'ph-file-text',
+  icon: 'file-text',
   description: 'Rapports annuels et financiers telechargeables depuis le site.',
   endpoint: '/reports',
   searchFields: ['title_fr', 'report_type'],

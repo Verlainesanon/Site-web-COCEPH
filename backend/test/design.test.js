@@ -99,3 +99,46 @@ test('aucune police tierce n est chargee par le site', () => {
   const fautifs = fichiers.filter((f) => /fonts\.(googleapis|gstatic)\.com/.test(fs.readFileSync(f, 'utf8')));
   assert.deepStrictEqual(fautifs.map((f) => path.relative(RACINE, f)), []);
 });
+
+// --- Icones locales de l'administration ---
+
+const ADMIN = path.join(RACINE, 'public', 'admin');
+
+test('l administration ne charge aucune ressource tierce', () => {
+  const html = fs.readFileSync(path.join(ADMIN, 'index.html'), 'utf8');
+  assert.ok(!/unpkg\.com|cdn\.jsdelivr\.net/.test(html), 'index.html de l admin ne doit charger aucun CDN');
+});
+
+test('chaque icone utilisee existe dans le sprite', () => {
+  const sprite = fs.readFileSync(path.join(ADMIN, 'icons.svg'), 'utf8');
+  const definis = new Set([...sprite.matchAll(/id="(i-[a-z-]+)"/g)].map((m) => m[1]));
+
+  const utilises = new Set();
+  (function parcourir(dossier) {
+    for (const entree of fs.readdirSync(dossier, { withFileTypes: true })) {
+      const chemin = path.join(dossier, entree.name);
+      if (entree.isDirectory()) parcourir(chemin);
+      else if (entree.name.endsWith('.js')) {
+        const code = fs.readFileSync(chemin, 'utf8');
+        for (const [, nom] of code.matchAll(/icon\(\s*'([a-z-]+)'/g)) utilises.add('i-' + nom);
+      }
+    }
+  })(path.join(ADMIN, 'js'));
+
+  const manquants = [...utilises].filter((i) => !definis.has(i));
+  assert.deepStrictEqual(manquants, [], `icones absentes du sprite : ${manquants.join(', ')}`);
+});
+
+test('plus aucune balise Phosphor dans les vues de l administration', () => {
+  const fautifs = [];
+  (function parcourir(dossier) {
+    for (const entree of fs.readdirSync(dossier, { withFileTypes: true })) {
+      const chemin = path.join(dossier, entree.name);
+      if (entree.isDirectory()) parcourir(chemin);
+      else if (/\.(js|html)$/.test(entree.name) && /class="ph /.test(fs.readFileSync(chemin, 'utf8'))) {
+        fautifs.push(path.relative(RACINE, chemin));
+      }
+    }
+  })(ADMIN);
+  assert.deepStrictEqual(fautifs, []);
+});

@@ -4,7 +4,7 @@ import { esc, truncate, statusBadge } from '../ui.js';
 export default createCrudView({
   id: 'content',
   label: 'Contenus des pages',
-  icon: 'ph-text-aa',
+  icon: 'text-aa',
   description: 'Blocs de texte et images du site public, en trois langues.',
   endpoint: '/content',
   idField: 'key',

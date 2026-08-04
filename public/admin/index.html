@@ -6,14 +6,14 @@
     <meta name="robots" content="noindex, nofollow">
     <title>COCPEH — Administration</title>
     <link rel="stylesheet" href="/admin/css/admin.css">
-    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
 </head>
 <body>
+    <div id="sprite-icones" hidden></div>
 
     <!-- Connexion -->
     <div id="login-screen">
         <form class="login-box" id="login-form">
-            <h2><i class="ph ph-shield-check"></i> Acces securise</h2>
+            <h2><svg class="icone" aria-hidden="true"><use href="#i-shield-check"/></svg> Acces securise</h2>
             <p class="sub">Portail d'administration COCPEH</p>
             <label for="username">Identifiant</label>
             <input type="text" id="username" autocomplete="username" required />
@@ -31,7 +31,7 @@
     <!-- Application -->
     <div id="main-app">
         <header class="header">
-            <div class="logo"><i class="ph ph-hexagon"></i> COCPEH — Administration</div>
+            <div class="logo"><svg class="icone" aria-hidden="true"><use href="#i-hexagon"/></svg> COCPEH — Administration</div>
             <div class="header-right">
                 <span id="user-display"></span>
                 <span class="role-chip" id="role-display"></span>

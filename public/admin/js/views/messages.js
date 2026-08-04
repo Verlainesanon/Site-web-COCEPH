@@ -5,7 +5,7 @@ import { esc, fmtDate, openModal, toast } from '../ui.js';
 const view = createCrudView({
   id: 'messages',
   label: 'Messages recus',
-  icon: 'ph-envelope-simple',
+  icon: 'envelope-simple',
   description: 'Formulaire de contact du site public.',
   endpoint: '/contact',
   readOnly: true,
@@ -22,7 +22,7 @@ const view = createCrudView({
   rowActions: [
     {
       label: 'Ouvrir',
-      icon: 'ph-envelope-open',
+      icon: 'envelope-open',
       onClick: async (row, ctx) => {
         openModal({
           title: row.name,

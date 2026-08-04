@@ -4,7 +4,7 @@ import { esc, fmtDate } from '../ui.js';
 export default createCrudView({
   id: 'subscribers',
   label: 'Newsletter',
-  icon: 'ph-paper-plane-tilt',
+  icon: 'paper-plane-tilt',
   description: 'Abonnes a la lettre d\'information. Exportez la liste pour votre outil d\'envoi.',
   endpoint: '/subscribers',
   searchFields: ['email', 'name'],

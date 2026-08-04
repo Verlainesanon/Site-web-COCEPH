@@ -4,7 +4,7 @@ import { esc, fmtDate, statusBadge, openModal } from '../ui.js';
 export default createCrudView({
   id: 'news',
   label: 'Actualites',
-  icon: 'ph-newspaper',
+  icon: 'newspaper',
   description: 'Articles publies sur la page Actualites, en trois langues.',
   endpoint: '/news',
   searchFields: ['title', 'title_en', 'title_ht', 'category'],
@@ -32,7 +32,7 @@ export default createCrudView({
   rowActions: [
     {
       label: 'Previsualiser',
-      icon: 'ph-eye',
+      icon: 'eye',
       onClick: (row) => openModal({
         title: row.title,
         width: '760px',

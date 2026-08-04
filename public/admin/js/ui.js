@@ -1,5 +1,7 @@
 // Primitives d'interface partagees par toutes les vues.
 
+import { icon } from './icons.js';
+
 export function el(html) {
   const tpl = document.createElement('template');
   tpl.innerHTML = html.trim();
@@ -117,8 +119,8 @@ export function openModal({ title, body, actions = [], width = '640px' }) {
   return { overlay, close, body: bodyHost };
 }
 
-export function emptyState(message, icon = 'ph-tray') {
-  return `<div class="empty-state"><i class="ph ${icon}"></i><p>${esc(message)}</p></div>`;
+export function emptyState(message, nomIcone = 'tray') {
+  return `<div class="empty-state">${icon(nomIcone)}<p>${esc(message)}</p></div>`;
 }
 
 export function spinner() {

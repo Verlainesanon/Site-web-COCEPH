@@ -2,6 +2,7 @@
 
 import { api, can, toDataUrl } from '../api.js';
 import { el, esc, fmtDate, toast, spinner, emptyState, confirmAction, openModal } from '../ui.js';
+import { icon } from '../icons.js';
 
 let root;
 let items = [];
@@ -22,7 +23,7 @@ async function load() {
     items = await api('/media');
     renderGrid();
   } catch (err) {
-    host.innerHTML = emptyState(err.message, 'ph-warning');
+    host.innerHTML = emptyState(err.message, 'warning');
   }
 }
 
@@ -33,22 +34,22 @@ function renderGrid() {
     ? items.filter((i) => `${i.title} ${i.alt_text} ${i.folder}`.toLowerCase().includes(q))
     : items;
 
-  if (!list.length) return (host.innerHTML = emptyState('Aucun media. Televersez votre premiere image.', 'ph-images'));
+  if (!list.length) return (host.innerHTML = emptyState('Aucun media. Televersez votre premiere image.', 'images'));
 
   host.innerHTML = `<div class="media-grid">${list
     .map((m) => `
       <figure class="media-card" data-id="${esc(m.id)}">
         ${String(m.mime_type || '').startsWith('image/')
           ? `<img src="${esc(m.url)}" alt="${esc(m.alt_text || '')}" loading="lazy" />`
-          : '<div class="media-file"><i class="ph ph-file"></i></div>'}
+          : `<div class="media-file">${icon('file')}</div>`}
         <figcaption>
           <strong>${esc(m.title || 'Sans titre')}</strong>
           <span>${esc(fmtSize(m.size_bytes))} — ${fmtDate(m.created_at)}</span>
         </figcaption>
         <div class="media-actions">
-          <button class="icon-btn" data-copy title="Copier l'URL"><i class="ph ph-link"></i></button>
-          <button class="icon-btn" data-open title="Ouvrir"><i class="ph ph-arrow-square-out"></i></button>
-          ${can('editor') ? '<button class="icon-btn danger" data-del title="Supprimer"><i class="ph ph-trash"></i></button>' : ''}
+          <button class="icon-btn" data-copy title="Copier l'URL">${icon('link')}</button>
+          <button class="icon-btn" data-open title="Ouvrir">${icon('arrow-square-out')}</button>
+          ${can('editor') ? `<button class="icon-btn danger" data-del title="Supprimer">${icon('trash')}</button>` : ''}
         </div>
       </figure>`)
     .join('')}</div>`;
@@ -99,12 +100,12 @@ function render(container) {
     <section class="view" data-view="media">
       <header class="view-head">
         <div>
-          <h2><i class="ph ph-images"></i> Mediatheque</h2>
+          <h2>${icon('images')} Mediatheque</h2>
           <p class="view-desc">Toutes les images et documents du site, reutilisables par URL.</p>
         </div>
         <div class="view-actions">
           <input type="search" class="search-input" placeholder="Rechercher..." data-search />
-          ${can('editor') ? '<button class="btn-primary" data-upload><i class="ph ph-upload-simple"></i> Televerser</button>' : ''}
+          ${can('editor') ? `<button class="btn-primary" data-upload>${icon('upload-simple')} Televerser</button>` : ''}
         </div>
       </header>
       <div data-grid></div>
@@ -149,4 +150,4 @@ function render(container) {
   return root;
 }
 
-export default { id: 'media', label: 'Mediatheque', icon: 'ph-images', render, load, reload: load };
+export default { id: 'media', label: 'Mediatheque', icon: 'images', render, load, reload: load };

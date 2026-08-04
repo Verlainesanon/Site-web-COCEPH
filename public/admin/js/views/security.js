@@ -1,5 +1,6 @@
 import { api, can, session } from '../api.js';
 import { el, esc, fmtDate, toast, spinner, emptyState, confirmAction, openModal } from '../ui.js';
+import { icon } from '../icons.js';
 
 const ROLES = [
   { value: 'viewer', label: 'Lecture seule' },
@@ -14,7 +15,7 @@ async function load() {
   if (!root) return;
   const host = root.querySelector('[data-users]');
   if (!can('owner')) {
-    host.innerHTML = emptyState('Seul un proprietaire peut gerer les comptes administrateurs.', 'ph-lock');
+    host.innerHTML = emptyState('Seul un proprietaire peut gerer les comptes administrateurs.', 'lock');
     return;
   }
   host.innerHTML = spinner();
@@ -28,7 +29,7 @@ async function load() {
         </table>
       </div>`;
   } catch (err) {
-    host.innerHTML = emptyState(err.message, 'ph-warning');
+    host.innerHTML = emptyState(err.message, 'warning');
   }
 }
 
@@ -40,8 +41,8 @@ function rowHtml(u) {
     <td>${u.mfa_enabled ? '<span class="badge badge-ok">Active</span>' : '<span class="badge badge-warn">Inactive</span>'}</td>
     <td>${fmtDate(u.last_login_at)}</td>
     <td class="row-actions">
-      <button class="icon-btn" data-role title="Changer le role"><i class="ph ph-user-gear"></i></button>
-      <button class="icon-btn danger" data-del title="Supprimer"><i class="ph ph-trash"></i></button>
+      <button class="icon-btn" data-role title="Changer le role">${icon('user-gear')}</button>
+      <button class="icon-btn danger" data-del title="Supprimer">${icon('trash')}</button>
     </td>
   </tr>`;
 }
@@ -165,11 +166,11 @@ function render(container) {
     <section class="view" data-view="security">
       <header class="view-head">
         <div>
-          <h2><i class="ph ph-shield-check"></i> Securite</h2>
+          <h2>${icon('shield-check')} Securite</h2>
           <p class="view-desc">Comptes administrateurs, mot de passe et double authentification.</p>
         </div>
         <div class="view-actions">
-          ${can('owner') ? '<button class="btn-primary" data-add-user><i class="ph ph-user-plus"></i> Nouvel admin</button>' : ''}
+          ${can('owner') ? `<button class="btn-primary" data-add-user>${icon('user-plus')} Nouvel admin</button>` : ''}
         </div>
       </header>
 
@@ -181,7 +182,7 @@ function render(container) {
         </div>
         <div class="btn-row">
           <button class="btn-primary" data-change-pwd>Mettre a jour le mot de passe</button>
-          <button class="btn-ghost" data-mfa-on><i class="ph ph-qr-code"></i> Activer la 2FA</button>
+          <button class="btn-ghost" data-mfa-on>${icon('qr-code')} Activer la 2FA</button>
           <button class="btn-ghost" data-mfa-off>Desactiver la 2FA</button>
           <button class="btn-ghost" data-revoke>Deconnecter toutes mes sessions</button>
         </div>
@@ -245,4 +246,4 @@ function render(container) {
   return root;
 }
 
-export default { id: 'security', label: 'Securite', icon: 'ph-shield-check', render, load, reload: load };
+export default { id: 'security', label: 'Securite', icon: 'shield-check', render, load, reload: load };

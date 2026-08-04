@@ -7,7 +7,6 @@
   <title>Nos Projets — COCPEH ONG Internationale</title>
   <link rel="stylesheet" href="/css/design-system.css"/>
   <link rel="stylesheet" href="/css/pages.css"/>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
   <link rel="canonical" href="https://cocpeh.org/pages/projects.html"/>
   <meta property="og:type" content="website"/>
@@ -140,10 +139,34 @@
 
 <div id="toast-container"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="/js/main.js"></script>
 <script>
 let PROJECTS_DATA = [];
+let map;
+
+// Place les marqueurs de projets sur la carte (appelee une fois carte et donnees prets).
+function placerMarqueurs() {
+  if (!map) return;
+  PROJECTS_DATA.forEach(p => {
+      const lat = p.lat || 18.97;
+      const lng = p.lng || -72.32;
+      const color = p.status === 'active' ? '#00B4D8' : '#2EC4B6';
+      const icon = L.divIcon({ className: '', html: `<div style="width:16px;height:16px;border-radius:50%;background:${color};border:3px solid white;box-shadow:0 2px 10px rgba(0,0,0,0.5);cursor:pointer"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] });
+      L.marker([lat, lng], { icon }).addTo(map)
+        .bindPopup(`<strong>${p.title}</strong><br><em>${p.department||''}, ${p.city||''}</em>`)
+        .on('click', () => openProjectModal(p.id));
+  });
+}
+
+// Initialisation de la carte des projets (chargee a la demande, voir lazy.js).
+function initialiserCarte() {
+  if (window.L) {
+    map = L.map('projects-map', { center: [18.9712, -72.3288], zoom: 7, scrollWheelZoom: false });
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png').addTo(map);
+    placerMarqueurs();
+  }
+}
+window.initialiserCarte = initialiserCarte;
 
 const themeIcons = { 'Éducation': 'graduation-cap', 'Eau & Santé': 'drop', 'Santé': 'first-aid-kit', 'Agriculture': 'plant', 'Logement': 'house', 'Jeunesse': 'soccer-ball', 'Économie': 'currency-dollar' };
 const themeColors = { 'Éducation': '#0A2342', 'Eau & Santé': '#00B4D8', 'Santé': '#2EC4B6', 'Agriculture': '#C8963E', 'Logement': '#e0b060', 'Jeunesse': '#00B4D8', 'Économie': '#2EC4B6' };
@@ -229,31 +252,13 @@ window.openProjectModal = openProjectModal;
 document.getElementById('modal-close')?.addEventListener('click', () => document.getElementById('project-modal').classList.remove('open'));
 document.getElementById('project-modal')?.addEventListener('click', e => { if(e.target===e.currentTarget) e.currentTarget.classList.remove('open'); });
 
-// Init Map and Load Data
+// Load Data (la carte est initialisee separement, a la demande, voir lazy.js)
 document.addEventListener('DOMContentLoaded', async () => {
-  let map;
-  if (window.L) {
-    map = L.map('projects-map', { center: [18.9712, -72.3288], zoom: 7, scrollWheelZoom: false });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png').addTo(map);
-  }
-
   try {
      const res = await apiGet('/projects');
      PROJECTS_DATA = res.projects || [];
      renderProjects(PROJECTS_DATA);
-     
-     // Put markers
-     if (map) {
-         PROJECTS_DATA.forEach(p => {
-             const lat = p.lat || 18.97;
-             const lng = p.lng || -72.32;
-             const color = p.status === 'active' ? '#00B4D8' : '#2EC4B6';
-             const icon = L.divIcon({ className: '', html: `<div style="width:16px;height:16px;border-radius:50%;background:${color};border:3px solid white;box-shadow:0 2px 10px rgba(0,0,0,0.5);cursor:pointer"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] });
-             L.marker([lat, lng], { icon }).addTo(map)
-               .bindPopup(`<strong>${p.title}</strong><br><em>${p.department||''}, ${p.city||''}</em>`)
-               .on('click', () => openProjectModal(p.id));
-         });
-     }
+     placerMarqueurs();
   } catch(e) {
       console.warn("Failed loading projects", e);
   }
@@ -281,6 +286,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('view-grid')?.addEventListener('click', () => { grid.classList.remove('list-view'); document.getElementById('view-grid').classList.add('active'); document.getElementById('view-list').classList.remove('active'); });
   document.getElementById('view-list')?.addEventListener('click', () => { grid.classList.add('list-view'); document.getElementById('view-list').classList.add('active'); document.getElementById('view-grid').classList.remove('active'); });
 });
+</script>
+<script type="module">
+  import { chargerCarte } from '/js/lazy.js';
+  chargerCarte(document.getElementById('projects-map'), () => initialiserCarte());
 </script>
 </body>
 

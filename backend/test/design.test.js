@@ -145,6 +145,23 @@ test('plus aucune balise Phosphor dans les vues de l administration', () => {
 
 // --- Themes et densite ---
 
+// --- Chargement differe de Leaflet et Chart.js ---
+
+test('aucune page ne charge Leaflet ou Chart.js des le depart', () => {
+  const pages = ['index.html', 'pages/projects.html', 'pages/impact.html']
+    .map((p) => path.join(RACINE, 'public', p));
+
+  const fautifs = pages.filter((p) => {
+    const html = fs.readFileSync(p, 'utf8');
+    return /<script[^>]+(leaflet|chart)[^>]*\.js/i.test(html);
+  });
+  assert.deepStrictEqual(
+    fautifs.map((f) => path.relative(RACINE, f)),
+    [],
+    'ces bibliotheques doivent etre chargees a la demande depuis lazy.js'
+  );
+});
+
 test('aucune couleur litterale hors de tokens.css dans l administration', () => {
   const fautifs = [];
   const cibles = [path.join(ADMIN, 'css', 'admin.css'), path.join(ADMIN, 'index.html')];

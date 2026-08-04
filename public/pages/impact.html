@@ -8,7 +8,6 @@
   <link rel="stylesheet" href="/css/design-system.css"/>
   <link rel="stylesheet" href="/css/pages.css"/>
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js" defer></script>
   <link rel="canonical" href="https://cocpeh.org/pages/impact.html"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="COCPEH"/>
@@ -197,7 +196,10 @@ document.addEventListener('DOMContentLoaded', () => {
     obs.observe(stat);
   }
 
-  // Charts with Chart.js
+});
+
+// Construction des graphiques Chart.js (chargee a la demande, voir lazy.js).
+function construireGraphiques() {
   if(window.Chart){
     const palette = { primary:'#0A2342', accent:'#C8963E', teal:'#00B4D8', success:'#2EC4B6', light:'#ADB5BD' };
 
@@ -217,7 +219,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const ctx4 = document.getElementById('chart-departments');
     if(ctx4) new Chart(ctx4,{type:'bar',data:{labels:['Ouest','Nord','Artibonite','Sud','Nippes','Nord-Est','Grand-Anse'],datasets:[{label:'Projets',data:[6,4,3,3,2,2,1],backgroundColor:'rgba(200,150,62,0.8)',borderRadius:6,borderSkipped:false}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'rgba(0,0,0,0.05)'},ticks:{stepSize:1}},x:{grid:{display:false}}}}});
   }
-});
+}
+window.construireGraphiques = construireGraphiques;
+</script>
+<script type="module">
+  import { chargerGraphiques } from '/js/lazy.js';
+  chargerGraphiques(document.querySelector('.charts-grid'), () => construireGraphiques());
 </script>
 </body>
 </html>

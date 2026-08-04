@@ -23,8 +23,6 @@
   <title>COCPEH — ONG Internationale pour le Développement d'Haïti</title>
   <link rel="stylesheet" href="/css/design-system.css" />
   <link rel="stylesheet" href="/css/home.css" />
-  <!-- Leaflet CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <!-- Phosphor Icons -->
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
 </head>
@@ -543,10 +541,13 @@
 <div id="toast-container" aria-live="polite"></div>
 
 <!-- Scripts -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="/js/i18n.js"></script>
 <script src="/js/main.js"></script>
 <script src="/js/collections.js"></script>
 <script src="/js/home.js"></script>
+<script type="module">
+  import { chargerCarte } from '/js/lazy.js';
+  chargerCarte(document.getElementById('preview-map'), () => initialiserCarte());
+</script>
 </body>
 </html>

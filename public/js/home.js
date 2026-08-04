@@ -2,7 +2,8 @@
 // home.js - Homepage interactions
 // ============================================================
 
-document.addEventListener('DOMContentLoaded', () => {
+// Initialisation de la carte des projets (chargee a la demande, voir lazy.js).
+function initialiserCarte() {
   if (document.getElementById('preview-map') && window.L) {
     const map = L.map('preview-map', {
       center: [18.9712, -72.3288],
@@ -33,7 +34,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }).catch((err) => console.warn('Projects map not loaded', err));
   }
+}
+window.initialiserCarte = initialiserCarte;
 
+document.addEventListener('DOMContentLoaded', () => {
   const track = document.getElementById('testimonials-track');
   const dotsContainer = document.getElementById('carousel-dots');
 

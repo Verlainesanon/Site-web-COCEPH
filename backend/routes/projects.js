@@ -1,41 +1,32 @@
 const express = require('express');
+const store = require('../db/store');
+
 const router = express.Router();
-const { getDB } = require('../db/database');
 
-// GET /api/projects - List all projects with filtering
-router.get('/', (req, res) => {
+// GET /api/projects - List published projects with filtering
+router.get('/', async (req, res) => {
   try {
-    const db = getDB();
-    const { region, theme, year, status, limit = 20, offset = 0 } = req.query;
-
-    let query = 'SELECT * FROM projects WHERE 1=1';
-    const params = [];
-
-    if (region) { query += ' AND region = ?'; params.push(region); }
-    if (theme) { query += ' AND theme = ?'; params.push(theme); }
-    if (year) { query += ' AND year = ?'; params.push(parseInt(year)); }
-    if (status) { query += ' AND status = ?'; params.push(status); }
-
-    query += ' ORDER BY year DESC, id DESC LIMIT ? OFFSET ?';
-    params.push(parseInt(limit), parseInt(offset));
-
-    const projects = db.prepare(query).all(...params);
-    const total = db.prepare('SELECT COUNT(*) as count FROM projects').get().count;
-    const regions = db.prepare('SELECT DISTINCT region FROM projects').all().map(r => r.region);
-    const themes = db.prepare('SELECT DISTINCT theme FROM projects').all().map(t => t.theme);
-
-    res.json({ projects, total, regions, themes });
+    const data = await store.listProjects({
+      region: req.query.region,
+      theme: req.query.theme,
+      year: req.query.year,
+      status: req.query.status,
+      limit: req.query.limit,
+      offset: req.query.offset
+    });
+    res.json(data);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
 // GET /api/projects/:id - Single project
-router.get('/:id', (req, res) => {
+router.get('/:id', async (req, res) => {
   try {
-    const db = getDB();
-    const project = db.prepare('SELECT * FROM projects WHERE id = ?').get(req.params.id);
-    if (!project) return res.status(404).json({ error: 'Project not found' });
+    const project = await store.getProject(req.params.id);
+    if (!project || project.publication_status !== 'published') {
+      return res.status(404).json({ error: 'Project not found' });
+    }
     res.json(project);
   } catch (err) {
     res.status(500).json({ error: err.message });

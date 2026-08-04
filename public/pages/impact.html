@@ -9,36 +9,50 @@
   <link rel="stylesheet" href="/css/pages.css"/>
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js" defer></script>
+  <link rel="canonical" href="https://cocpeh.org/pages/impact.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="COCPEH"/>
+  <meta property="og:locale" content="fr_HT"/>
+  <meta property="og:title" content="Notre Impact — COCPEH ONG Internationale"/>
+  <meta property="og:description" content="Impact de COCPEH — Chiffres clés, graphiques, résultats concrets et rapports annuels téléchargeables."/>
+  <meta property="og:url" content="https://cocpeh.org/pages/impact.html"/>
+  <meta property="og:image" content="https://cocpeh.org/images/Avancement.jpg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Notre Impact — COCPEH ONG Internationale"/>
+  <meta name="twitter:description" content="Impact de COCPEH — Chiffres clés, graphiques, résultats concrets et rapports annuels téléchargeables."/>
+  <meta name="twitter:image" content="https://cocpeh.org/images/Avancement.jpg"/>
+  <meta name="theme-color" content="#1B4D3E"/>
+  <link rel="icon" href="/images/logo.jpg"/>
 </head>
 <body>
 
 <nav class="navbar scrolled" id="navbar">
   <div class="container"><div class="navbar-inner">
-    <a href="/" class="navbar-brand"><div class="navbar-logo">C</div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></a>
+    <a href="/" class="navbar-brand"><div class="navbar-logo"><img src="/images/logo.jpg" alt="Logo COCPEH" /></div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></a>
     <ul class="navbar-nav">
-      <li><a href="/" class="nav-link">Accueil</a></li>
-      <li><a href="/pages/about.html" class="nav-link">À Propos</a></li>
-      <li><a href="/pages/impact.html" class="nav-link active">Impact</a></li>
-      <li><a href="/pages/projects.html" class="nav-link">Projets</a></li>
-      <li><a href="/pages/get-involved.html" class="nav-link">S'Impliquer</a></li>
-      <li><a href="/pages/news.html" class="nav-link">Actualités</a></li>
-      <li><a href="/pages/contact.html" class="nav-link">Contact</a></li>
+      <li><a href="/" class="nav-link" data-i18n="nav.home">Accueil</a></li>
+      <li><a href="/pages/about.html" class="nav-link" data-i18n="nav.about">À Propos</a></li>
+      <li><a href="/pages/impact.html" class="nav-link active" data-i18n="nav.impact">Impact</a></li>
+      <li><a href="/pages/projects.html" class="nav-link" data-i18n="nav.projects">Projets</a></li>
+      <li><a href="/pages/get-involved.html" class="nav-link" data-i18n="nav.involved">S\'Impliquer</a></li>
+      <li><a href="/pages/news.html" class="nav-link" data-i18n="nav.news">Actualités</a></li>
+      <li><a href="/pages/contact.html" class="nav-link" data-i18n="nav.contact">Contact</a></li>
     </ul>
     <div class="navbar-actions">
       <div class="lang-switcher"><button class="lang-btn active" onclick="setLang('fr')">FR</button><button class="lang-btn" onclick="setLang('en')">EN</button><button class="lang-btn" onclick="setLang('ht')">HT</button></div>
-      <a href="/pages/donate.html" class="btn btn-primary btn-sm"><i class="ph ph-heart"></i> Faire un Don</a>
+      <a href="/pages/donate.html" class="btn btn-primary btn-sm" data-i18n="nav.donate"><i class="ph ph-heart"></i> Faire un Don</a>
       <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
     </div>
   </div></div>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
-  <a href="/" class="mobile-nav-link">Accueil</a><a href="/pages/about.html" class="mobile-nav-link">À Propos</a>
-  <a href="/pages/impact.html" class="mobile-nav-link">Impact</a><a href="/pages/projects.html" class="mobile-nav-link">Projets</a>
-  <a href="/pages/get-involved.html" class="mobile-nav-link">S'Impliquer</a><a href="/pages/news.html" class="mobile-nav-link">Actualités</a>
-  <a href="/pages/contact.html" class="mobile-nav-link">Contact</a><a href="/pages/donate.html" class="btn btn-primary mt-xl">Faire un Don</a>
+  <a href="/" class="mobile-nav-link" data-i18n="nav.home">Accueil</a><a href="/pages/about.html" class="mobile-nav-link" data-i18n="nav.about">À Propos</a>
+  <a href="/pages/impact.html" class="mobile-nav-link" data-i18n="nav.impact">Impact</a><a href="/pages/projects.html" class="mobile-nav-link" data-i18n="nav.projects">Projets</a>
+  <a href="/pages/get-involved.html" class="mobile-nav-link" data-i18n="nav.involved">S\'Impliquer</a><a href="/pages/news.html" class="mobile-nav-link" data-i18n="nav.news">Actualités</a>
+  <a href="/pages/contact.html" class="mobile-nav-link" data-i18n="nav.contact">Contact</a><a href="/pages/donate.html" class="btn btn-primary mt-xl" data-i18n="nav.donate">Faire un Don</a>
 </div>
 
-<header class="page-header">
+<header class="page-header" style="background: linear-gradient(rgba(10,35,66,0.8), rgba(10,35,66,0.8)), url('/images/Avancement.jpg') center/cover no-repeat;">
   <div class="container page-header-content">
     <nav class="breadcrumb"><a href="/">Accueil</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">Impact</span></nav>
     <h1>Notre Impact Chiffré</h1>
@@ -128,55 +142,36 @@
   </div>
 </section>
 
-<!-- Rapports téléchargeables -->
-<section class="section" id="reports">
+<!-- Chiffres d'impact — pilotés depuis l'administration -->
+<section class="section section--ivory" data-collection="impact" hidden>
+  <div class="container">
+    <div class="text-center mb-xl">
+      <span class="section-label">Indicateurs</span>
+      <h2 class="section-title centered" data-reveal>Nos chiffres, avec leur source</h2>
+      <p class="section-subtitle centered" data-reveal>Chaque indicateur mentionne d'où il vient.</p>
+    </div>
+    <div data-collection-body></div>
+  </div>
+</section>
+
+<!-- Rapports téléchargeables — pilotés depuis l'administration -->
+<section class="section" id="reports" data-collection="reports">
   <div class="container">
     <div class="text-center mb-xl">
       <span class="section-label">Documents Officiels</span>
       <h2 class="section-title centered" data-reveal>Rapports Téléchargeables</h2>
       <p class="section-subtitle centered">Toute notre documentation officielle, librement accessible. La transparence est notre engagement.</p>
     </div>
-    <div class="reports-grid">
-      <div class="report-card card" data-reveal data-reveal-delay="1">
-        <div class="report-icon"><i class="ph ph-file-pdf"></i></div>
-        <div class="report-info">
-          <h4>Rapport Annuel 2023</h4>
-          <p>Résumé complet de nos activités, projets et réalisations en 2023.</p>
-          <div class="report-meta"><span class="badge badge-accent">PDF · 4.2 MB</span></div>
-        </div>
-        <a href="#" class="btn btn-outline btn-sm" onclick="showToast('Téléchargement simulé — Rapport 2023','info');return false;">
-          <i class="ph ph-download-simple"></i> Télécharger
-        </a>
-      </div>
-      <div class="report-card card" data-reveal data-reveal-delay="2">
-        <div class="report-icon" style="background:rgba(0,180,216,0.1)"><i class="ph ph-file-pdf" style="color:var(--teal)"></i></div>
-        <div class="report-info">
-          <h4>Rapport Financier 2023</h4>
-          <p>Bilan comptable audité, répartition des fonds et utilisation des dons.</p>
-          <div class="report-meta"><span class="badge badge-teal">PDF · 2.8 MB</span></div>
-        </div>
-        <a href="#" class="btn btn-outline btn-sm" onclick="showToast('Téléchargement simulé — Rapport Financier','info');return false;">
-          <i class="ph ph-download-simple"></i> Télécharger
-        </a>
-      </div>
-      <div class="report-card card" data-reveal data-reveal-delay="3">
-        <div class="report-icon" style="background:rgba(46,196,182,0.1)"><i class="ph ph-strategy" style="color:var(--success)"></i></div>
-        <div class="report-info">
-          <h4>Plan Stratégique 2024-2028</h4>
-          <p>Notre vision et les axes prioritaires pour les 5 prochaines années.</p>
-          <div class="report-meta"><span class="badge badge-success">PDF · 3.1 MB</span></div>
-        </div>
-        <a href="#" class="btn btn-outline btn-sm" onclick="showToast('Téléchargement simulé — Plan Stratégique','info');return false;">
-          <i class="ph ph-download-simple"></i> Télécharger
-        </a>
-      </div>
+    <div data-collection-body>
+      <p class="reports-empty">Les rapports sont en cours de publication. Écrivez-nous à
+        <a href="mailto:info@cocpeh.org">info@cocpeh.org</a> pour les recevoir dès leur mise en ligne.</p>
     </div>
   </div>
 </section>
 
 <footer class="footer"><div class="container">
   <div class="footer-grid">
-    <div class="footer-brand"><div class="navbar-brand" style="margin-bottom:16px"><div class="navbar-logo">C</div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></div><p>Collectif pour la Coopération, l'Éducation et le Progrès d'Haïti.</p><div class="footer-social"><a href="#" class="social-btn"><i class="ph ph-facebook-logo"></i></a><a href="#" class="social-btn"><i class="ph ph-instagram-logo"></i></a><a href="#" class="social-btn"><i class="ph ph-linkedin-logo"></i></a></div></div>
+    <div class="footer-brand"><div class="navbar-brand" style="margin-bottom:16px"><div class="navbar-logo"><img src="/images/logo.jpg" alt="Logo COCPEH" /></div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></div><p>Collectif pour la Coopération, l'Éducation et le Progrès d'Haïti.</p><div class="footer-social"><a href="#" class="social-btn"><i class="ph ph-facebook-logo"></i></a><a href="#" class="social-btn"><i class="ph ph-instagram-logo"></i></a><a href="#" class="social-btn"><i class="ph ph-linkedin-logo"></i></a></div></div>
     <div><h4 class="footer-heading">Organisation</h4><ul class="footer-links"><li><a href="/pages/about.html">À Propos</a></li><li><a href="/pages/impact.html">Notre Impact</a></li><li><a href="/pages/projects.html">Nos Projets</a></li></ul></div>
     <div><h4 class="footer-heading">Agir</h4><ul class="footer-links"><li><a href="/pages/donate.html">Faire un Don</a></li><li><a href="/pages/get-involved.html">Bénévolat</a></li></ul></div>
     <div><h4 class="footer-heading">Contact</h4><ul class="footer-links"><li>Port-au-Prince, Haïti</li><li>info@cocpeh.org</li></ul></div>
@@ -186,6 +181,7 @@
 
 <div id="toast-container"></div>
 <script src="/js/main.js"></script>
+<script src="/js/collections.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   // Animate counters

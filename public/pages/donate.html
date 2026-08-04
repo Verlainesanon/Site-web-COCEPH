@@ -8,35 +8,49 @@
   <link rel="stylesheet" href="/css/design-system.css"/>
   <link rel="stylesheet" href="/css/pages.css"/>
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+  <link rel="canonical" href="https://cocpeh.org/pages/donate.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="COCPEH"/>
+  <meta property="og:locale" content="fr_HT"/>
+  <meta property="og:title" content="Faire un Don — COCPEH"/>
+  <meta property="og:description" content="Faire un don à COCPEH — Paiement sécurisé Stripe & PayPal. Don unique ou mensuel."/>
+  <meta property="og:url" content="https://cocpeh.org/pages/donate.html"/>
+  <meta property="og:image" content="https://cocpeh.org/images/Espoir.jpg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Faire un Don — COCPEH"/>
+  <meta name="twitter:description" content="Faire un don à COCPEH — Paiement sécurisé Stripe & PayPal. Don unique ou mensuel."/>
+  <meta name="twitter:image" content="https://cocpeh.org/images/Espoir.jpg"/>
+  <meta name="theme-color" content="#1B4D3E"/>
+  <link rel="icon" href="/images/logo.jpg"/>
 </head>
 <body>
 <nav class="navbar scrolled" id="navbar"><div class="container"><div class="navbar-inner">
-  <a href="/" class="navbar-brand"><div class="navbar-logo">C</div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></a>
+  <a href="/" class="navbar-brand"><div class="navbar-logo"><img src="/images/logo.jpg" alt="Logo COCPEH" /></div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></a>
   <ul class="navbar-nav">
-    <li><a href="/" class="nav-link">Accueil</a></li><li><a href="/pages/about.html" class="nav-link">À Propos</a></li>
-    <li><a href="/pages/impact.html" class="nav-link">Impact</a></li><li><a href="/pages/projects.html" class="nav-link">Projets</a></li>
-    <li><a href="/pages/get-involved.html" class="nav-link">S'Impliquer</a></li><li><a href="/pages/news.html" class="nav-link">Actualités</a></li>
-    <li><a href="/pages/contact.html" class="nav-link">Contact</a></li>
+    <li><a href="/" class="nav-link" data-i18n="nav.home">Accueil</a></li><li><a href="/pages/about.html" class="nav-link" data-i18n="nav.about">À Propos</a></li>
+    <li><a href="/pages/impact.html" class="nav-link" data-i18n="nav.impact">Impact</a></li><li><a href="/pages/projects.html" class="nav-link" data-i18n="nav.projects">Projets</a></li>
+    <li><a href="/pages/get-involved.html" class="nav-link" data-i18n="nav.involved">S\'Impliquer</a></li><li><a href="/pages/news.html" class="nav-link" data-i18n="nav.news">Actualités</a></li>
+    <li><a href="/pages/contact.html" class="nav-link" data-i18n="nav.contact">Contact</a></li>
   </ul>
   <div class="navbar-actions">
     <div class="lang-switcher"><button class="lang-btn active" onclick="setLang('fr')">FR</button><button class="lang-btn" onclick="setLang('en')">EN</button><button class="lang-btn" onclick="setLang('ht')">HT</button></div>
-    <a href="/pages/donate.html" class="btn btn-primary btn-sm"><i class="ph ph-heart"></i> Faire un Don</a>
+    <a href="/pages/donate.html" class="btn btn-primary btn-sm" data-i18n="nav.donate"><i class="ph ph-heart"></i> Faire un Don</a>
     <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
   </div>
 </div></div></nav>
 <div class="mobile-menu" id="mobile-menu">
-  <a href="/" class="mobile-nav-link">Accueil</a><a href="/pages/about.html" class="mobile-nav-link">À Propos</a>
-  <a href="/pages/impact.html" class="mobile-nav-link">Impact</a><a href="/pages/contact.html" class="mobile-nav-link">Contact</a>
+  <a href="/" class="mobile-nav-link" data-i18n="nav.home">Accueil</a><a href="/pages/about.html" class="mobile-nav-link" data-i18n="nav.about">À Propos</a>
+  <a href="/pages/impact.html" class="mobile-nav-link" data-i18n="nav.impact">Impact</a><a href="/pages/contact.html" class="mobile-nav-link" data-i18n="nav.contact">Contact</a>
 </div>
 
-<header class="page-header" style="background:linear-gradient(135deg,#0A2342,#C8963E88)">
+<header class="page-header" style="background: linear-gradient(rgba(10,35,66,0.8), rgba(10,35,66,0.8)), url('/images/Espoir.jpg') center/cover no-repeat;">
   <div class="container page-header-content">
     <nav class="breadcrumb"><a href="/">Accueil</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">Faire un Don</span></nav>
     <h1>Votre Don Change des Vies</h1>
     <p>Chaque euro est tracé et transformé en impact concret en Haïti.</p>
     <div class="header-trust-badges">
       <div class="trust-badge"><i class="ph ph-lock"></i> Paiement sécurisé SSL</div>
-      <div class="trust-badge"><i class="ph ph-certificate"></i> Reçu fiscal automatique</div>
+      <div class="trust-badge"><i class="ph ph-certificate"></i> Suivi de don transparent</div>
       <div class="trust-badge"><i class="ph ph-eye"></i> Transparence totale</div>
     </div>
   </div>
@@ -114,7 +128,7 @@
           <div class="security-items">
             <div class="security-item"><i class="ph ph-lock-key" style="color:var(--success)"></i><span>Chiffrement SSL 256-bit</span></div>
             <div class="security-item"><i class="ph ph-credit-card" style="color:var(--teal)"></i><span>Stripe certifié PCI DSS</span></div>
-            <div class="security-item"><i class="ph ph-receipt" style="color:var(--accent)"></i><span>Reçu fiscal PDF auto</span></div>
+            <div class="security-item"><i class="ph ph-receipt" style="color:var(--accent)"></i><span>Confirmation de paiement vérifiée</span></div>
           </div>
         </div>
       </div>
@@ -126,14 +140,14 @@
   <div class="modal text-center" style="position:relative">
     <div class="success-icon"><i class="ph ph-check-circle"></i></div>
     <h2>Merci pour votre générosité !</h2>
-    <p>Votre don de <strong id="success-amount"></strong> a été enregistré. Reçu fiscal envoyé par email sous 24h.</p>
+    <p>Votre demande de don de <strong id="success-amount"></strong> a été enregistrée. Le paiement est confirmé uniquement après retour du prestataire.</p>
     <button class="btn btn-primary mt-xl" onclick="document.getElementById('success-modal').classList.remove('open')">Fermer</button>
   </div>
 </div>
 
 <footer class="footer"><div class="container">
   <div class="footer-grid">
-    <div class="footer-brand"><div class="navbar-brand" style="margin-bottom:16px"><div class="navbar-logo">C</div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></div><p>Collectif pour la Coopération, l'Éducation et le Progrès d'Haïti.</p></div>
+    <div class="footer-brand"><div class="navbar-brand" style="margin-bottom:16px"><div class="navbar-logo"><img src="/images/logo.jpg" alt="Logo COCPEH" /></div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></div><p>Collectif pour la Coopération, l'Éducation et le Progrès d'Haïti.</p></div>
     <div><h4 class="footer-heading">Organisation</h4><ul class="footer-links"><li><a href="/pages/about.html">À Propos</a></li><li><a href="/pages/impact.html">Notre Impact</a></li></ul></div>
     <div><h4 class="footer-heading">Agir</h4><ul class="footer-links"><li><a href="/pages/donate.html">Faire un Don</a></li><li><a href="/pages/get-involved.html">Bénévolat</a></li></ul></div>
     <div><h4 class="footer-heading">Contact</h4><ul class="footer-links"><li>info@cocpeh.org</li></ul></div>
@@ -143,13 +157,126 @@
 <div id="toast-container"></div>
 <script src="/js/main.js"></script>
 <script>
-let selectedAmount=25,selectedFreq='once';
-document.querySelectorAll('.preset-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.preset-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const amt=btn.dataset.amount;const cf=document.getElementById('custom-amount-field');if(amt==='custom'){cf.style.display='block';}else{cf.style.display='none';selectedAmount=parseInt(amt);updateSummary();document.querySelectorAll('.impact-example').forEach(ex=>ex.classList.toggle('active',ex.dataset.amount==amt));}});});
-document.getElementById('custom-amount')?.addEventListener('input',e=>{selectedAmount=parseInt(e.target.value)||0;updateSummary();});
-document.querySelectorAll('.freq-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.freq-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');selectedFreq=btn.dataset.freq;document.getElementById('summary-freq').textContent=selectedFreq==='monthly'?'mensuel':'unique';updateSummary();});});
-document.querySelectorAll('.payment-method').forEach(l=>{l.addEventListener('click',()=>{document.querySelectorAll('.payment-method').forEach(x=>x.classList.remove('active'));l.classList.add('active');});});
-function updateSummary(){const d=selectedAmount>0?selectedAmount+'€':'—';document.getElementById('summary-amount').textContent=d;document.getElementById('btn-amount').textContent=d;}
-document.getElementById('donate-form')?.addEventListener('submit',async e=>{e.preventDefault();const email=document.getElementById('donor-email').value;const name=document.getElementById('donor-name').value;const payment=document.querySelector('input[name="payment"]:checked')?.value||'stripe';const btn=document.getElementById('donate-submit-btn');if(!email){showToast('Veuillez entrer votre email.','error');return;}if(!selectedAmount||selectedAmount<1){showToast('Veuillez choisir un montant.','error');return;}btn.disabled=true;btn.innerHTML='<i class="ph ph-circle-notch"></i> Traitement...';try{const res=await apiPost('/donations',{donor_name:name,donor_email:email,amount:selectedAmount,currency:'EUR',payment_method:payment,frequency:selectedFreq});if(res.success){document.getElementById('success-amount').textContent=selectedAmount+'€'+(selectedFreq==='monthly'?'/mois':'');document.getElementById('success-modal').classList.add('open');}else{showToast(res.error||'Erreur.','error');}}catch{showToast('Connexion impossible.','error');}finally{btn.disabled=false;btn.innerHTML=`<i class="ph ph-heart-straight"></i> Donner ${selectedAmount}€ maintenant`;}});
+let selectedAmount = 25, selectedFreq = 'once';
+let currentCurrency = 'EUR'; // 'EUR', 'USD', 'HTG'
+let rates = { USD: 1.05, EUR: 1, HTG: 140 }; // Defaults until API loads
+
+// Load rates from API
+apiGet('/settings').then(res => {
+    if (res.RATE_USD) rates.USD = parseFloat(res.RATE_USD);
+    if (res.RATE_EUR) rates.EUR = parseFloat(res.RATE_EUR);
+    updateSummary();
+}).catch(e => console.warn('Rates not loaded', e));
+
+// Setup currency selector in HTML dynamically above amount presets
+const curSelHTML = `
+<div class="currency-selector" style="margin-bottom:1rem;display:flex;gap:0.5rem;align-items:center;">
+    <label style="font-weight:500;font-size:0.9rem;color:var(--text-dim)">Devise :</label>
+    <select id="curr-select" style="margin-bottom:0;padding:0.4rem;width:auto;">
+        <option value="EUR">Euro (€)</option>
+        <option value="USD">US Dollar ($)</option>
+        <option value="HTG">Gourdes (HTG)</option>
+    </select>
+</div>`;
+document.getElementById('amount-presets').insertAdjacentHTML('beforebegin', curSelHTML);
+
+document.getElementById('curr-select').addEventListener('change', (e) => {
+    currentCurrency = e.target.value;
+    updateSummary();
+});
+
+const symbolMap = { EUR: '€', USD: '$', HTG: 'G' };
+
+document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const amt = btn.dataset.amount;
+        const cf = document.getElementById('custom-amount-field');
+        if (amt === 'custom') {
+            cf.style.display = 'block';
+        } else {
+            cf.style.display = 'none';
+            selectedAmount = parseInt(amt);
+            updateSummary();
+            document.querySelectorAll('.impact-example').forEach(ex => ex.classList.toggle('active', ex.dataset.amount == amt));
+        }
+    });
+});
+document.getElementById('custom-amount')?.addEventListener('input', e => {
+    selectedAmount = parseInt(e.target.value) || 0;
+    updateSummary();
+});
+document.querySelectorAll('.freq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.freq-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedFreq = btn.dataset.freq;
+        document.getElementById('summary-freq').textContent = selectedFreq === 'monthly' ? 'mensuel' : 'unique';
+        updateSummary();
+    });
+});
+document.querySelectorAll('.payment-method').forEach(l => {
+    l.addEventListener('click', () => {
+        document.querySelectorAll('.payment-method').forEach(x => x.classList.remove('active'));
+        l.classList.add('active');
+    });
+});
+
+function calculateConvertedAmount() {
+    // Base amounts in EUR (preset values are technically in EUR base in HTML)
+    // Actually, we use the value as the BASE and convert IF they selected another currency.
+    // Assuming base selectedAmount is considered EUR.
+    if (currentCurrency === 'EUR') return selectedAmount;
+    if (currentCurrency === 'USD') return Math.round(selectedAmount * (rates.USD / rates.EUR));
+    if (currentCurrency === 'HTG') return Math.round(selectedAmount * rates.EUR); // 1 EUR = rates.EUR HTG
+}
+
+function updateSummary() {
+    const finalAmount = calculateConvertedAmount();
+    const sym = symbolMap[currentCurrency];
+    const d = finalAmount > 0 ? finalAmount + sym : '—';
+    document.getElementById('summary-amount').textContent = d;
+    document.getElementById('btn-amount').textContent = d;
+}
+
+document.getElementById('donate-form')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = document.getElementById('donor-email').value;
+    const name = document.getElementById('donor-name').value;
+    const payment = document.querySelector('input[name="payment"]:checked')?.value || 'stripe';
+    const btn = document.getElementById('donate-submit-btn');
+    if (!email) return showToast('Veuillez entrer votre email.', 'error');
+    if (!selectedAmount || selectedAmount < 1) return showToast('Veuillez choisir un montant.', 'error');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="ph ph-circle-notch"></i> Traitement...';
+    try {
+        const finalAmount = calculateConvertedAmount();
+        const sym = symbolMap[currentCurrency];
+        const res = await apiPost('/donations', { 
+            donor_name: name, donor_email: email, 
+            amount: finalAmount, currency: currentCurrency, 
+            payment_method: payment, frequency: selectedFreq 
+        });
+        if (res.success) {
+            document.getElementById('success-amount').textContent = finalAmount + sym + (selectedFreq === 'monthly' ? '/mois' : '');
+            if (res.provider_configured && res.checkout_url) {
+                window.location.href = res.checkout_url;
+                return;
+            }
+            document.getElementById('success-modal').classList.add('open');
+            showToast('Paiement en attente: configurez Stripe ou PayPal pour activer le checkout reel.', 'info', 7000);
+        } else {
+            showToast(res.error || 'Erreur.', 'error');
+        }
+    } catch {
+        showToast('Connexion impossible.', 'error');
+    } finally {
+        const finalAmount = calculateConvertedAmount();
+        btn.disabled = false;
+        btn.innerHTML = `<i class="ph ph-heart-straight"></i> Donner ${finalAmount}${symbolMap[currentCurrency]} maintenant`;
+    }
+});
 </script>
 </body>
 </html>

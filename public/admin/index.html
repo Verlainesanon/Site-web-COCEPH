@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>COCPEH — Administration</title>
+    <link rel="stylesheet" href="/admin/css/admin.css">
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+</head>
+<body>
+
+    <!-- Connexion -->
+    <div id="login-screen">
+        <form class="login-box" id="login-form">
+            <h2><i class="ph ph-shield-check"></i> Acces securise</h2>
+            <p class="sub">Portail d'administration COCPEH</p>
+            <label for="username">Identifiant</label>
+            <input type="text" id="username" autocomplete="username" required />
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" autocomplete="current-password" required />
+            <div id="otp-field" style="display:none">
+                <label for="otp">Code de double authentification</label>
+                <input type="text" id="otp" inputmode="numeric" maxlength="8" autocomplete="one-time-code" />
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%">Connexion</button>
+            <p id="login-err" style="display:none"></p>
+        </form>
+    </div>
+
+    <!-- Application -->
+    <div id="main-app">
+        <header class="header">
+            <div class="logo"><i class="ph ph-hexagon"></i> COCPEH — Administration</div>
+            <div class="header-right">
+                <span id="user-display"></span>
+                <span class="role-chip" id="role-display"></span>
+                <button class="btn-ghost" id="logout-btn">Deconnexion</button>
+            </div>
+        </header>
+
+        <div class="layout">
+            <aside class="nav" id="nav"></aside>
+            <main class="content" id="view-host"></main>
+        </div>
+    </div>
+
+    <script type="module" src="/admin/js/app.js"></script>
+</body>
+</html>

@@ -8,49 +8,63 @@
   <link rel="stylesheet" href="/css/design-system.css"/>
   <link rel="stylesheet" href="/css/pages.css"/>
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+  <link rel="canonical" href="https://cocpeh.org/pages/about.html"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="COCPEH"/>
+  <meta property="og:locale" content="fr_HT"/>
+  <meta property="og:title" content="À Propos — COCPEH ONG Internationale"/>
+  <meta property="og:description" content="À Propos de COCPEH — Notre histoire, notre mission, notre équipe. ONG internationale pour le développement d'Haïti depuis 2012."/>
+  <meta property="og:url" content="https://cocpeh.org/pages/about.html"/>
+  <meta property="og:image" content="https://cocpeh.org/images/Valeur.jpg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="À Propos — COCPEH ONG Internationale"/>
+  <meta name="twitter:description" content="À Propos de COCPEH — Notre histoire, notre mission, notre équipe. ONG internationale pour le développement d'Haïti depuis 2012."/>
+  <meta name="twitter:image" content="https://cocpeh.org/images/Valeur.jpg"/>
+  <meta name="theme-color" content="#1B4D3E"/>
+  <link rel="icon" href="/images/logo.jpg"/>
 </head>
 <body>
 
 <nav class="navbar scrolled" id="navbar">
   <div class="container">
     <div class="navbar-inner">
-      <a href="/" class="navbar-brand"><div class="navbar-logo">C</div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></a>
+      <a href="/" class="navbar-brand"><div class="navbar-logo"><img src="/images/logo.jpg" alt="Logo COCPEH" /></div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></a>
       <ul class="navbar-nav">
-        <li><a href="/" class="nav-link">Accueil</a></li>
-        <li><a href="/pages/about.html" class="nav-link active">À Propos</a></li>
-        <li><a href="/pages/impact.html" class="nav-link">Impact</a></li>
-        <li><a href="/pages/projects.html" class="nav-link">Projets</a></li>
-        <li><a href="/pages/get-involved.html" class="nav-link">S'Impliquer</a></li>
-        <li><a href="/pages/news.html" class="nav-link">Actualités</a></li>
-        <li><a href="/pages/contact.html" class="nav-link">Contact</a></li>
+        <li><a href="/" class="nav-link" data-i18n="nav.home">Accueil</a></li>
+        <li><a href="/pages/about.html" class="nav-link active" data-i18n="nav.about">À Propos</a></li>
+        <li><a href="/pages/impact.html" class="nav-link" data-i18n="nav.impact">Impact</a></li>
+        <li><a href="/pages/projects.html" class="nav-link" data-i18n="nav.projects">Projets</a></li>
+        <li><a href="/pages/get-involved.html" class="nav-link" data-i18n="nav.involved">S\'Impliquer</a></li>
+        <li><a href="/pages/news.html" class="nav-link" data-i18n="nav.news">Actualités</a></li>
+        <li><a href="/pages/contact.html" class="nav-link" data-i18n="nav.contact">Contact</a></li>
       </ul>
       <div class="navbar-actions">
         <div class="lang-switcher"><button class="lang-btn active" onclick="setLang('fr')">FR</button><button class="lang-btn" onclick="setLang('en')">EN</button><button class="lang-btn" onclick="setLang('ht')">HT</button></div>
-        <a href="/pages/donate.html" class="btn btn-primary btn-sm"><i class="ph ph-heart"></i> Faire un Don</a>
+        <a href="/pages/donate.html" class="btn btn-primary btn-sm" data-i18n="nav.donate"><i class="ph ph-heart"></i> Faire un Don</a>
         <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
       </div>
     </div>
   </div>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
-  <a href="/" class="mobile-nav-link">Accueil</a>
-  <a href="/pages/about.html" class="mobile-nav-link">À Propos</a>
-  <a href="/pages/impact.html" class="mobile-nav-link">Impact</a>
-  <a href="/pages/projects.html" class="mobile-nav-link">Projets</a>
-  <a href="/pages/get-involved.html" class="mobile-nav-link">S'Impliquer</a>
-  <a href="/pages/news.html" class="mobile-nav-link">Actualités</a>
-  <a href="/pages/contact.html" class="mobile-nav-link">Contact</a>
-  <a href="/pages/donate.html" class="btn btn-primary mt-xl">Faire un Don</a>
+  <a href="/" class="mobile-nav-link" data-i18n="nav.home">Accueil</a>
+  <a href="/pages/about.html" class="mobile-nav-link" data-i18n="nav.about">À Propos</a>
+  <a href="/pages/impact.html" class="mobile-nav-link" data-i18n="nav.impact">Impact</a>
+  <a href="/pages/projects.html" class="mobile-nav-link" data-i18n="nav.projects">Projets</a>
+  <a href="/pages/get-involved.html" class="mobile-nav-link" data-i18n="nav.involved">S\'Impliquer</a>
+  <a href="/pages/news.html" class="mobile-nav-link" data-i18n="nav.news">Actualités</a>
+  <a href="/pages/contact.html" class="mobile-nav-link" data-i18n="nav.contact">Contact</a>
+  <a href="/pages/donate.html" class="btn btn-primary mt-xl" data-i18n="nav.donate">Faire un Don</a>
 </div>
 
-<header class="page-header">
+<header class="page-header" style="background: linear-gradient(rgba(10,35,66,0.8), rgba(10,35,66,0.8)), url('/images/Valeur.jpg') center/cover no-repeat;">
   <div class="container page-header-content">
     <nav class="breadcrumb" aria-label="Fil d'Ariane">
       <a href="/">Accueil</a><span class="breadcrumb-sep">/</span>
       <span class="breadcrumb-current">À Propos</span>
     </nav>
-    <h1>Notre Histoire, Notre Mission</h1>
-    <p>Depuis 2012, COCPEH construit des ponts entre les communautés haïtiennes et la solidarité internationale.</p>
+    <h1 data-i18n="about.hero.title">Notre Histoire, Notre Mission</h1>
+    <p data-i18n="about.hero.subtitle">Depuis 2012, COCPEH construit des ponts entre les communautés haïtiennes et la solidarité internationale.</p>
   </div>
 </header>
 
@@ -59,36 +73,36 @@
   <div class="container">
     <div class="grid-2" style="gap:64px;align-items:center">
       <div data-reveal>
-        <span class="section-label">Notre Identité</span>
-        <h2 class="section-title">Qui Sommes-Nous ?</h2>
+        <span class="section-label" data-i18n="about.identity.label">Notre Identité</span>
+        <h2 class="section-title" data-i18n="about.identity.title">Qui Sommes-Nous ?</h2>
         <p>COCPEH — <strong>Collectif pour la Coopération, l'Éducation et le Progrès d'Haïti</strong> — est une organisation non gouvernementale fondée en 2012 par un groupe de professionnels haïtiens de la diaspora et des acteurs locaux de développement.</p>
         <p>Notre organisation opère dans les 10 départements d'Haïti et collabore avec des institutions internationales de premier rang pour maximiser son impact sur les communautés les plus vulnérables.</p>
         <div class="values-grid mt-xl">
           <div class="value-item">
             <div class="value-icon" style="background:rgba(200,150,62,0.1)"><i class="ph ph-eye" style="color:var(--accent)"></i></div>
-            <h4>Transparence</h4>
+            <h4 data-i18n="about.val1.title">Transparence</h4>
             <p>Chaque don est tracé et rapporté publiquement.</p>
           </div>
           <div class="value-item">
             <div class="value-icon" style="background:rgba(0,180,216,0.1)"><i class="ph ph-handshake" style="color:var(--teal)"></i></div>
-            <h4>Partenariat</h4>
+            <h4 data-i18n="about.val2.title">Partenariat</h4>
             <p>Approche collaborative avec les communautés locales.</p>
           </div>
           <div class="value-item">
             <div class="value-icon" style="background:rgba(46,196,182,0.1)"><i class="ph ph-leaf" style="color:var(--success)"></i></div>
-            <h4>Durabilité</h4>
+            <h4 data-i18n="about.val3.title">Durabilité</h4>
             <p>Projets conçus pour un impact à long terme.</p>
           </div>
           <div class="value-item">
             <div class="value-icon" style="background:rgba(10,35,66,0.08)"><i class="ph ph-star" style="color:var(--primary)"></i></div>
-            <h4>Excellence</h4>
+            <h4 data-i18n="about.val4.title">Excellence</h4>
             <p>Standards internationaux dans chaque intervention.</p>
           </div>
         </div>
       </div>
       <div class="about-visual" data-reveal data-reveal-delay="2">
         <div class="about-img-main">
-          <img src="/images/about-main.jpg" alt="Équipe COCPEH"
+          <img src="/images/projet enfant.jpg" alt="Équipe COCPEH"
             onerror="this.parentElement.style.background='linear-gradient(135deg,#0A2342,#1a3a5c)';this.remove()" />
         </div>
         <div class="about-img-secondary">
@@ -112,12 +126,12 @@
     <div class="grid-2" style="gap:32px">
       <div class="mv-card" data-reveal>
         <div class="mv-icon"><i class="ph ph-target"></i></div>
-        <h3>Notre Mission</h3>
+        <h3 data-i18n="about.mission.title">Notre Mission</h3>
         <p>Contribuer au développement durable d'Haïti en mobilisant des ressources locales et internationales pour améliorer les conditions de vie des communautés les plus vulnérables, avec un accent particulier sur l'éducation, la santé, l'eau potable et le développement économique.</p>
       </div>
       <div class="mv-card" data-reveal data-reveal-delay="2">
         <div class="mv-icon" style="background:var(--gradient-teal)"><i class="ph ph-eye"></i></div>
-        <h3>Notre Vision</h3>
+        <h3 data-i18n="about.vision.title">Notre Vision</h3>
         <p>Un Haïti où chaque enfant va à l'école, chaque famille a accès à l'eau potable et aux soins de santé, chaque communauté dispose des outils pour construire sa prospérité. Une Haïti résiliente, autonome et fière qui prend son destin en main.</p>
       </div>
     </div>
@@ -178,60 +192,38 @@
   </div>
 </section>
 
-<!-- Team Section -->
-<section class="section section--ivory">
+<!-- Équipe — pilotée depuis l'administration -->
+<section class="section section--ivory" data-collection="team" hidden>
   <div class="container">
     <div class="text-center mb-xl">
       <span class="section-label">Notre Équipe</span>
-      <h2 class="section-title centered" data-reveal>Des Professionnels Engagés</h2>
-      <p class="section-subtitle centered" data-reveal>Une équipe pluridisciplinaire de développement, santé, éducation et gestion de projets.</p>
+      <h2 class="section-title centered" data-reveal>Les personnes derrière les projets</h2>
+      <p class="section-subtitle centered" data-reveal>Une équipe pluridisciplinaire basée en Haïti.</p>
     </div>
-    <div class="grid-4 team-grid">
-      <div class="team-card card" data-reveal data-reveal-delay="1">
-        <div class="team-photo" style="background:linear-gradient(135deg,#0A2342,#1a3a5c)">
-          <span>JB</span>
-        </div>
-        <div class="team-info">
-          <h4>Jean-Baptiste Étienne</h4>
-          <span class="badge badge-accent">Directeur Général</span>
-          <p>Expert en développement international, 18 ans d'expérience en Haïti et en Amérique latine.</p>
-          <a href="#" class="team-linkedin" aria-label="LinkedIn Jean-Baptiste Étienne"><i class="ph ph-linkedin-logo"></i></a>
-        </div>
-      </div>
-      <div class="team-card card" data-reveal data-reveal-delay="2">
-        <div class="team-photo" style="background:linear-gradient(135deg,#00B4D8,#2EC4B6)">
-          <span>MR</span>
-        </div>
-        <div class="team-info">
-          <h4>Dr. Marie-Rose Cajuste</h4>
-          <span class="badge badge-teal">Directrice Médicale</span>
-          <p>Médecin interniste, coordinatrice du programme de santé communautaire depuis 2015.</p>
-          <a href="#" class="team-linkedin" aria-label="LinkedIn Dr Marie-Rose"><i class="ph ph-linkedin-logo"></i></a>
-        </div>
-      </div>
-      <div class="team-card card" data-reveal data-reveal-delay="3">
-        <div class="team-photo" style="background:linear-gradient(135deg,#C8963E,#e0b060)">
-          <span>PL</span>
-        </div>
-        <div class="team-info">
-          <h4>Pierre-Louis Bazile</h4>
-          <span class="badge badge-accent">Directeur des Projets</span>
-          <p>Ingénieur civil, spécialiste en infrastructure rurale et en gestion de l'eau.</p>
-          <a href="#" class="team-linkedin" aria-label="LinkedIn Pierre-Louis"><i class="ph ph-linkedin-logo"></i></a>
-        </div>
-      </div>
-      <div class="team-card card" data-reveal data-reveal-delay="4">
-        <div class="team-photo" style="background:linear-gradient(135deg,#2EC4B6,#00B4D8)">
-          <span>SF</span>
-        </div>
-        <div class="team-info">
-          <h4>Sophia Fleurentin</h4>
-          <span class="badge badge-success">Relations Internationales</span>
-          <p>Diplômée en relations internationales, pilote des partenariats avec UNICEF, USAID et l'OMS.</p>
-          <a href="#" class="team-linkedin" aria-label="LinkedIn Sophia Fleurentin"><i class="ph ph-linkedin-logo"></i></a>
-        </div>
-      </div>
+    <div data-collection-body></div>
+  </div>
+</section>
+
+<!-- Témoignages — pilotés depuis l'administration -->
+<section class="section" data-collection="testimonials" hidden>
+  <div class="container">
+    <div class="text-center mb-xl">
+      <span class="section-label">Témoignages</span>
+      <h2 class="section-title centered" data-reveal>Ce que disent les communautés</h2>
+      <p class="section-subtitle centered" data-reveal>Chaque témoignage indique sa source.</p>
     </div>
+    <div data-collection-body></div>
+  </div>
+</section>
+
+<!-- Partenaires — pilotés depuis l'administration -->
+<section class="section section--ivory" data-collection="partners" hidden>
+  <div class="container">
+    <div class="text-center mb-xl">
+      <span class="section-label">Partenaires</span>
+      <h2 class="section-title centered" data-reveal>Ils travaillent avec nous</h2>
+    </div>
+    <div data-collection-body></div>
   </div>
 </section>
 
@@ -240,7 +232,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="navbar-brand" style="margin-bottom:16px"><div class="navbar-logo">C</div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></div>
+        <div class="navbar-brand" style="margin-bottom:16px"><div class="navbar-logo"><img src="/images/logo.jpg" alt="Logo COCPEH" /></div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></div>
         <p>Collectif pour la Coopération, l'Éducation et le Progrès d'Haïti.</p>
         <div class="footer-social">
           <a href="#" class="social-btn"><i class="ph ph-facebook-logo"></i></a>
@@ -259,5 +251,6 @@
 
 <div id="toast-container"></div>
 <script src="/js/main.js"></script>
+<script src="/js/collections.js"></script>
 </body>
 </html>

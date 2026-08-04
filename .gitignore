@@ -5,3 +5,15 @@ mingit.zip
 mingit2/
 mingit2.zip
 .env
+.env.local
+
+# Base SQLite locale : donnees de developpement, jamais versionnees
+backend/db/*.db
+backend/db/*.db-wal
+backend/db/*.db-shm
+
+# Journaux
+*.log
+
+# Sorties d'outils
+.playwright-mcp/

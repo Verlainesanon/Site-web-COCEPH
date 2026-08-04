@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: cocpeh-api
+    env: node
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: PUBLIC_SITE_URL
+        value: https://cocpeh.org
+      - key: ALLOWED_ORIGINS
+        value: https://cocpeh.org,https://www.cocpeh.org
+      - key: ADMIN_ALLOWED_ORIGINS
+        value: https://cocpeh.org,https://www.cocpeh.org

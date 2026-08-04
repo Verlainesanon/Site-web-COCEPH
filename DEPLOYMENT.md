@@ -1,0 +1,136 @@
+# Guide de déploiement — COCPEH
+
+## Architecture
+
+| Élément | Où | Détail |
+|---|---|---|
+| Site public | Vercel | fichiers statiques de `public/` |
+| API + admin | Render | `backend/`, Node 20+, point de santé `/api/health` |
+| Base de données | Supabase (Postgres) | source de vérité en production |
+| Fichiers | Supabase Storage | bucket public `site-media` |
+
+**Pourquoi Supabase et pas SQLite en production :** le disque de Render est éphémère. Une base SQLite y serait effacée à chaque redéploiement. SQLite reste le mode de développement local, où c'est un confort.
+
+## Lancer en local
+
+```powershell
+cd backend
+npm install
+$env:ADMIN_USERNAME="owner"
+$env:ADMIN_PASSWORD="ChangeMeLocal2026!"
+npm start
+```
+
+- Site : `http://localhost:3001/`
+- Administration : `http://localhost:3001/admin/`
+
+Sans `SUPABASE_URL` ni `SUPABASE_SERVICE_ROLE_KEY`, le serveur bascule automatiquement sur SQLite (`backend/db/data.db`). `GET /api/health` indique la source active.
+
+## Tests
+
+```bash
+cd backend
+npm test      # 42 tests : authentification, dépôt de données, reçus, API
+npm run check # vérification syntaxique
+```
+
+Les tests utilisent une base SQLite temporaire et un port libre ; ils ne touchent jamais aux données réelles.
+
+## Configuration Supabase
+
+1. Créer un projet Supabase.
+2. Exécuter `backend/db/supabase_schema.sql` dans l'éditeur SQL.
+3. Créer un bucket de stockage **public** nommé `site-media`.
+4. Reporter l'URL du projet et la clé `service_role` dans les variables Render.
+5. Définir `ADMIN_USERNAME` et `ADMIN_PASSWORD` **avant** le premier démarrage : le compte propriétaire est créé à ce moment-là.
+
+## API sur Render
+
+`render.yaml` sert de plan de service. Sinon, manuellement :
+
+- Répertoire racine : `backend`
+- Build : `npm ci`
+- Démarrage : `npm start`
+- Point de santé : `/api/health`
+
+Variables obligatoires en production : `NODE_ENV`, `JWT_SECRET`, `PUBLIC_SITE_URL`, `ALLOWED_ORIGINS`, `ADMIN_ALLOWED_ORIGINS`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET`.
+
+Liste complète et commentée : `backend/.env.example`.
+
+> Sans `JWT_SECRET`, le démarrage en production échoue volontairement. C'est un garde-fou, pas un bug.
+
+## Frontend sur Vercel
+
+Déployer la racine du dépôt. Les fichiers statiques sont dans `public/`.
+
+Dans `vercel.json`, faire pointer `/api/:path*` vers le domaine Render réel :
+
+```json
+{ "source": "/api/:path*", "destination": "https://api.cocpeh.org/api/:path*" }
+```
+
+## L'administration
+
+Accès : `/admin/`. Interface en modules ES, aucune étape de build.
+
+### Sections
+
+| Groupe | Sections |
+|---|---|
+| Pilotage | Tableau de bord (indicateurs + activité récente) |
+| Contenus | Blocs de page, actualités, projets, chiffres d'impact, médiathèque |
+| Organisation | Équipe, partenaires, témoignages, rapports |
+| Communauté | Messages reçus, bénévoles, abonnés newsletter |
+| Administration | Finances, sécurité, journal d'audit |
+
+Chaque section liste, recherche, trie, pagine et exporte en CSV. Tout contenu éditorial existe en français, anglais et créole, avec un statut publié/brouillon : un brouillon n'apparaît jamais sur le site public.
+
+### Rôles
+
+| Rôle | Peut |
+|---|---|
+| `viewer` | consulter le tableau de bord, les messages, les bénévoles |
+| `treasurer` | + finances, paramètres, reçus, réconciliation |
+| `editor` | + tous les contenus et la médiathèque |
+| `owner` | + comptes administrateurs et journal d'audit |
+
+Un administrateur ne peut ni supprimer ni rétrograder son propre compte : c'est ce qui garantit qu'il reste toujours au moins un propriétaire.
+
+### Double authentification
+
+Dans **Sécurité**, « Activer la 2FA » affiche un QR code à scanner (Google Authenticator, Authy, 1Password), puis 10 codes de secours à usage unique. Ces codes fonctionnent à la place du code à 6 chiffres en cas de perte du téléphone.
+
+« Déconnecter toutes mes sessions » invalide immédiatement tous les jetons existants du compte, y compris ceux volés.
+
+## Ajouter une nouvelle section à l'administration
+
+Le coût d'une entité supplémentaire est volontairement bas :
+
+1. Ajouter la table dans `backend/db/database.js` (et dans `supabase_schema.sql`).
+2. Décrire l'entité dans `ENTITY_SPECS` (`backend/db/repository.js`) — les quatre routes REST sont générées automatiquement dans `routes/admin.js`.
+3. Créer la vue avec `createCrudView` dans `public/admin/js/views/`, puis l'enregistrer dans le tableau `NAV` de `public/admin/js/app.js`.
+
+Recherche, tri, pagination, export CSV et formulaire trilingue viennent avec la fabrique, sans code supplémentaire.
+
+## Paiements
+
+Les dons Stripe passent par Checkout Sessions quand `STRIPE_SECRET_KEY` est défini ; un don ne devient `paid` qu'après confirmation par le webhook. Même principe côté PayPal.
+
+Sans clés de paiement, les dons sont enregistrés en `pending` et l'interface le dit clairement.
+
+Pour les dons hors plateforme (virement, MonCash), le trésorier utilise le bouton de réconciliation dans **Finances** : le changement de statut et la note sont tracés dans le journal d'audit.
+
+### Reçus
+
+Chaque don a un reçu numéroté (`COCPEH-<année>-<id>`), consultable et imprimable depuis Finances. L'envoi par courriel n'est actif que si les variables `SMTP_*` sont renseignées ; sinon l'interface indique pourquoi l'envoi n'a pas eu lieu.
+
+## Référencement
+
+- `robots.txt` bloque `/admin/` et `/api/`.
+- `/sitemap.xml` est généré à la volée : pages statiques + actualités et projets publiés.
+- Chaque page porte ses balises Open Graph et Twitter ; l'accueil embarque les données structurées `schema.org/NGO`.
+
+## Points de vigilance
+
+- Le dossier `mingit/`, `mingit2/` et leurs archives (~240 Mo) sont ignorés par Git mais occupent le disque local : ils peuvent être supprimés manuellement s'ils ne servent plus.
+- Les sections publiques pilotées par l'admin (équipe, partenaires, témoignages, rapports, impact) **disparaissent tant qu'aucune fiche n'est publiée**. C'est volontaire : mieux vaut une section absente qu'un contenu inventé sur le site d'une ONG.

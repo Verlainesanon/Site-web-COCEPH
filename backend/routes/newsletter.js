@@ -1,25 +1,27 @@
 const express = require('express');
+const store = require('../db/store');
+
 const router = express.Router();
-const { getDB } = require('../db/database');
 
 // POST /api/newsletter
-router.post('/', (req, res) => {
+router.post('/', async (req, res) => {
   try {
-    const db = getDB();
-    const { email, name, lang = 'fr' } = req.body;
-
+    const { email, name, lang = 'fr' } = req.body || {};
     if (!email) return res.status(400).json({ error: 'Email is required.' });
 
-    const existing = db.prepare('SELECT id FROM subscribers WHERE email = ?').get(email);
-    if (existing) {
-      return res.status(409).json({ error: 'Cet email est déjà inscrit à notre newsletter.' });
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return res.status(400).json({ error: 'Invalid email address.' });
     }
 
-    db.prepare('INSERT INTO subscribers (email, name, lang) VALUES (?, ?, ?)').run(email, name || '', lang);
+    const result = await store.createSubscriber({ email, name, lang });
+    if (result.duplicate) {
+      return res.status(409).json({ error: 'Cet email est deja inscrit a notre newsletter.' });
+    }
 
     res.status(201).json({
       success: true,
-      message: 'Vous êtes maintenant inscrit(e) à la newsletter COCPEH !'
+      message: 'Vous etes maintenant inscrit(e) a la newsletter COCPEH.'
     });
   } catch (err) {
     res.status(500).json({ error: err.message });

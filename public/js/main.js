@@ -2,7 +2,7 @@
 // main.js — Core interactions for COCPEH site
 // ============================================================
 
-const API_BASE = '/api';
+const API_BASE = window.COCPEH_API_BASE || localStorage.getItem('cocpeh_api_base') || '/api';
 const LANG_KEY = 'cocpeh_lang';
 
 // ---- Navbar Scroll Effect ----
@@ -109,12 +109,16 @@ async function apiPost(endpoint, data) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data)
   });
-  return response.json();
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(payload.error || 'API request failed');
+  return payload;
 }
 
 async function apiGet(endpoint) {
   const response = await fetch(`${API_BASE}${endpoint}`);
-  return response.json();
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(payload.error || 'API request failed');
+  return payload;
 }
 
 // ---- Newsletter Form (global) ----
@@ -168,7 +172,7 @@ const TRANSLATIONS = {
   fr: {
     'nav.home': 'Accueil', 'nav.about': 'À Propos', 'nav.impact': 'Impact',
     'nav.projects': 'Projets', 'nav.involved': "S'Impliquer", 'nav.news': 'Actualités',
-    'nav.contact': 'Contact', 'nav.donate': 'Faire un Don',
+    'nav.contact': 'Contact', 'nav.donate': '<i class="ph ph-heart"></i> Faire un Don',
     'hero.label': 'ONG Internationale · Haïti',
     'hero.title': 'Bâtir un Haïti Meilleur Ensemble',
     'hero.subtitle': "COCPEH unit les communautés, les ressources et la solidarité internationale pour créer un changement durable et transformateur en Haïti.",
@@ -182,7 +186,7 @@ const TRANSLATIONS = {
   en: {
     'nav.home': 'Home', 'nav.about': 'About', 'nav.impact': 'Impact',
     'nav.projects': 'Projects', 'nav.involved': 'Get Involved', 'nav.news': 'News',
-    'nav.contact': 'Contact', 'nav.donate': 'Donate',
+    'nav.contact': 'Contact', 'nav.donate': '<i class="ph ph-heart"></i> Donate',
     'hero.label': 'International NGO · Haiti',
     'hero.title': 'Building a Better Haiti Together',
     'hero.subtitle': 'COCPEH unites communities, resources, and international solidarity to create lasting, transformative change in Haiti.',
@@ -196,7 +200,7 @@ const TRANSLATIONS = {
   ht: {
     'nav.home': 'Akèy', 'nav.about': 'Sou Nou', 'nav.impact': 'Enpak',
     'nav.projects': 'Pwojè', 'nav.involved': 'Enplike Ou', 'nav.news': 'Nouvèl',
-    'nav.contact': 'Kontakte', 'nav.donate': 'Fè yon Don',
+    'nav.contact': 'Kontakte', 'nav.donate': '<i class="ph ph-heart"></i> Fè yon Don',
     'hero.label': 'ONG Entènasyonal · Ayiti',
     'hero.title': 'Bati yon Ayiti Pi Bon Ansanm',
     'hero.subtitle': 'COCPEH ini kominote yo, resous yo ak solidarite entènasyonal pou kreye yon chanjman dirab nan Ayiti.',
@@ -226,12 +230,16 @@ function setLang(lang) {
   const t = TRANSLATIONS[lang] || TRANSLATIONS['fr'];
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n;
-    if (t[key]) el.textContent = t[key];
+    if (t[key]) el.innerHTML = t[key];
   });
+
+  // Les sections pilotees par l'admin se redessinent dans la nouvelle langue.
+  window.dispatchEvent(new CustomEvent('cocpeh:langchange', { detail: { lang } }));
 }
 
 // Init language
 window.setLang = setLang;
+window.getCurrentLang = getCurrentLang;
 const initLang = getCurrentLang();
 if (initLang !== 'fr') setLang(initLang);
 
@@ -245,6 +253,73 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     }
   });
 });
+
+// ---- Fetch dynamic CMS Content ----
+async function loadCMSContent() {
+  try {
+    const res = await apiGet('/content');
+    Object.keys(res).forEach(key => {
+        // Expand TRANSLATIONS
+        TRANSLATIONS['fr'][key] = res[key].fr;
+        if(res[key].en) TRANSLATIONS['en'][key] = res[key].en;
+        if(res[key].ht) TRANSLATIONS['ht'][key] = res[key].ht;
+
+        // Automatically replace images if matching elements have data-cms-img attribute
+        if(res[key].image) {
+            const imgEls = document.querySelectorAll(`[data-cms-img="${key}"]`);
+            imgEls.forEach(el => {
+                if(el.tagName === 'IMG') el.src = res[key].image;
+                else el.style.backgroundImage = `url(${res[key].image})`;
+            });
+        }
+    });
+    // Reapply translations now that CMS data is loaded
+    setLang(getCurrentLang());
+  } catch (e) {
+    console.warn("Failed to load CMS content:", e);
+  }
+}
+loadCMSContent();
+
+// ---- Fetch true public stats ----
+async function loadPublicStats() {
+  try {
+    const stats = await apiGet('/stats');
+    const mapping = {
+      beneficiaries: stats.beneficiaries || 0,
+      activeProjects: stats.activeProjects || 0,
+      yearsActive: stats.yearsActive || 0,
+      volunteers: stats.volunteers || 0,
+      partnerOrgs: stats.partnerOrgs || 0
+    };
+    document.querySelectorAll('[data-stat-key]').forEach((el) => {
+      const value = mapping[el.dataset.statKey];
+      if (value === undefined) return;
+      el.dataset.target = String(value);
+      el.textContent = Number(value).toLocaleString('fr-FR') + (el.dataset.suffix || '');
+    });
+  } catch (e) {
+    console.warn('Failed to load public stats:', e);
+  }
+}
+loadPublicStats();
+
+// ---- Floating Contact Widget ----
+const fab = document.createElement('a');
+fab.href = '/pages/contact.html';
+fab.className = 'floating-contact-btn';
+fab.innerHTML = `<i class="ph ph-chat-circle-dots"></i>`;
+Object.assign(fab.style, {
+  position: 'fixed', bottom: '2rem', right: '2rem',
+  background: 'var(--primary)', color: '#000',
+  width: '60px', height: '60px', borderRadius: '50%',
+  display: 'flex', alignItems: 'center', justifyContent: 'center',
+  fontSize: '2rem', boxShadow: '0 8px 24px rgba(23,195,178,0.4)',
+  zIndex: '1000', transition: 'transform 0.3s'
+});
+fab.onmouseover = () => fab.style.transform = 'scale(1.1)';
+fab.onmouseout = () => fab.style.transform = 'scale(1)';
+document.body.appendChild(fab);
 
 // ---- Expose globals ----
 window.showToast = showToast;

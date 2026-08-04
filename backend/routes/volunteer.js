@@ -1,31 +1,33 @@
 const express = require('express');
+const store = require('../db/store');
+
 const router = express.Router();
-const { getDB } = require('../db/database');
 
 // POST /api/volunteer
-router.post('/', (req, res) => {
+router.post('/', async (req, res) => {
   try {
-    const db = getDB();
-    const { name, email, phone, skills, availability, message, type = 'volunteer' } = req.body;
+    const { name, email, phone, skills, availability, message, type = 'volunteer' } = req.body || {};
 
     if (!name || !email) {
       return res.status(400).json({ error: 'Name and email are required.' });
     }
 
-    db.prepare(`
-      INSERT INTO volunteers (name, email, phone, skills, availability, message, type)
-      VALUES (?, ?, ?, ?, ?, ?, ?)
-    `).run(name, email, phone || '', skills || '', availability || '', message || '', type);
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return res.status(400).json({ error: 'Invalid email address.' });
+    }
+
+    await store.createVolunteer({ name, email, phone, skills, availability, message, type });
 
     const messages = {
-      'volunteer': 'Votre candidature de bénévolat a été reçue ! Nous vous contacterons sous 5 jours.',
-      'partner': 'Votre demande de partenariat a été enregistrée. Notre équipe vous répondra rapidement.',
-      'member': 'Votre demande d\'adhésion est en cours de traitement. Bienvenue dans la famille COCPEH !'
+      volunteer: 'Votre candidature de benevolat a ete recue. Nous vous contacterons sous 5 jours.',
+      partner: 'Votre demande de partenariat a ete enregistree. Notre equipe vous repondra rapidement.',
+      member: 'Votre demande d adhesion est en cours de traitement. Bienvenue dans la famille COCPEH.'
     };
 
     res.status(201).json({
       success: true,
-      message: messages[type] || messages['volunteer']
+      message: messages[type] || messages.volunteer
     });
   } catch (err) {
     res.status(500).json({ error: err.message });

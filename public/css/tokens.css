@@ -1,0 +1,138 @@
+/* ============================================================
+   COCPEH — tokens partages par le site public et l'administration
+   Couche 1 : primitives (palette brute, jamais utilisee directement)
+   Couche 2 : roles semantiques, remappes par theme
+   ============================================================ */
+
+:root {
+  /* --- Primitives : vert foret --- */
+  --vert-950: #061510;
+  --vert-900: #0d2b21;
+  --vert-800: #123f31;
+  --vert-700: #1b4d3e;
+  --vert-600: #1a5f4a;
+  --vert-500: #2a7955;
+  --vert-400: #48a077;
+  --vert-300: #7cc4a0;
+  --vert-200: #b4e0c9;
+  --vert-100: #dcefe5;
+  --vert-050: #f2f8f5;
+
+  /* --- Primitives : bleu Haiti --- */
+  --bleu-800: #002a5c;
+  --bleu-700: #003673;
+  --bleu-500: #004d99;
+  --bleu-400: #1a6cbe;
+  --bleu-300: #6ba6dd;
+  --bleu-100: #d3e3f5;
+
+  /* --- Primitives : rouge Haiti --- */
+  --rouge-700: #9e222d;
+  --rouge-500: #c62230;
+  --rouge-400: #e63946;
+  --rouge-300: #f4909a;
+  --rouge-100: #fbdadd;
+
+  /* --- Primitives : ambre (avertissement) --- */
+  --ambre-600: #9a6700;
+  --ambre-400: #d99400;
+  --ambre-300: #f0b429;
+  --ambre-100: #fdeecb;
+
+  /* --- Primitives : neutres teintes vert --- */
+  --neutre-950: #0b1310;
+  --neutre-900: #19221f;
+  --neutre-700: #3c4a44;
+  --neutre-600: #55645d;
+  --neutre-500: #6f7f77;
+  --neutre-400: #9aaaa2;
+  --neutre-300: #c2cec8;
+  --neutre-200: #dde5e1;
+  --neutre-100: #eef3f0;
+  --neutre-050: #f8faf9;
+  --blanc: #ffffff;
+
+  /* --- Echelles non chromatiques --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(6, 21, 16, 0.08);
+  --shadow-md: 0 6px 18px rgba(6, 21, 16, 0.12);
+  --shadow-lg: 0 18px 44px rgba(6, 21, 16, 0.22);
+
+  /* --- Typographie --- */
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.75rem;
+
+  --leading-tight: 1.1;
+  --leading-normal: 1.55;
+  --tracking-eyebrow: 0.12em;
+
+  /* --- Densite : surchargee par data-density --- */
+  --densite-cellule-y: var(--space-3);
+  --densite-cellule-x: var(--space-4);
+}
+
+/* --- Roles : theme clair (defaut de l'administration) --- */
+[data-theme="clair"] {
+  --surface: var(--neutre-050);
+  --surface-raised: var(--blanc);
+  --surface-sunken: var(--neutre-100);
+  --text: var(--neutre-900);
+  --text-muted: var(--neutre-600);
+  --text-inverse: var(--blanc);
+  --border: var(--neutre-200);
+  --border-strong: var(--neutre-300);
+  --action: var(--vert-700);
+  --action-hover: var(--vert-800);
+  --action-fg: var(--blanc);
+  --data: var(--bleu-500);
+  --danger: var(--rouge-500);
+  --warn: var(--ambre-600);
+  --ok: var(--vert-700);
+  --focus: var(--bleu-400);
+}
+
+/* --- Roles : theme sombre --- */
+[data-theme="sombre"] {
+  --surface: var(--vert-950);
+  --surface-raised: var(--vert-900);
+  --surface-sunken: var(--neutre-950);
+  --text: var(--neutre-050);
+  --text-muted: var(--neutre-400);
+  --text-inverse: var(--vert-950);
+  --border: var(--vert-800);
+  --border-strong: var(--vert-700);
+  --action: var(--vert-300);
+  --action-hover: var(--vert-200);
+  --action-fg: var(--vert-950);
+  --data: var(--bleu-300);
+  --danger: var(--rouge-300);
+  --warn: var(--ambre-300);
+  --ok: var(--vert-300);
+  --focus: var(--bleu-300);
+}
+
+/* --- Densites --- */
+[data-density="confortable"] { --densite-cellule-y: var(--space-4); --densite-cellule-x: var(--space-5); }
+[data-density="normal"]      { --densite-cellule-y: var(--space-3); --densite-cellule-x: var(--space-4); }
+[data-density="compact"]     { --densite-cellule-y: var(--space-2); --densite-cellule-x: var(--space-3); }

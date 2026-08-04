@@ -1,0 +1,76 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const RACINE = path.join(__dirname, '..', '..');
+const TOKENS = path.join(RACINE, 'public', 'css', 'tokens.css');
+
+// --- Calcul de contraste WCAG ---
+
+function versRvb(hex) {
+  const h = hex.replace('#', '').trim();
+  const plein = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
+  return [0, 2, 4].map((i) => parseInt(plein.slice(i, i + 2), 16));
+}
+
+function luminance(hex) {
+  const canal = versRvb(hex).map((v) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * canal[0] + 0.7152 * canal[1] + 0.0722 * canal[2];
+}
+
+function contraste(a, b) {
+  const [clair, sombre] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (clair + 0.05) / (sombre + 0.05);
+}
+
+// --- Lecture des tokens ---
+
+function lireBloc(css, selecteur) {
+  const debut = css.indexOf(selecteur);
+  assert.ok(debut !== -1, `bloc ${selecteur} absent de tokens.css`);
+  const bloc = css.slice(debut, css.indexOf('}', debut));
+  const valeurs = {};
+  for (const [, nom, valeur] of bloc.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/g)) {
+    valeurs[nom] = valeur.trim();
+  }
+  return valeurs;
+}
+
+function resoudre(valeurs, primitives, nom) {
+  const brut = valeurs[nom];
+  assert.ok(brut, `role ${nom} non defini`);
+  const ref = brut.match(/var\((--[a-z0-9-]+)\)/);
+  return ref ? primitives[ref[1]] : brut;
+}
+
+const COUPLES = [
+  ['--text', '--surface'],
+  ['--text', '--surface-raised'],
+  ['--text-muted', '--surface'],
+  ['--action-fg', '--action'],
+  ['--data', '--surface'],
+  ['--danger', '--surface']
+];
+
+test('tokens.css existe', () => {
+  assert.ok(fs.existsSync(TOKENS), 'public/css/tokens.css doit exister');
+});
+
+for (const theme of ['clair', 'sombre']) {
+  test(`theme ${theme} : tous les couples texte/fond passent le contraste AA`, () => {
+    const css = fs.readFileSync(TOKENS, 'utf8');
+    const primitives = lireBloc(css, ':root');
+    const roles = theme === 'clair'
+      ? lireBloc(css, '[data-theme="clair"]')
+      : lireBloc(css, '[data-theme="sombre"]');
+
+    for (const [avant, arriere] of COUPLES) {
+      const ratio = contraste(resoudre(roles, primitives, avant), resoudre(roles, primitives, arriere));
+      assert.ok(ratio >= 4.5, `${avant} sur ${arriere} en theme ${theme} : ${ratio.toFixed(2)}, attendu >= 4.5`);
+    }
+  });
+}

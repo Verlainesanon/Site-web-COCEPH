@@ -71,3 +71,15 @@ test("le message d erreur reseau explique quoi faire", async () => {
   assert.ok(/connexion/i.test(texte), 'le message doit parler de connexion');
   assert.ok(!/Failed to fetch/.test(texte), 'le message technique ne doit pas fuiter');
 });
+
+test("une erreur technique brute non reconnue ne fuite jamais telle quelle", async () => {
+  const { messageReseau } = await chargerAdmin('ui.js');
+  const texte = messageReseau(new SyntaxError('Unexpected token < in JSON at position 0'));
+  assert.ok(!/Unexpected token/.test(texte), 'le message technique brut ne doit pas fuiter');
+});
+
+test("un message d erreur redige par l api reste affiche tel quel", async () => {
+  const { messageReseau } = await chargerAdmin('ui.js');
+  const texte = messageReseau(new Error('Le titre est obligatoire.'));
+  assert.strictEqual(texte, 'Le titre est obligatoire.');
+});

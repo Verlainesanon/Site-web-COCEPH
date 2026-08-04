@@ -158,6 +158,13 @@ export function messageReseau(erreur) {
     return "Connexion perdue. Verifiez votre reseau, vos donnees en cours de saisie sont conservees.";
   }
   if (/401|403|refuse/i.test(brut)) return "Votre session a expire. Reconnectez-vous.";
+  // Erreurs API : le message vient du serveur (deja redige pour un humain,
+  // voir backend/routes/*.js qui renvoie { error: '...' }), donc on le montre.
+  // Seul un message qui ressemble a une erreur technique brute (JS, HTML, JSON
+  // casse) est remplace par une phrase generique.
+  if (/^(unexpected|syntaxerror|typeerror|referenceerror|rangeerror)\b|<!doctype|<html/i.test(brut) || brut.length > 200) {
+    return "Une erreur inattendue est survenue. Reessayez ou contactez le support si cela persiste.";
+  }
   return brut;
 }
 

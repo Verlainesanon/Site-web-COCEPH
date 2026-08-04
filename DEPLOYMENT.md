@@ -30,7 +30,7 @@ Sans `SUPABASE_URL` ni `SUPABASE_SERVICE_ROLE_KEY`, le serveur bascule automatiq
 
 ```bash
 cd backend
-npm test      # 42 tests : authentification, dépôt de données, reçus, API
+npm test      # 72 tests : authentification, dépôt de données, reçus, API, socle visuel
 npm run check # vérification syntaxique
 ```
 

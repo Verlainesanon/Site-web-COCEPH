@@ -48,7 +48,7 @@ Deux fichiers nouveaux plutôt qu'un seul fichier de tests : `design.test.js` in
 
 ---
 
-## Tâche 1 : fichier de tokens et contraste vérifié
+## Task 1 : fichier de tokens et contraste vérifié
 
 **Fichiers :**
 - Créer : `public/css/tokens.css`
@@ -309,7 +309,7 @@ git commit -m "feat(design): socle de tokens avec contraste AA verifie"
 
 ---
 
-## Tâche 2 : police auto-hébergée et suppression de Google Fonts
+## Task 2 : police auto-hébergée et suppression de Google Fonts
 
 **Fichiers :**
 - Créer : `tools/build-font.sh`
@@ -449,7 +449,7 @@ git commit -m "feat(design): police de titres auto-hebergee, 190 Ko de polices t
 
 ---
 
-## Tâche 3 : icônes locales et retrait de Phosphor dans l'administration
+## Task 3 : icônes locales et retrait de Phosphor dans l'administration
 
 **Fichiers :**
 - Créer : `public/admin/icons.svg`
@@ -623,7 +623,7 @@ git commit -m "feat(admin): icones SVG locales, plus aucune dependance CDN"
 
 ---
 
-## Tâche 4 : thème clair/sombre et densité
+## Task 4 : thème clair/sombre et densité
 
 **Fichiers :**
 - Créer : `public/admin/js/theme.js`
@@ -858,7 +858,7 @@ git commit -m "feat(admin): themes clair et sombre, trois densites, couleurs iss
 
 ---
 
-## Tâche 5 : états d'interface
+## Task 5 : états d'interface
 
 **Fichiers :**
 - Modifier : `public/admin/js/ui.js`, `public/admin/js/crud.js`, `public/admin/css/admin.css`
@@ -1006,7 +1006,7 @@ git commit -m "feat(admin): squelettes, etats vides et d erreur, bandeau hors li
 
 ---
 
-## Tâche 6 : rail de provenance
+## Task 6 : rail de provenance
 
 **Fichiers :**
 - Modifier : `public/admin/js/ui.js`, `public/admin/js/crud.js`, `public/admin/css/admin.css`
@@ -1135,7 +1135,7 @@ git commit -m "feat(admin): rail de provenance sur les tableaux et les formulair
 
 ---
 
-## Tâche 7 : barre latérale rétractable
+## Task 7 : barre latérale rétractable
 
 **Fichiers :**
 - Modifier : `public/admin/js/theme.js`, `public/admin/js/app.js`, `public/admin/css/admin.css`, `public/admin/index.html`
@@ -1230,7 +1230,7 @@ git commit -m "feat(admin): barre laterale repliable et place reservee a la pale
 
 ---
 
-## Tâche 8 : chargement différé de Leaflet et Chart.js
+## Task 8 : chargement différé de Leaflet et Chart.js
 
 **Fichiers :**
 - Créer : `public/js/lazy.js`
@@ -1367,7 +1367,7 @@ git commit -m "perf: Leaflet et Chart.js charges seulement quand ils deviennent 
 
 ---
 
-## Tâche 9 : passe finale et documentation
+## Task 9 : passe finale et documentation
 
 **Fichiers :**
 - Modifier : `DEPLOYMENT.md`

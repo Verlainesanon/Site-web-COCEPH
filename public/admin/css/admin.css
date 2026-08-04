@@ -210,3 +210,5 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.025); }
   .content { padding: 1.25rem; }
   .search-input { width: 100%; }
 }
+
+.icone { width: 1.15em; height: 1.15em; vertical-align: -0.15em; flex: none; }

@@ -127,6 +127,57 @@ export function spinner() {
   return '<div class="loading"><span class="spinner"></span> Chargement...</div>';
 }
 
+// Tableau fantome anime pendant le chargement d'une liste.
+export function squelette({ lignes = 6, colonnes = 4 } = {}) {
+  const cellules = Array.from({ length: colonnes }, () => '<span class="squelette-cellule"></span>').join('');
+  const rangs = Array.from({ length: lignes }, () => `<div class="squelette-ligne">${cellules}</div>`).join('');
+  return `<div class="squelette" aria-busy="true" aria-live="polite">${rangs}</div>`;
+}
+
+// Etat vide riche : message plus, si fourni, une action proposee.
+export function etatVide(message, libelleAction = '', surAction = null) {
+  const bouton = libelleAction ? `<button class="btn-primary" data-action-vide>${esc(libelleAction)}</button>` : '';
+  if (surAction) queueMicrotask(() => {
+    const btn = document.querySelector('[data-action-vide]');
+    if (btn) btn.onclick = surAction;
+  });
+  return `<div class="etat etat-vide"><p>${esc(message)}</p>${bouton}</div>`;
+}
+
+// Etat d'erreur : message deja lisible, bouton de reprise optionnel.
+export function etatErreur(message, reessayable = false) {
+  const bouton = reessayable ? '<button class="btn-ghost" data-reessayer>Reessayer</button>' : '';
+  return `<div class="etat etat-erreur" role="alert"><p>${esc(message)}</p>${bouton}</div>`;
+}
+
+// Traduit une erreur technique en phrase utile. Les pannes reseau sont le cas
+// le plus frequent ici : la connexion des utilisateurs est irreguliere.
+export function messageReseau(erreur) {
+  const brut = String(erreur && erreur.message ? erreur.message : erreur);
+  if (/failed to fetch|networkerror|load failed/i.test(brut)) {
+    return "Connexion perdue. Verifiez votre reseau, vos donnees en cours de saisie sont conservees.";
+  }
+  if (/401|403|refuse/i.test(brut)) return "Votre session a expire. Reconnectez-vous.";
+  return brut;
+}
+
+// Bandeau affiche en haut de l'admin quand le navigateur est hors ligne.
+export function bandeauHorsLigne() {
+  return `<div class="bandeau-hors-ligne" role="status">
+    Connexion perdue. Les modifications ne seront pas envoyees tant que le reseau n est pas revenu.
+  </div>`;
+}
+
+// Surveille les evenements online/offline et met a jour le bandeau dans l'hote donne.
+export function surveillerConnexion(hote) {
+  const afficher = () => {
+    hote.innerHTML = navigator.onLine ? '' : bandeauHorsLigne();
+  };
+  window.addEventListener('online', afficher);
+  window.addEventListener('offline', afficher);
+  afficher();
+}
+
 // Export CSV cote client (les listes admin sont deja en memoire).
 export function downloadCsv(filename, rows, columns) {
   const header = columns.map((c) => `"${c.label.replace(/"/g, '""')}"`).join(',');

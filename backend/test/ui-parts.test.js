@@ -43,3 +43,31 @@ test('la densite par defaut est normale et les valeurs inconnues sont ignorees',
   assert.strictEqual(densiteInitiale('compact'), 'compact');
   assert.strictEqual(densiteInitiale('gigantesque'), 'normal');
 });
+
+test('le squelette produit autant de lignes que demande', async () => {
+  const { squelette } = await chargerAdmin('ui.js');
+  const html = squelette({ lignes: 5, colonnes: 3 });
+  assert.strictEqual((html.match(/class="squelette-ligne"/g) || []).length, 5);
+  assert.strictEqual((html.match(/class="squelette-cellule"/g) || []).length, 15);
+});
+
+test('l etat vide affiche le message et l action proposee', async () => {
+  const { etatVide } = await chargerAdmin('ui.js');
+  const html = etatVide('Aucun benevole inscrit.', 'Ajouter un benevole');
+  assert.ok(html.includes('Aucun benevole inscrit.'));
+  assert.ok(html.includes('Ajouter un benevole'));
+});
+
+test("l etat d erreur ne montre jamais un message technique brut", async () => {
+  const { etatErreur } = await chargerAdmin('ui.js');
+  const html = etatErreur('Impossible de charger les actualites.', true);
+  assert.ok(html.includes('Impossible de charger les actualites.'));
+  assert.ok(/Reessayer/.test(html), 'un bouton de reprise doit etre propose');
+});
+
+test("le message d erreur reseau explique quoi faire", async () => {
+  const { messageReseau } = await chargerAdmin('ui.js');
+  const texte = messageReseau(new TypeError('Failed to fetch'));
+  assert.ok(/connexion/i.test(texte), 'le message doit parler de connexion');
+  assert.ok(!/Failed to fetch/.test(texte), 'le message technique ne doit pas fuiter');
+});

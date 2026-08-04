@@ -3,7 +3,7 @@
 
 import { api, can } from './api.js';
 import { buildForm } from './form.js';
-import { el, esc, toast, confirmAction, openModal, emptyState, spinner, downloadCsv } from './ui.js';
+import { el, esc, toast, confirmAction, openModal, emptyState, squelette, etatErreur, messageReseau, downloadCsv } from './ui.js';
 import { icon as renderIcon } from './icons.js';
 
 const PAGE_SIZE = 15;
@@ -171,11 +171,13 @@ export function createCrudView(config) {
 
   async function load() {
     if (!root) return;
-    root.querySelector('[data-table-host]').innerHTML = spinner();
+    root.querySelector('[data-table-host]').innerHTML = squelette({ lignes: 8, colonnes: columns.length + 1 });
     try {
       rows = transformList(await api(endpoint));
     } catch (err) {
-      root.querySelector('[data-table-host]').innerHTML = emptyState(err.message, 'warning');
+      root.querySelector('[data-table-host]').innerHTML = etatErreur(messageReseau(err), true);
+      const btn = root.querySelector('[data-reessayer]');
+      if (btn) btn.onclick = load;
       return;
     }
     renderTable();

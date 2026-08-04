@@ -1,7 +1,7 @@
 // Point d'entree de l'admin : authentification, navigation, chargement paresseux des vues.
 
 import { session, login, logout, can } from './api.js';
-import { el, esc, toast } from './ui.js';
+import { el, esc, toast, surveillerConnexion } from './ui.js';
 import { icon } from './icons.js';
 import { themeSuivant, appliquerTheme, appliquerDensite } from './theme.js';
 
@@ -146,6 +146,7 @@ async function showApp() {
   document.getElementById('role-display').textContent = session.role;
 
   brancherApparence();
+  surveillerConnexion(document.getElementById('bandeau-reseau'));
   renderNav();
   const initial = location.hash.slice(1);
   navigate(views.has(initial) ? initial : 'dashboard');

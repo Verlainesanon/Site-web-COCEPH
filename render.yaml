@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: cocpeh-api
+    name: cocpeh-site
     env: node
     rootDir: backend
     buildCommand: npm ci
@@ -12,10 +12,14 @@ services:
       - key: PORT
         value: 10000
       - key: PUBLIC_SITE_URL
-        value: https://cocpeh.org
+        value: https://cocpeh-site.onrender.com
       - key: ALLOWED_ORIGINS
-        value: https://cocpeh.org,https://www.cocpeh.org
+        value: https://cocpeh-site.onrender.com,https://cocpeh.org,https://www.cocpeh.org
       - key: ADMIN_ALLOWED_ORIGINS
-        value: https://cocpeh.org,https://www.cocpeh.org
+        value: https://cocpeh-site.onrender.com,https://cocpeh.org,https://www.cocpeh.org
       - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: cocpeh_admin
+      - key: ADMIN_PASSWORD
         generateValue: true

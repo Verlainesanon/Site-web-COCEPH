@@ -3,9 +3,11 @@
 
 const CLE_THEME = 'cocpeh_admin_theme';
 const CLE_DENSITE = 'cocpeh_admin_densite';
+const CLE_BARRE = 'cocpeh_admin_barre';
 
 const THEMES = ['clair', 'sombre'];
 const DENSITES = ['confortable', 'normal', 'compact'];
+const ETATS_BARRE = ['ouverte', 'repliee'];
 
 export function themeSuivant(actuel) {
   return actuel === 'sombre' ? 'clair' : 'sombre';
@@ -30,8 +32,18 @@ export function appliquerDensite(densite) {
   localStorage.setItem(CLE_DENSITE, densite);
 }
 
+export function barreInitiale(stocke) {
+  return ETATS_BARRE.includes(stocke) ? stocke : 'ouverte';
+}
+
+export function appliquerBarre(etat) {
+  document.documentElement.dataset.sidebar = etat;
+  localStorage.setItem(CLE_BARRE, etat);
+}
+
 export function initialiserApparence() {
   const sombre = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   appliquerTheme(themeInitial(localStorage.getItem(CLE_THEME), sombre));
   appliquerDensite(densiteInitiale(localStorage.getItem(CLE_DENSITE)));
+  appliquerBarre(barreInitiale(localStorage.getItem(CLE_BARRE)));
 }

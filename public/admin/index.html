@@ -14,6 +14,8 @@
         document.documentElement.dataset.theme = t;
         var d = localStorage.getItem('cocpeh_admin_densite');
         document.documentElement.dataset.density = ['confortable', 'normal', 'compact'].indexOf(d) === -1 ? 'normal' : d;
+        var b = localStorage.getItem('cocpeh_admin_barre');
+        document.documentElement.dataset.sidebar = ['ouverte', 'repliee'].indexOf(b) === -1 ? 'ouverte' : b;
       })();
     </script>
     <link rel="stylesheet" href="/admin/css/admin.css">
@@ -46,6 +48,10 @@
             <div class="header-right">
                 <span id="user-display"></span>
                 <span class="role-chip" id="role-display"></span>
+                <button class="palette-indice" id="palette-commandes" disabled title="Palette de commandes — disponible prochainement">
+                    Rechercher… <kbd>Ctrl</kbd><kbd>K</kbd>
+                </button>
+                <button class="btn-ghost" id="bascule-barre" title="Replier la navigation"></button>
                 <button class="btn-ghost" id="bascule-theme" title="Changer de theme"></button>
                 <select class="select-densite" id="choix-densite" title="Densite d affichage">
                     <option value="confortable">Confortable</option>

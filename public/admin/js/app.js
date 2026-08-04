@@ -3,7 +3,7 @@
 import { session, login, logout, can } from './api.js';
 import { el, esc, toast, surveillerConnexion } from './ui.js';
 import { icon } from './icons.js';
-import { themeSuivant, appliquerTheme, appliquerDensite } from './theme.js';
+import { themeSuivant, appliquerTheme, appliquerDensite, appliquerBarre } from './theme.js';
 
 import dashboard from './views/dashboard.js';
 import content from './views/content.js';
@@ -136,6 +136,12 @@ function brancherApparence() {
   const densite = document.getElementById('choix-densite');
   densite.value = document.documentElement.dataset.density;
   densite.onchange = () => appliquerDensite(densite.value);
+
+  const barre = document.getElementById('bascule-barre');
+  barre.innerHTML = icon('sidebar', { titre: 'Replier la navigation' });
+  barre.onclick = () => appliquerBarre(
+    document.documentElement.dataset.sidebar === 'repliee' ? 'ouverte' : 'repliee'
+  );
 }
 
 async function showApp() {

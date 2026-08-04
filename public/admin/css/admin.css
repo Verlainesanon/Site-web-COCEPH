@@ -212,6 +212,16 @@ tbody tr:hover td { background: color-mix(in srgb, var(--text) 4%, transparent);
 
 .icone { width: 1.15em; height: 1.15em; vertical-align: -0.15em; flex: none; }
 
+/* ---------- Barre laterale repliable ---------- */
+[data-sidebar="repliee"] .layout { grid-template-columns: 64px 1fr; }
+[data-sidebar="repliee"] .nav-link span,
+[data-sidebar="repliee"] .nav-group-title { display: none; }
+[data-sidebar="repliee"] .nav-link { justify-content: center; }
+
+/* ---------- Place reservee a la palette de commandes (Projet B) ---------- */
+.palette-indice { background: var(--surface-sunken); border: 1px solid var(--border); color: var(--text-muted); padding: var(--space-2) var(--space-4); border-radius: var(--radius-full); font-size: var(--text-sm); cursor: not-allowed; }
+.palette-indice kbd { background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0 4px; margin-left: 2px; font-size: var(--text-xs); }
+
 /* ---------- Rail de provenance ---------- */
 /* Element signature du socle : etat de publication, source, derniere
    modification. Les trois statuts se distinguent par un motif (trait plein,

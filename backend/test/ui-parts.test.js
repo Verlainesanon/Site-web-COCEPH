@@ -44,6 +44,13 @@ test('la densite par defaut est normale et les valeurs inconnues sont ignorees',
   assert.strictEqual(densiteInitiale('gigantesque'), 'normal');
 });
 
+test('la barre laterale est ouverte par defaut et memorise son etat', async () => {
+  const { barreInitiale } = await chargerAdmin('theme.js');
+  assert.strictEqual(barreInitiale(null), 'ouverte');
+  assert.strictEqual(barreInitiale('repliee'), 'repliee');
+  assert.strictEqual(barreInitiale('n importe quoi'), 'ouverte');
+});
+
 test('le squelette produit autant de lignes que demande', async () => {
   const { squelette } = await chargerAdmin('ui.js');
   const html = squelette({ lignes: 5, colonnes: 3 });

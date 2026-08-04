@@ -10,7 +10,7 @@ export const NOMS_ICONES = [
   'arrow-square-out', 'arrows-clockwise', 'caret-up', 'caret-down',
   'user-plus', 'user-gear', 'warning', 'tray', 'lock', 'hand-coins',
   'hourglass', 'bell', 'qr-code', 'receipt', 'envelope-open', 'file',
-  'table', 'hexagon', 'sun', 'moon'
+  'table', 'hexagon', 'sun', 'moon', 'sidebar'
 ];
 
 export function icon(nom, { classe = '', titre = '' } = {}) {

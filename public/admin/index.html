@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>COCPEH — Administration</title>
+    <script>
+      (function () {
+        var t = localStorage.getItem('cocpeh_admin_theme');
+        if (t !== 'clair' && t !== 'sombre') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair';
+        }
+        document.documentElement.dataset.theme = t;
+        var d = localStorage.getItem('cocpeh_admin_densite');
+        document.documentElement.dataset.density = ['confortable', 'normal', 'compact'].indexOf(d) === -1 ? 'normal' : d;
+      })();
+    </script>
     <link rel="stylesheet" href="/admin/css/admin.css">
 </head>
 <body>
@@ -35,6 +46,12 @@
             <div class="header-right">
                 <span id="user-display"></span>
                 <span class="role-chip" id="role-display"></span>
+                <button class="btn-ghost" id="bascule-theme" title="Changer de theme"></button>
+                <select class="select-densite" id="choix-densite" title="Densite d affichage">
+                    <option value="confortable">Confortable</option>
+                    <option value="normal">Normal</option>
+                    <option value="compact">Compact</option>
+                </select>
                 <button class="btn-ghost" id="logout-btn">Deconnexion</button>
             </div>
         </header>

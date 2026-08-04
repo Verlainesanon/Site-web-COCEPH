@@ -3,6 +3,7 @@
 import { session, login, logout, can } from './api.js';
 import { el, esc, toast } from './ui.js';
 import { icon } from './icons.js';
+import { themeSuivant, appliquerTheme, appliquerDensite } from './theme.js';
 
 import dashboard from './views/dashboard.js';
 import content from './views/content.js';
@@ -122,6 +123,21 @@ async function chargerSprite() {
   }
 }
 
+// Bouton de theme et selecteur de densite de l'en-tete.
+function brancherApparence() {
+  const bouton = document.getElementById('bascule-theme');
+  const rendre = () => {
+    const actuel = document.documentElement.dataset.theme;
+    bouton.innerHTML = icon(actuel === 'sombre' ? 'sun' : 'moon', { titre: 'Changer de theme' });
+  };
+  bouton.onclick = () => { appliquerTheme(themeSuivant(document.documentElement.dataset.theme)); rendre(); };
+  rendre();
+
+  const densite = document.getElementById('choix-densite');
+  densite.value = document.documentElement.dataset.density;
+  densite.onchange = () => appliquerDensite(densite.value);
+}
+
 async function showApp() {
   await chargerSprite();
   document.getElementById('login-screen').style.display = 'none';
@@ -129,6 +145,7 @@ async function showApp() {
   document.getElementById('user-display').textContent = '@' + (session.username || '');
   document.getElementById('role-display').textContent = session.role;
 
+  brancherApparence();
   renderNav();
   const initial = location.hash.slice(1);
   navigate(views.has(initial) ? initial : 'dashboard');

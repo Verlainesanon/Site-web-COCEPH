@@ -142,3 +142,25 @@ test('plus aucune balise Phosphor dans les vues de l administration', () => {
   })(ADMIN);
   assert.deepStrictEqual(fautifs, []);
 });
+
+// --- Themes et densite ---
+
+test('aucune couleur litterale hors de tokens.css dans l administration', () => {
+  const fautifs = [];
+  const cibles = [path.join(ADMIN, 'css', 'admin.css'), path.join(ADMIN, 'index.html')];
+  (function parcourir(dossier) {
+    for (const entree of fs.readdirSync(dossier, { withFileTypes: true })) {
+      const chemin = path.join(dossier, entree.name);
+      if (entree.isDirectory()) parcourir(chemin);
+      else if (entree.name.endsWith('.js')) cibles.push(chemin);
+    }
+  })(path.join(ADMIN, 'js'));
+
+  for (const fichier of cibles) {
+    const contenu = fs.readFileSync(fichier, 'utf8');
+    // On ignore les couleurs a l'interieur du sprite SVG (stroke="currentColor" uniquement).
+    const trouves = [...contenu.matchAll(/#[0-9a-fA-F]{3,8}\b/g)].map((m) => m[0]);
+    if (trouves.length) fautifs.push(`${path.relative(RACINE, fichier)} : ${trouves.join(', ')}`);
+  }
+  assert.deepStrictEqual(fautifs, []);
+});

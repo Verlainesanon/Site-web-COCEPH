@@ -130,6 +130,27 @@ Chaque don a un reçu numéroté (`COCPEH-<année>-<id>`), consultable et imprim
 - `/sitemap.xml` est généré à la volée : pages statiques + actualités et projets publiés.
 - Chaque page porte ses balises Open Graph et Twitter ; l'accueil embarque les données structurées `schema.org/NGO`.
 
+## Socle visuel
+
+Les couleurs, espacements, rayons et échelles typographiques vivent dans
+`public/css/tokens.css`, importé par le site public et par l'administration.
+Deux couches : des primitives (la palette brute) et des rôles sémantiques
+(`--surface`, `--text`, `--action`…). Les thèmes clair et sombre sont deux
+remappages des mêmes rôles, pas deux feuilles de style.
+
+**Ne jamais écrire une couleur en dur dans un composant** : un test
+(`backend/test/design.test.js`) échoue si une valeur hexadécimale apparaît
+hors de `tokens.css`.
+
+La police de titres est auto-hébergée dans `public/fonts/`. Pour la
+régénérer après une mise à jour : `bash tools/build-font.sh` (nécessite
+`python -m pip install fonttools brotli`). Le budget est de 40 Ko ; un test
+échoue au-delà.
+
+Les icônes viennent du sprite `public/admin/icons.svg` via `icon('nom')`.
+Ajouter une icône : un `<symbol id="i-nom">` dans le sprite, puis le nom
+dans `NOMS_ICONES`.
+
 ## Points de vigilance
 
 - Le dossier `mingit/`, `mingit2/` et leurs archives (~240 Mo) sont ignorés par Git mais occupent le disque local : ils peuvent être supprimés manuellement s'ils ne servent plus.

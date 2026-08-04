@@ -40,15 +40,23 @@ function auPremierRegard(element, rappel) {
 
 export function chargerCarte(element, rappel) {
   auPremierRegard(element, async () => {
-    chargerStyle('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
-    await chargerScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');
-    rappel();
+    try {
+      chargerStyle('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
+      await chargerScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');
+      rappel();
+    } catch (err) {
+      console.warn('Chargement de la carte impossible :', err.message);
+    }
   });
 }
 
 export function chargerGraphiques(element, rappel) {
   auPremierRegard(element, async () => {
-    await chargerScript('https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js');
-    rappel();
+    try {
+      await chargerScript('https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js');
+      rappel();
+    } catch (err) {
+      console.warn('Chargement des graphiques impossible :', err.message);
+    }
   });
 }

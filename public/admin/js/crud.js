@@ -3,7 +3,7 @@
 
 import { api, can } from './api.js';
 import { buildForm } from './form.js';
-import { el, esc, toast, confirmAction, openModal, emptyState, squelette, etatErreur, messageReseau, downloadCsv, rail } from './ui.js';
+import { el, esc, toast, confirmAction, openModal, emptyState, etatVide, squelette, etatErreur, messageReseau, downloadCsv, rail } from './ui.js';
 import { icon as renderIcon } from './icons.js';
 
 const PAGE_SIZE = 15;
@@ -74,7 +74,10 @@ export function createCrudView(config) {
     const host = root.querySelector('[data-table-host]');
 
     if (!data.length) {
-      host.innerHTML = emptyState(state.search ? 'Aucun resultat pour cette recherche.' : emptyMessage, icon);
+      const peutAjouter = canWrite() && !state.search;
+      host.innerHTML = peutAjouter
+        ? etatVide(emptyMessage, 'Ajouter', () => openForm(null))
+        : emptyState(state.search ? 'Aucun resultat pour cette recherche.' : emptyMessage, icon);
       return;
     }
 

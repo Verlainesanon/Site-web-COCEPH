@@ -74,3 +74,28 @@ for (const theme of ['clair', 'sombre']) {
     }
   });
 }
+
+const POLICE = path.join(RACINE, 'public', 'fonts', 'bricolage-var.woff2');
+
+test('la police de titres est auto-hebergee', () => {
+  assert.ok(fs.existsSync(POLICE), 'public/fonts/bricolage-var.woff2 doit exister');
+});
+
+test('la police pese 40 Ko au maximum', () => {
+  const ko = fs.statSync(POLICE).size / 1024;
+  assert.ok(ko <= 40, `police de ${ko.toFixed(1)} Ko, budget 40 Ko`);
+});
+
+test('aucune police tierce n est chargee par le site', () => {
+  const fichiers = [];
+  (function parcourir(dossier) {
+    for (const entree of fs.readdirSync(dossier, { withFileTypes: true })) {
+      const chemin = path.join(dossier, entree.name);
+      if (entree.isDirectory()) parcourir(chemin);
+      else if (/\.(html|css)$/.test(entree.name)) fichiers.push(chemin);
+    }
+  })(path.join(RACINE, 'public'));
+
+  const fautifs = fichiers.filter((f) => /fonts\.(googleapis|gstatic)\.com/.test(fs.readFileSync(f, 'utf8')));
+  assert.deepStrictEqual(fautifs.map((f) => path.relative(RACINE, f)), []);
+});

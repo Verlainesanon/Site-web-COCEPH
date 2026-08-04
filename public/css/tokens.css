@@ -4,6 +4,14 @@
    Couche 2 : roles semantiques, remappes par theme
    ============================================================ */
 
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-var.woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* --- Primitives : vert foret --- */
   --vert-950: #061510;

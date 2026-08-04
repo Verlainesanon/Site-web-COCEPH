@@ -11,6 +11,7 @@ mingit2.zip
 backend/db/*.db
 backend/db/*.db-wal
 backend/db/*.db-shm
+backend/db/*.db-journal
 
 # Journaux
 *.log

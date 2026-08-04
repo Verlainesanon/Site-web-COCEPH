@@ -33,7 +33,11 @@
     <li><a href="/pages/contact.html" class="nav-link" data-i18n="nav.contact">Contact</a></li>
   </ul>
   <div class="navbar-actions">
-    <div class="lang-switcher"><button class="lang-btn active" onclick="setLang('fr')">FR</button><button class="lang-btn" onclick="setLang('en')">EN</button><button class="lang-btn" onclick="setLang('ht')">HT</button></div>
+    <div class="lang-switcher" role="group" aria-label="Sélecteur de langue">
+      <button class="lang-btn active" onclick="setLang('fr')" aria-label="Français">FR</button>
+      <button class="lang-btn" onclick="setLang('en')" aria-label="English">EN</button>
+      <button class="lang-btn" onclick="setLang('ht')" aria-label="Kreyòl">HT</button>
+    </div>
     <a href="/pages/donate.html" class="btn btn-primary btn-sm" data-i18n="nav.donate"><i class="ph ph-heart"></i> Faire un Don</a>
     <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
   </div>
@@ -147,10 +151,10 @@
 
 <footer class="footer"><div class="container">
   <div class="footer-grid">
-    <div class="footer-brand"><div class="navbar-brand" style="margin-bottom:16px"><div class="navbar-logo"><img src="/images/logo.jpg" alt="Logo COCPEH" /></div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></div><p>Collectif pour la Coopération, l'Éducation et le Progrès d'Haïti.</p></div>
+    <div class="footer-brand"><div class="navbar-brand" style="margin-bottom:16px"><div class="navbar-logo"><img src="/images/logo.jpg" alt="Logo COCPEH" /></div><div><div class="navbar-name">COCPEH</div><div class="navbar-tagline">ONG Internationale</div></div></div><p>Collectif des Citoyens Progressistes pour l'Épanouissement et le Développement d'Haïti (COCPEH). Enregistrée au MAST sous le numéro STC-38795.</p></div>
     <div><h4 class="footer-heading">Organisation</h4><ul class="footer-links"><li><a href="/pages/about.html">À Propos</a></li><li><a href="/pages/impact.html">Notre Impact</a></li></ul></div>
     <div><h4 class="footer-heading">Agir</h4><ul class="footer-links"><li><a href="/pages/donate.html">Faire un Don</a></li><li><a href="/pages/get-involved.html">Bénévolat</a></li></ul></div>
-    <div><h4 class="footer-heading">Contact</h4><ul class="footer-links"><li>info@cocpeh.org</li></ul></div>
+    <div><h4 class="footer-heading">Contact</h4><ul class="footer-links"><li>cocpehorg@gmail.com</li></ul></div>
   </div>
   <div class="footer-bottom"><p>© 2024 COCPEH.</p></div>
 </div></footer>
@@ -278,5 +282,18 @@ document.getElementById('donate-form')?.addEventListener('submit', async e => {
     }
 });
 </script>
+
+<!-- Google Translate -->
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'fr', 
+    includedLanguages: 'fr,en,ht', 
+    layout: google.translate.TranslateElement.InlineLayout.SIMPLE, 
+    autoDisplay: false
+  }, 'google_translate_element');
+}
+</script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>

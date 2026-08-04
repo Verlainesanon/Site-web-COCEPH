@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
+    "postinstall": "npm rebuild better-sqlite3",
     "check": "node --check server.js && node --check db/database.js && node --check db/store.js && node --check db/repository.js && node --check lib/auth.js && node --check lib/receipt.js && node --check routes/admin.js",
     "test": "node --test \"test/*.test.js\""
   },
@@ -16,6 +17,7 @@
     "bcryptjs": "^3.0.3",
     "better-sqlite3": "^12.8.0",
     "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
     "express": "^4.18.2",
     "express-rate-limit": "^7.1.5",
     "helmet": "^8.1.0",

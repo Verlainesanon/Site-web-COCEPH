@@ -1,6 +1,7 @@
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 const express = require('express');
 const cors = require('cors');
-const path = require('path');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 
@@ -19,6 +20,7 @@ const store = require('./db/store');
 const { initDB } = require('./db/database');
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3001;
 
 const allowedOrigins = (process.env.ADMIN_ALLOWED_ORIGINS || process.env.ALLOWED_ORIGINS || '')
@@ -33,21 +35,33 @@ function corsOrigin(origin, callback) {
   return callback(new Error('Origin not allowed by CORS.'));
 }
 
+// NOTE: HSTS headers requierent HTTPS pour fonctionner. En production, un
+// reverse proxy (Nginx/Apache/Caddy) gere la terminaison TLS et transmet a ce serveur.
 app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
       scriptSrc: ["'self'", "'unsafe-inline'", 'https://unpkg.com', 'https://cdn.jsdelivr.net'],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://unpkg.com'],
-      imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
-      connectSrc: ["'self'", 'https://*.supabase.co', 'https://api.stripe.com', 'https://api-m.paypal.com', 'https://api-m.sandbox.paypal.com'],
+      imgSrc: ["'self'", 'data:', 'blob:', 'https:', 'https://*.tile.openstreetmap.org'],
+      connectSrc: ["'self'", 'https://*.supabase.co', 'https://api.stripe.com', 'https://api-m.paypal.com', 'https://api-m.sandbox.paypal.com', 'https://nominatim.openstreetmap.org'],
       fontSrc: ["'self'", 'https://unpkg.com', 'data:'],
       frameSrc: ["'self'", 'https://checkout.stripe.com', 'https://www.paypal.com', 'https://www.sandbox.paypal.com']
     }
   },
+  hsts: {
+    maxAge: 31536000,
+    includeSubDomains: true,
+    preload: true
+  },
   crossOriginEmbedderPolicy: false
 }));
-app.use(cors({ origin: corsOrigin }));
+app.use(cors({
+  origin: corsOrigin,
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
 app.use(express.json({
   limit: '15mb',
   verify: (req, res, buf) => {

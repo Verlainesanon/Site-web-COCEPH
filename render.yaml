@@ -17,3 +17,5 @@ services:
         value: https://cocpeh.org,https://www.cocpeh.org
       - key: ADMIN_ALLOWED_ORIGINS
         value: https://cocpeh.org,https://www.cocpeh.org
+      - key: JWT_SECRET
+        generateValue: true

@@ -51,7 +51,9 @@
   <div class="container page-header-content">
     <nav class="breadcrumb"><a href="/">Accueil</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">Contact</span></nav>
     <h1>Prenons Contact</h1>
+    <div data-cms-zone="contact.intro">
     <p>Notre équipe répond dans les 48h ouvrables. Nous sommes à votre écoute.</p>
+    </div>
   </div>
 </header>
 
@@ -140,6 +142,7 @@
 </div></footer>
 <div id="toast-container"></div>
 <script src="/js/main.js"></script>
+<script type="module" src="/js/blocks.js"></script>
 <script>
 document.getElementById('contact-form')?.addEventListener('submit', async e=>{
   e.preventDefault();

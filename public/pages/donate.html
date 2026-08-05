@@ -51,7 +51,9 @@
   <div class="container page-header-content">
     <nav class="breadcrumb"><a href="/">Accueil</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">Faire un Don</span></nav>
     <h1>Votre Don Change des Vies</h1>
+    <div data-cms-zone="donate.intro">
     <p>Chaque euro est tracé et transformé en impact concret en Haïti.</p>
+    </div>
     <div class="header-trust-badges">
       <div class="trust-badge"><i class="ph ph-lock"></i> Paiement sécurisé SSL</div>
       <div class="trust-badge"><i class="ph ph-certificate"></i> Suivi de don transparent</div>
@@ -160,6 +162,7 @@
 </div></footer>
 <div id="toast-container"></div>
 <script src="/js/main.js"></script>
+<script type="module" src="/js/blocks.js"></script>
 <script>
 let selectedAmount = 25, selectedFreq = 'once';
 let currentCurrency = 'EUR'; // 'EUR', 'USD', 'HTG'

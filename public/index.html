@@ -100,9 +100,11 @@
       Bâtir un <span class="gradient-text">Haïti</span><br>Meilleur Ensemble
     </h1>
 
+    <div data-cms-zone="accueil.intro">
     <p class="hero-subtitle animate-up" style="animation-delay:0.3s" data-i18n="hero.subtitle">
       COCPEH unit les communautés, les ressources et la solidarité internationale pour créer un changement durable et transformateur en Haïti.
     </p>
+    </div>
 
     <div class="hero-actions animate-up" style="animation-delay:0.4s">
       <a href="/pages/donate.html" class="btn btn-primary btn-lg" id="hero-donate-btn">
@@ -548,5 +550,6 @@
   import { chargerCarte } from '/js/lazy.js';
   chargerCarte(document.getElementById('preview-map'), () => initialiserCarte());
 </script>
+<script type="module" src="/js/blocks.js"></script>
 </body>
 </html>

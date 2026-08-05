@@ -52,7 +52,9 @@
   <div class="container page-header-content">
     <nav class="breadcrumb"><a href="/">Accueil</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">S'Impliquer</span></nav>
     <h1>Rejoignez Notre Mission</h1>
+    <div data-cms-zone="involved.intro">
     <p>Bénévole, partenaire ou membre — chaque forme d'engagement est précieuse pour COCPEH.</p>
+    </div>
   </div>
 </header>
 
@@ -182,6 +184,7 @@
 </div></footer>
 <div id="toast-container"></div>
 <script src="/js/main.js"></script>
+<script type="module" src="/js/blocks.js"></script>
 <script>
 // Tabs
 document.querySelectorAll('.involve-tab').forEach(tab=>{tab.addEventListener('click',()=>{document.querySelectorAll('.involve-tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false');});document.querySelectorAll('.involve-panel').forEach(p=>p.style.display='none');tab.classList.add('active');tab.setAttribute('aria-selected','true');const panel=document.getElementById('panel-'+tab.dataset.tab);if(panel)panel.style.display='block';});});

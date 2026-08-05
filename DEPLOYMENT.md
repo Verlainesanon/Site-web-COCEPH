@@ -151,6 +151,26 @@ Les icônes viennent du sprite `public/admin/icons.svg` via `icon('nom')`.
 Ajouter une icône : un `<symbol id="i-nom">` dans le sprite, puis le nom
 dans `NOMS_ICONES`.
 
+## Contenu par blocs
+
+Les zones de contenu éditorial des pages publiques (`data-cms-zone` dans
+le HTML) sont pilotées depuis l'admin, section **Pages (blocs)**. Chaque
+zone contient une liste ordonnée de blocs (texte, image, image avec
+légende, citation), réordonnables par glisser-déposer.
+
+Un brouillon n'apparaît jamais sur le site public sauf avec `?apercu=1`
+dans l'URL de la page — ce mode affiche un bandeau et sert aussi de
+prévisualisation avant publication.
+
+Pour ajouter une nouvelle zone à une page : placer
+`<div data-cms-zone="nom.zone"></div>` à l'endroit voulu dans le HTML,
+la zone apparaît automatiquement dans l'admin dès qu'un premier bloc y
+est créé (aucune configuration serveur nécessaire).
+
+Les éléments fonctionnels (carte interactive, formulaire de dons,
+filtres de projets) ne font pas partie de ce système et restent codés
+en dur.
+
 ## Points de vigilance
 
 - Le dossier `mingit/`, `mingit2/` et leurs archives (~240 Mo) sont ignorés par Git mais occupent le disque local : ils peuvent être supprimés manuellement s'ils ne servent plus.

@@ -171,6 +171,12 @@ Les éléments fonctionnels (carte interactive, formulaire de dons,
 filtres de projets) ne font pas partie de ce système et restent codés
 en dur.
 
+**Important** : les 8 zones d'introduction migrées ne s'affichent qu'après avoir exécuté
+`node tools/migrate-content-zones.js` une fois contre la base cible (SQLite local ou
+Supabase en production). Sans cette étape, la zone est simplement vide — pas d'erreur
+visible, donc facile à manquer. À exécuter juste après le premier déploiement de cette
+fonctionnalité, et avant que le trafic public n'atteigne le site.
+
 ## Points de vigilance
 
 - Le dossier `mingit/`, `mingit2/` et leurs archives (~240 Mo) sont ignorés par Git mais occupent le disque local : ils peuvent être supprimés manuellement s'ils ne servent plus.

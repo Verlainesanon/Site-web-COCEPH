@@ -9,8 +9,12 @@ const { initDB } = require('../backend/db/database');
 // la convention "sans accents" du projet concerne les commentaires de code,
 // pas le contenu editorial rendu sur le site.
 const BLOCS = [
+  // Seule cette zone avait deja des traductions EN/HT reelles (TRANSLATIONS['hero.subtitle']
+  // dans main.js) avant la migration ; les 7 autres zones etaient deja francais uniquement.
   { key: 'accueil.intro.p1', zone: 'accueil.intro', block_type: 'texte', niveau: 'paragraphe', sort_order: 0,
-    content_fr: 'COCPEH unit les communautés, les ressources et la solidarité internationale pour créer un changement durable et transformateur en Haïti.' },
+    content_fr: 'COCPEH unit les communautés, les ressources et la solidarité internationale pour créer un changement durable et transformateur en Haïti.',
+    content_en: 'COCPEH unites communities, resources, and international solidarity to create lasting, transformative change in Haiti.',
+    content_ht: 'COCPEH ini kominote yo, resous yo ak solidarite entènasyonal pou kreye yon chanjman dirab nan Ayiti.' },
   { key: 'about.intro.p1', zone: 'about.intro', block_type: 'texte', niveau: 'paragraphe', sort_order: 0,
     content_fr: 'Contribuer au développement durable d\'Haïti en mobilisant des ressources locales et internationales pour améliorer les conditions de vie des communautés les plus vulnérables, avec un accent particulier sur l\'éducation, la santé, l\'eau potable et le développement économique.' },
   { key: 'impact.intro.p1', zone: 'impact.intro', block_type: 'texte', niveau: 'paragraphe', sort_order: 0,

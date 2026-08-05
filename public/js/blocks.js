@@ -86,3 +86,10 @@ if (typeof document !== 'undefined' && document.readyState !== 'loading') {
 } else if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', hydraterZones);
 }
+
+// Les zones se redessinent dans la nouvelle langue au changement (meme
+// evenement que collections.js), sinon elles restent figees dans la langue
+// active au premier chargement.
+if (typeof window !== 'undefined') {
+  window.addEventListener('cocpeh:langchange', hydraterZones);
+}

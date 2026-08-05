@@ -7,6 +7,7 @@ import { themeSuivant, appliquerTheme, appliquerDensite, appliquerBarre } from '
 
 import dashboard from './views/dashboard.js';
 import content from './views/content.js';
+import contentZones from './views/content-zones.js';
 import news from './views/news.js';
 import projects from './views/projects.js';
 import messages from './views/messages.js';
@@ -32,6 +33,7 @@ const NAV = [
     group: 'Contenus',
     items: [
       { view: content, minRole: 'viewer' },
+      { view: contentZones, minRole: 'viewer' },
       { view: news, minRole: 'viewer' },
       { view: projects, minRole: 'viewer' },
       { view: impact, minRole: 'viewer' },

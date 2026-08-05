@@ -237,3 +237,12 @@ tbody tr:hover td { background: color-mix(in srgb, var(--text) 4%, transparent);
 .forme-avec-rail { display: grid; grid-template-columns: 3px 1fr; gap: var(--space-4); }
 .forme-avec-rail > .forme-corps:only-child { grid-column: 1 / -1; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Editeur de zones (blocs) ---------- */
+.zone-panel { margin-bottom: var(--space-5); }
+.zone-blocs { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-3); }
+.zone-bloc { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: grab; }
+.zone-bloc:active { cursor: grabbing; }
+.zone-bloc-type { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); flex: none; width: 90px; }
+.zone-bloc-apercu { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zone-bloc-actions { display: flex; gap: var(--space-1); flex: none; }

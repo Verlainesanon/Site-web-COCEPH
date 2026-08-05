@@ -61,3 +61,59 @@ test('listZonesGrouped regroupe les blocs par zone', async () => {
   assert.ok(Array.isArray(groupes['accueil.hero']));
   assert.ok(Array.isArray(groupes['about.mission']));
 });
+
+process.env.JWT_SECRET = process.env.JWT_SECRET || 'test-secret-not-for-production';
+process.env.ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'proprietaire_blocs';
+process.env.ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'motdepasse-tres-long-blocs';
+process.env.LOGIN_RATE_LIMIT_MAX = '10000';
+
+const app = require('../server');
+let server;
+let base;
+
+test.before(async () => {
+  await new Promise((resolve) => { server = app.listen(0, resolve); });
+  base = `http://127.0.0.1:${server.address().port}`;
+});
+
+test.after(() => { server.close(); });
+
+async function call(pathname, { method = 'GET', body, token } = {}) {
+  const res = await fetch(base + pathname, {
+    method,
+    headers: { ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = await res.json().catch(() => ({}));
+  return { status: res.status, data };
+}
+
+test('la route publique de zone ne renvoie que les blocs publies sans apercu', async () => {
+  const token = (await call('/api/admin/login', { method: 'POST', body: { username: 'proprietaire_blocs', password: 'motdepasse-tres-long-blocs' } })).data.token;
+  await call('/api/admin/content', { method: 'POST', token, body: { key: 'route.zone.publie', zone: 'route.zone', content_fr: 'Publie', sort_order: 0, status: 'published' } });
+  await call('/api/admin/content', { method: 'POST', token, body: { key: 'route.zone.brouillon', zone: 'route.zone', content_fr: 'Brouillon', sort_order: 1, status: 'draft' } });
+
+  const sansApercu = await call('/api/content/zones/route.zone');
+  assert.ok(sansApercu.data.some((b) => b.content_fr === 'Publie'));
+  assert.ok(!sansApercu.data.some((b) => b.content_fr === 'Brouillon'));
+
+  const avecApercu = await call('/api/content/zones/route.zone?apercu=1');
+  assert.ok(avecApercu.data.some((b) => b.content_fr === 'Brouillon'));
+});
+
+test('la liste groupee des zones est reservee a un admin connecte', async () => {
+  const res = await call('/api/admin/content/zones');
+  assert.strictEqual(res.status, 401);
+});
+
+test('reordonner une zone via l API persiste le nouvel ordre', async () => {
+  const token = (await call('/api/admin/login', { method: 'POST', body: { username: 'proprietaire_blocs', password: 'motdepasse-tres-long-blocs' } })).data.token;
+  await call('/api/admin/content', { method: 'POST', token, body: { key: 'ordre.x', zone: 'ordre.zone', content_fr: 'X', sort_order: 0 } });
+  await call('/api/admin/content', { method: 'POST', token, body: { key: 'ordre.y', zone: 'ordre.zone', content_fr: 'Y', sort_order: 1 } });
+
+  const res = await call('/api/admin/content/zones/ordre.zone/order', { method: 'PUT', token, body: { orderedKeys: ['ordre.y', 'ordre.x'] } });
+  assert.strictEqual(res.status, 200);
+
+  const relu = await call('/api/content/zones/ordre.zone?apercu=1');
+  assert.deepStrictEqual(relu.data.map((b) => b.key), ['ordre.y', 'ordre.x']);
+});

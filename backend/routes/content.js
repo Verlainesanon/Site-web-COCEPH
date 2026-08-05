@@ -21,4 +21,16 @@ router.get('/', async (req, res) => {
   }
 });
 
+// GET /api/content/zones/:zone — blocs d'une zone editoriale, publies uniquement
+// sauf ?apercu=1 qui inclut aussi les brouillons (utilise par l'admin pour previsualiser).
+router.get('/zones/:zone', async (req, res) => {
+  try {
+    const admin = req.query.apercu === '1';
+    const blocs = await store.listContentByZone(req.params.zone, { admin });
+    res.json(blocs);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 module.exports = router;

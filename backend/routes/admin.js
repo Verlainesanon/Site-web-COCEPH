@@ -83,6 +83,19 @@ router.delete('/content/:key', requireRole(['editor']), asyncHandler(async (req,
   res.json({ success: true });
 }));
 
+router.get('/content/zones', requireRole(['viewer']), asyncHandler(async (req, res) => {
+  res.json(await store.listZonesGrouped());
+}));
+
+router.put('/content/zones/:zone/order', requireRole(['editor']), asyncHandler(async (req, res) => {
+  const { orderedKeys } = req.body || {};
+  if (!Array.isArray(orderedKeys) || !orderedKeys.length) {
+    return res.status(400).json({ error: 'orderedKeys doit etre un tableau non vide.' });
+  }
+  await store.reorderContentZone(req.params.zone, orderedKeys, req.user);
+  res.json({ success: true });
+}));
+
 // ---------------------------------------------------------------- Actualites
 
 router.get('/news', requireRole(['viewer']), asyncHandler(async (req, res) => {

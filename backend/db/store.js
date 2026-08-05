@@ -118,6 +118,17 @@ function normalizeContent(row) {
   };
 }
 
+function normalizeBlock(row) {
+  const base = normalizeContent(row);
+  return {
+    ...base,
+    zone: row.zone || '',
+    sort_order: Number(row.sort_order || 0),
+    block_type: row.block_type || 'texte',
+    niveau: row.niveau || ''
+  };
+}
+
 function isDuplicateError(error) {
   return String(error && error.message || error).toLowerCase().includes('unique');
 }
@@ -265,6 +276,10 @@ async function upsertContent(data, actor) {
     image_url: imageUrl,
     status: data.status || 'published',
     source_note: data.source_note || '',
+    zone: data.zone || '',
+    sort_order: data.sort_order !== undefined ? Number(data.sort_order) : 0,
+    block_type: data.block_type || 'texte',
+    niveau: data.niveau || '',
     updated_at: now()
   };
   if (!payload.key) throw new Error('Content key is required.');
@@ -278,8 +293,8 @@ async function upsertContent(data, actor) {
     });
   } else {
     getDB().prepare(`
-      INSERT INTO site_content (key, page, content_fr, content_en, content_ht, image_data, image_url, status, source_note, updated_at)
-      VALUES (@key, @page, @content_fr, @content_en, @content_ht, @image_url, @image_url, @status, @source_note, @updated_at)
+      INSERT INTO site_content (key, page, content_fr, content_en, content_ht, image_data, image_url, status, source_note, zone, sort_order, block_type, niveau, updated_at)
+      VALUES (@key, @page, @content_fr, @content_en, @content_ht, @image_url, @image_url, @status, @source_note, @zone, @sort_order, @block_type, @niveau, @updated_at)
       ON CONFLICT(key) DO UPDATE SET
         page = excluded.page,
         content_fr = excluded.content_fr,
@@ -289,6 +304,10 @@ async function upsertContent(data, actor) {
         image_url = excluded.image_url,
         status = excluded.status,
         source_note = excluded.source_note,
+        zone = excluded.zone,
+        sort_order = excluded.sort_order,
+        block_type = excluded.block_type,
+        niveau = excluded.niveau,
         updated_at = excluded.updated_at
     `).run(payload);
   }
@@ -303,6 +322,42 @@ async function deleteContent(key, actor) {
     getDB().prepare('DELETE FROM site_content WHERE key = ?').run(key);
   }
   await audit(actor, 'content.delete', 'content_blocks', key);
+}
+
+async function listContentByZone(zone, { admin = false } = {}) {
+  if (hasSupabase) {
+    const params = { select: '*', zone: `eq.${zone}`, order: 'sort_order.asc' };
+    if (!admin) params.status = 'eq.published';
+    return (await supabaseFetch('content_blocks', { params })).map(normalizeBlock);
+  }
+  const rows = getDB().prepare(`SELECT * FROM site_content WHERE zone = ?${publicStatusFilter(admin)} ORDER BY sort_order ASC, id ASC`).all(zone);
+  return rows.map(normalizeBlock);
+}
+
+async function listZonesGrouped() {
+  const rows = hasSupabase
+    ? await supabaseFetch('content_blocks', { params: { select: '*', order: 'zone.asc,sort_order.asc' } })
+    : getDB().prepare("SELECT * FROM site_content WHERE zone IS NOT NULL AND zone != '' ORDER BY zone ASC, sort_order ASC, id ASC").all();
+  const groupes = {};
+  rows.filter((r) => r.zone).forEach((r) => {
+    const bloc = normalizeBlock(r);
+    groupes[bloc.zone] = groupes[bloc.zone] || [];
+    groupes[bloc.zone].push(bloc);
+  });
+  return groupes;
+}
+
+async function reorderContentZone(zone, orderedKeys, actor) {
+  if (hasSupabase) {
+    await Promise.all(orderedKeys.map((key, index) =>
+      supabaseFetch('content_blocks', { method: 'PATCH', params: { key: `eq.${key}`, zone: `eq.${zone}` }, body: { sort_order: index } })
+    ));
+  } else {
+    const stmt = getDB().prepare('UPDATE site_content SET sort_order = ? WHERE key = ? AND zone = ?');
+    const tx = getDB().transaction((keys) => keys.forEach((key, index) => stmt.run(index, key, zone)));
+    tx(orderedKeys);
+  }
+  await audit(actor, 'content.reorder', 'site_content', zone, { orderedKeys });
 }
 
 async function listNews(options = {}) {
@@ -1114,6 +1169,9 @@ module.exports = {
   listContent,
   upsertContent,
   deleteContent,
+  listContentByZone,
+  listZonesGrouped,
+  reorderContentZone,
   listNews,
   getNewsBySlug,
   createNews,

@@ -350,7 +350,11 @@ function initDB() {
     ['site_content', 'status', "TEXT DEFAULT 'published'"],
     ['site_content', 'source_note', 'TEXT'],
     ['site_content', 'created_at', 'TEXT'],
-    ['site_content', 'updated_at', 'TEXT']
+    ['site_content', 'updated_at', 'TEXT'],
+    ['site_content', 'zone', 'TEXT'],
+    ['site_content', 'sort_order', 'INTEGER DEFAULT 0'],
+    ['site_content', 'block_type', "TEXT DEFAULT 'texte'"],
+    ['site_content', 'niveau', 'TEXT']
   ].forEach(([table, column, definition]) => ensureColumn(table, column, definition));
 
   seedSetting('RATE_USD', '132.5');

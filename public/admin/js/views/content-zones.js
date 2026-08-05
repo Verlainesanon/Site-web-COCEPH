@@ -118,12 +118,24 @@ function rendreGlisserDepose(liste) {
   });
 }
 
-function ouvrirFormulaire(zone, record) {
-  const type = record ? record.block_type : 'texte';
-  let form = buildForm(champsPour(type), record || { block_type: type, zone });
+// `record` designe un bloc existant (mode edition) ; `prefill` sert uniquement
+// a repeupler le formulaire d'ajout apres un changement de type de bloc, sans
+// jamais etre confondu avec une edition (titre, sort_order, etc.).
+function ouvrirFormulaire(zone, record, prefill) {
+  const enModification = !!record;
+  const type = record ? record.block_type : (prefill && prefill.block_type) || 'texte';
+
+  // Le formulaire attend l'image sous la cle image_data, mais l'API ne renvoie
+  // jamais que image_url : sans ce report, l'aperçu ne s'affiche pas et le
+  // champ requis refuse l'enregistrement tant qu'un fichier n'est pas reuploade.
+  const donneesForm = record
+    ? (record.image_url ? { ...record, image_data: record.image_url } : record)
+    : (prefill || { block_type: type, zone });
+
+  let form = buildForm(champsPour(type), donneesForm);
 
   const modal = openModal({
-    title: record ? 'Modifier le bloc' : 'Ajouter un bloc',
+    title: enModification ? 'Modifier le bloc' : 'Ajouter un bloc',
     body: form.node,
     width: '760px',
     actions: [
@@ -140,7 +152,7 @@ function ouvrirFormulaire(zone, record) {
               method: 'POST',
               body: { ...valeurs, zone, sort_order: record ? record.sort_order : positionMax + 1 }
             });
-            toast(record ? 'Bloc modifie.' : 'Bloc ajoute.', 'success');
+            toast(enModification ? 'Bloc modifie.' : 'Bloc ajoute.', 'success');
             close();
             await load();
           } catch (err) {
@@ -152,10 +164,20 @@ function ouvrirFormulaire(zone, record) {
   });
 
   const selectType = form.node.querySelector('#f-block_type');
-  if (selectType && !record) {
+  if (selectType && !enModification) {
     selectType.onchange = () => {
+      // On conserve au minimum la cle et le statut deja saisis : changer de
+      // type de bloc ne doit pas effacer ce que l'utilisateur a tape.
+      const key = form.get('key');
+      const status = form.get('status');
+      const nouveauPrefill = {
+        block_type: selectType.value,
+        zone,
+        key: key ? key.value.trim() : '',
+        status: status ? status.value : undefined
+      };
       modal.close();
-      ouvrirFormulaire(zone, { block_type: selectType.value, zone });
+      ouvrirFormulaire(zone, null, nouveauPrefill);
     };
   }
 }

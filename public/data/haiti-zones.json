@@ -1,0 +1,1052 @@
+[
+  {
+    "name": "Ouest",
+    "type": "departement",
+    "department": "Ouest",
+    "lat": 18.5392,
+    "lng": -72.3364
+  },
+  {
+    "name": "Nord",
+    "type": "departement",
+    "department": "Nord",
+    "lat": 19.7592,
+    "lng": -72.2014
+  },
+  {
+    "name": "Nord-Est",
+    "type": "departement",
+    "department": "Nord-Est",
+    "lat": 19.6667,
+    "lng": -71.8333
+  },
+  {
+    "name": "Nord-Ouest",
+    "type": "departement",
+    "department": "Nord-Ouest",
+    "lat": 19.9333,
+    "lng": -72.8333
+  },
+  {
+    "name": "Artibonite",
+    "type": "departement",
+    "department": "Artibonite",
+    "lat": 19.45,
+    "lng": -72.6833
+  },
+  {
+    "name": "Centre",
+    "type": "departement",
+    "department": "Centre",
+    "lat": 19.15,
+    "lng": -72.0167
+  },
+  {
+    "name": "Sud",
+    "type": "departement",
+    "department": "Sud",
+    "lat": 18.2,
+    "lng": -73.75
+  },
+  {
+    "name": "Sud-Est",
+    "type": "departement",
+    "department": "Sud-Est",
+    "lat": 18.2333,
+    "lng": -72.5333
+  },
+  {
+    "name": "Nippes",
+    "type": "departement",
+    "department": "Nippes",
+    "lat": 18.45,
+    "lng": -73.0833
+  },
+  {
+    "name": "Grand-Anse",
+    "type": "departement",
+    "department": "Grand-Anse",
+    "lat": 18.65,
+    "lng": -74.1167
+  },
+  {
+    "name": "Port au Prince",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.5366,
+    "lng": -72.3318
+  },
+  {
+    "name": "Delmas",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.5481,
+    "lng": -72.2926
+  },
+  {
+    "name": "Carrefour",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.4595,
+    "lng": -72.4046
+  },
+  {
+    "name": "Petionville",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.4808,
+    "lng": -72.2514
+  },
+  {
+    "name": "Kenscoff",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.4178,
+    "lng": -72.2896
+  },
+  {
+    "name": "Gressier",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.5118,
+    "lng": -72.5062
+  },
+  {
+    "name": "Cite Soleil",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.5984,
+    "lng": -72.3318
+  },
+  {
+    "name": "Tabarre",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.5721,
+    "lng": -72.2682
+  },
+  {
+    "name": "Leogane",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.4272,
+    "lng": -72.5838
+  },
+  {
+    "name": "Petit Goave",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.3715,
+    "lng": -72.9131
+  },
+  {
+    "name": "Grand Goave",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.3541,
+    "lng": -72.7639
+  },
+  {
+    "name": "Croix des Bouquets",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.5492,
+    "lng": -72.1979
+  },
+  {
+    "name": "Thomazeau",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.6649,
+    "lng": -72.11
+  },
+  {
+    "name": "Ganthier",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.4904,
+    "lng": -72.0341
+  },
+  {
+    "name": "Cornillon",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.6844,
+    "lng": -71.9487
+  },
+  {
+    "name": "Fonds Verrettes",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.3347,
+    "lng": -71.8754
+  },
+  {
+    "name": "Arcahaie",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.8989,
+    "lng": -72.5385
+  },
+  {
+    "name": "Cabaret",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.7656,
+    "lng": -72.3839
+  },
+  {
+    "name": "Anse a Galets",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.8095,
+    "lng": -72.9469
+  },
+  {
+    "name": "Pointe a Raquette",
+    "type": "commune",
+    "department": "Ouest",
+    "lat": 18.8546,
+    "lng": -73.1309
+  },
+  {
+    "name": "Jacmel",
+    "type": "commune",
+    "department": "Sud-Est",
+    "lat": 18.275,
+    "lng": -72.5439
+  },
+  {
+    "name": "Marigot",
+    "type": "commune",
+    "department": "Sud-Est",
+    "lat": 18.2843,
+    "lng": -72.2956
+  },
+  {
+    "name": "Cayes Jacmel",
+    "type": "commune",
+    "department": "Sud-Est",
+    "lat": 18.2846,
+    "lng": -72.4117
+  },
+  {
+    "name": "La Vallee de Jacmel",
+    "type": "commune",
+    "department": "Sud-Est",
+    "lat": 18.2738,
+    "lng": -72.6972
+  },
+  {
+    "name": "Bainet",
+    "type": "commune",
+    "department": "Sud-Est",
+    "lat": 18.2141,
+    "lng": -72.7722
+  },
+  {
+    "name": "Cotes de Fer",
+    "type": "commune",
+    "department": "Sud-Est",
+    "lat": 18.2353,
+    "lng": -72.9443
+  },
+  {
+    "name": "Belle Anse",
+    "type": "commune",
+    "department": "Sud-Est",
+    "lat": 18.2723,
+    "lng": -72.0882
+  },
+  {
+    "name": "Grand Gosier",
+    "type": "commune",
+    "department": "Sud-Est",
+    "lat": 18.2539,
+    "lng": -71.9007
+  },
+  {
+    "name": "Thiotte",
+    "type": "commune",
+    "department": "Sud-Est",
+    "lat": 18.2192,
+    "lng": -71.8499
+  },
+  {
+    "name": "Anse a Pitres",
+    "type": "commune",
+    "department": "Sud-Est",
+    "lat": 18.1572,
+    "lng": -71.7872
+  },
+  {
+    "name": "Cap Haitien",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.7538,
+    "lng": -72.2136
+  },
+  {
+    "name": "Quartier Morin",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.6854,
+    "lng": -72.168
+  },
+  {
+    "name": "Limonade",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.6916,
+    "lng": -72.0903
+  },
+  {
+    "name": "Acul du Nord",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.6553,
+    "lng": -72.3357
+  },
+  {
+    "name": "Plaine du Nord",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.6882,
+    "lng": -72.2745
+  },
+  {
+    "name": "Milot",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.6476,
+    "lng": -72.2216
+  },
+  {
+    "name": "Grande Riviere du Nord",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.5514,
+    "lng": -72.149
+  },
+  {
+    "name": "Bahon",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.4566,
+    "lng": -72.1123
+  },
+  {
+    "name": "Saint Raphael",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.3835,
+    "lng": -72.1906
+  },
+  {
+    "name": "Dondon",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.5247,
+    "lng": -72.2775
+  },
+  {
+    "name": "Ranquitte",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.406,
+    "lng": -72.0662
+  },
+  {
+    "name": "Pignon",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.3341,
+    "lng": -72.117
+  },
+  {
+    "name": "La Victoire",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.3511,
+    "lng": -72.0241
+  },
+  {
+    "name": "Borgne",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.8105,
+    "lng": -72.5676
+  },
+  {
+    "name": "Port Margot",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.7739,
+    "lng": -72.4611
+  },
+  {
+    "name": "Limbe",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.6596,
+    "lng": -72.4086
+  },
+  {
+    "name": "Bas Limbe",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.7678,
+    "lng": -72.395
+  },
+  {
+    "name": "Plaisance",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.6057,
+    "lng": -72.4775
+  },
+  {
+    "name": "Pilate",
+    "type": "commune",
+    "department": "Nord",
+    "lat": 19.708,
+    "lng": -72.5637
+  },
+  {
+    "name": "Fort Liberte",
+    "type": "commune",
+    "department": "Nord-Est",
+    "lat": 19.5949,
+    "lng": -71.847
+  },
+  {
+    "name": "Ferrier",
+    "type": "commune",
+    "department": "Nord-Est",
+    "lat": 19.6295,
+    "lng": -71.7722
+  },
+  {
+    "name": "Perches",
+    "type": "commune",
+    "department": "Nord-Est",
+    "lat": 19.5181,
+    "lng": -71.9275
+  },
+  {
+    "name": "Ouanaminthe",
+    "type": "commune",
+    "department": "Nord-Est",
+    "lat": 19.5073,
+    "lng": -71.7775
+  },
+  {
+    "name": "Capotille",
+    "type": "commune",
+    "department": "Nord-Est",
+    "lat": 19.4547,
+    "lng": -71.7175
+  },
+  {
+    "name": "Mont Organise",
+    "type": "commune",
+    "department": "Nord-Est",
+    "lat": 19.3915,
+    "lng": -71.8007
+  },
+  {
+    "name": "Trou du Nord",
+    "type": "commune",
+    "department": "Nord-Est",
+    "lat": 19.5912,
+    "lng": -72.0124
+  },
+  {
+    "name": "Sainte-Suzanne",
+    "type": "commune",
+    "department": "Nord-Est",
+    "lat": 19.5154,
+    "lng": -72.0742
+  },
+  {
+    "name": "Terrier Rouge",
+    "type": "commune",
+    "department": "Nord-Est",
+    "lat": 19.6482,
+    "lng": -71.9092
+  },
+  {
+    "name": "Caracol",
+    "type": "commune",
+    "department": "Nord-Est",
+    "lat": 19.6949,
+    "lng": -71.9993
+  },
+  {
+    "name": "Vallieres",
+    "type": "commune",
+    "department": "Nord-Est",
+    "lat": 19.4289,
+    "lng": -71.9548
+  },
+  {
+    "name": "Carice",
+    "type": "commune",
+    "department": "Nord-Est",
+    "lat": 19.3639,
+    "lng": -71.8287
+  },
+  {
+    "name": "Mombin Crochu",
+    "type": "commune",
+    "department": "Nord-Est",
+    "lat": 19.3438,
+    "lng": -71.902
+  },
+  {
+    "name": "Gonaives",
+    "type": "commune",
+    "department": "Artibonite",
+    "lat": 19.485,
+    "lng": -72.638
+  },
+  {
+    "name": "Ennery",
+    "type": "commune",
+    "department": "Artibonite",
+    "lat": 19.4874,
+    "lng": -72.4692
+  },
+  {
+    "name": "L'Estere",
+    "type": "commune",
+    "department": "Artibonite",
+    "lat": 19.3631,
+    "lng": -72.6464
+  },
+  {
+    "name": "Gros Morne",
+    "type": "commune",
+    "department": "Artibonite",
+    "lat": 19.7059,
+    "lng": -72.7066
+  },
+  {
+    "name": "Terre Neuve",
+    "type": "commune",
+    "department": "Artibonite",
+    "lat": 19.6196,
+    "lng": -72.8009
+  },
+  {
+    "name": "Anse Rouge",
+    "type": "commune",
+    "department": "Artibonite",
+    "lat": 19.6246,
+    "lng": -72.9438
+  },
+  {
+    "name": "Saint-Marc",
+    "type": "commune",
+    "department": "Artibonite",
+    "lat": 19.1485,
+    "lng": -72.6845
+  },
+  {
+    "name": "Verrettes",
+    "type": "commune",
+    "department": "Artibonite",
+    "lat": 19.0516,
+    "lng": -72.4871
+  },
+  {
+    "name": "La Chapelle",
+    "type": "commune",
+    "department": "Artibonite",
+    "lat": 18.9152,
+    "lng": -72.336
+  },
+  {
+    "name": "Dessalines",
+    "type": "commune",
+    "department": "Artibonite",
+    "lat": 19.2106,
+    "lng": -72.4922
+  },
+  {
+    "name": "Petite Riviere de l'Artibonite",
+    "type": "commune",
+    "department": "Artibonite",
+    "lat": 19.0827,
+    "lng": -72.4053
+  },
+  {
+    "name": "Grande Saline",
+    "type": "commune",
+    "department": "Artibonite",
+    "lat": 19.2543,
+    "lng": -72.7071
+  },
+  {
+    "name": "Desdunes",
+    "type": "commune",
+    "department": "Artibonite",
+    "lat": 19.3209,
+    "lng": -72.6996
+  },
+  {
+    "name": "Saint-Michel de l'Attalaye",
+    "type": "commune",
+    "department": "Artibonite",
+    "lat": 19.3683,
+    "lng": -72.329
+  },
+  {
+    "name": "Marmelade",
+    "type": "commune",
+    "department": "Artibonite",
+    "lat": 19.5258,
+    "lng": -72.3762
+  },
+  {
+    "name": "Hinche",
+    "type": "commune",
+    "department": "Centre",
+    "lat": 19.1423,
+    "lng": -72.0221
+  },
+  {
+    "name": "Maissade",
+    "type": "commune",
+    "department": "Centre",
+    "lat": 19.1838,
+    "lng": -72.1818
+  },
+  {
+    "name": "Thomonde",
+    "type": "commune",
+    "department": "Centre",
+    "lat": 18.9992,
+    "lng": -71.9833
+  },
+  {
+    "name": "Cerca Carvajal",
+    "type": "commune",
+    "department": "Centre",
+    "lat": 19.263,
+    "lng": -71.9449
+  },
+  {
+    "name": "Mirebalais",
+    "type": "commune",
+    "department": "Centre",
+    "lat": 18.7909,
+    "lng": -72.0702
+  },
+  {
+    "name": "Saut d'Eau",
+    "type": "commune",
+    "department": "Centre",
+    "lat": 18.8291,
+    "lng": -72.2411
+  },
+  {
+    "name": "Boucan Carre",
+    "type": "commune",
+    "department": "Centre",
+    "lat": 18.9425,
+    "lng": -72.1425
+  },
+  {
+    "name": "Lascahobas",
+    "type": "commune",
+    "department": "Centre",
+    "lat": 18.8762,
+    "lng": -71.9466
+  },
+  {
+    "name": "Belladere",
+    "type": "commune",
+    "department": "Centre",
+    "lat": 18.8562,
+    "lng": -71.8305
+  },
+  {
+    "name": "Savanette",
+    "type": "commune",
+    "department": "Centre",
+    "lat": 18.757,
+    "lng": -71.8768
+  },
+  {
+    "name": "Cerca la Source",
+    "type": "commune",
+    "department": "Centre",
+    "lat": 19.1755,
+    "lng": -71.7367
+  },
+  {
+    "name": "Thomassique",
+    "type": "commune",
+    "department": "Centre",
+    "lat": 19.0601,
+    "lng": -71.8371
+  },
+  {
+    "name": "Les Cayes",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.2788,
+    "lng": -73.763
+  },
+  {
+    "name": "Torbeck",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.2539,
+    "lng": -73.8975
+  },
+  {
+    "name": "Chantal",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.2875,
+    "lng": -73.9608
+  },
+  {
+    "name": "Camp Perrin",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.3428,
+    "lng": -73.8596
+  },
+  {
+    "name": "Maniche",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.3597,
+    "lng": -73.7489
+  },
+  {
+    "name": "Ile a Vache",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.0871,
+    "lng": -73.6589
+  },
+  {
+    "name": "Port Salut",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.1089,
+    "lng": -73.902
+  },
+  {
+    "name": "Saint-Jean du Sud",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.0601,
+    "lng": -73.8303
+  },
+  {
+    "name": "Arniquet",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.1435,
+    "lng": -73.8878
+  },
+  {
+    "name": "Aquin",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.272,
+    "lng": -73.2407
+  },
+  {
+    "name": "Saint-Louis du Sud",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.2623,
+    "lng": -73.5463
+  },
+  {
+    "name": "Cavaillon",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.3103,
+    "lng": -73.6373
+  },
+  {
+    "name": "Coteaux",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.2391,
+    "lng": -74.0257
+  },
+  {
+    "name": "Port a Piment",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.2847,
+    "lng": -74.0665
+  },
+  {
+    "name": "Roche a Bateaux",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.1968,
+    "lng": -73.9794
+  },
+  {
+    "name": "Chardonnieres",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.3236,
+    "lng": -74.1061
+  },
+  {
+    "name": "Les Anglais",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.3539,
+    "lng": -74.1803
+  },
+  {
+    "name": "Tiburon",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.3449,
+    "lng": -74.3403
+  },
+  {
+    "name": "Jeremie",
+    "type": "commune",
+    "department": "Grand-Anse",
+    "lat": 18.5359,
+    "lng": -74.1646
+  },
+  {
+    "name": "Abricots",
+    "type": "commune",
+    "department": "Grand-Anse",
+    "lat": 18.619,
+    "lng": -74.3211
+  },
+  {
+    "name": "Bonbon",
+    "type": "commune",
+    "department": "Grand-Anse",
+    "lat": 18.6369,
+    "lng": -74.2365
+  },
+  {
+    "name": "Moron",
+    "type": "commune",
+    "department": "Grand-Anse",
+    "lat": 18.47,
+    "lng": -74.268
+  },
+  {
+    "name": "Chambellan",
+    "type": "commune",
+    "department": "Grand-Anse",
+    "lat": 18.5235,
+    "lng": -74.3361
+  },
+  {
+    "name": "Anse d'Hainault",
+    "type": "commune",
+    "department": "Grand-Anse",
+    "lat": 18.4554,
+    "lng": -74.4099
+  },
+  {
+    "name": "Dame Marie",
+    "type": "commune",
+    "department": "Grand-Anse",
+    "lat": 18.5594,
+    "lng": -74.3951
+  },
+  {
+    "name": "Les Irois",
+    "type": "commune",
+    "department": "Grand-Anse",
+    "lat": 18.4013,
+    "lng": -74.3896
+  },
+  {
+    "name": "Corail",
+    "type": "commune",
+    "department": "Grand-Anse",
+    "lat": 18.5536,
+    "lng": -73.9057
+  },
+  {
+    "name": "Roseaux",
+    "type": "commune",
+    "department": "Grand-Anse",
+    "lat": 18.5099,
+    "lng": -74.0356
+  },
+  {
+    "name": "Beaumont",
+    "type": "commune",
+    "department": "Grand-Anse",
+    "lat": 18.4516,
+    "lng": -73.9784
+  },
+  {
+    "name": "Pestel",
+    "type": "commune",
+    "department": "Grand-Anse",
+    "lat": 18.4922,
+    "lng": -73.8303
+  },
+  {
+    "name": "Port de Paix",
+    "type": "commune",
+    "department": "Nord-Ouest",
+    "lat": 19.8579,
+    "lng": -72.8901
+  },
+  {
+    "name": "La Tortue",
+    "type": "commune",
+    "department": "Nord-Ouest",
+    "lat": 20.0458,
+    "lng": -72.788
+  },
+  {
+    "name": "Bassin Bleu",
+    "type": "commune",
+    "department": "Nord-Ouest",
+    "lat": 19.7985,
+    "lng": -72.8198
+  },
+  {
+    "name": "Chansolme",
+    "type": "commune",
+    "department": "Nord-Ouest",
+    "lat": 19.8575,
+    "lng": -72.8179
+  },
+  {
+    "name": "Saint-Louis du Nord",
+    "type": "commune",
+    "department": "Nord-Ouest",
+    "lat": 19.882,
+    "lng": -72.7136
+  },
+  {
+    "name": "Anse a Foleur",
+    "type": "commune",
+    "department": "Nord-Ouest",
+    "lat": 19.86,
+    "lng": -72.6141
+  },
+  {
+    "name": "Mole Saint-Nicolas",
+    "type": "commune",
+    "department": "Nord-Ouest",
+    "lat": 19.7812,
+    "lng": -73.3415
+  },
+  {
+    "name": "Baie de Henne",
+    "type": "commune",
+    "department": "Nord-Ouest",
+    "lat": 19.6937,
+    "lng": -73.1959
+  },
+  {
+    "name": "Bombardopolis",
+    "type": "commune",
+    "department": "Nord-Ouest",
+    "lat": 19.6845,
+    "lng": -73.3594
+  },
+  {
+    "name": "Jean Rabel",
+    "type": "commune",
+    "department": "Nord-Ouest",
+    "lat": 19.8247,
+    "lng": -73.1301
+  },
+  {
+    "name": "Miragoane",
+    "type": "commune",
+    "department": "Nippes",
+    "lat": 18.3452,
+    "lng": -73.0669
+  },
+  {
+    "name": "Paillant",
+    "type": "commune",
+    "department": "Nippes",
+    "lat": 18.4184,
+    "lng": -73.1805
+  },
+  {
+    "name": "Petite Riviere de Nippes",
+    "type": "commune",
+    "department": "Nippes",
+    "lat": 18.4487,
+    "lng": -73.1818
+  },
+  {
+    "name": "Fonds des Negres",
+    "type": "commune",
+    "department": "Nippes",
+    "lat": 18.3789,
+    "lng": -73.2449
+  },
+  {
+    "name": "Baraderes",
+    "type": "commune",
+    "department": "Nippes",
+    "lat": 18.4972,
+    "lng": -73.6683
+  },
+  {
+    "name": "Grand Boucan",
+    "type": "commune",
+    "department": "Sud",
+    "lat": 18.5612,
+    "lng": -73.681
+  },
+  {
+    "name": "Anse a Veau",
+    "type": "commune",
+    "department": "Nippes",
+    "lat": 18.4682,
+    "lng": -73.3431
+  },
+  {
+    "name": "Arnaud",
+    "type": "commune",
+    "department": "Nippes",
+    "lat": 18.4387,
+    "lng": -73.3839
+  },
+  {
+    "name": "L'Asile",
+    "type": "commune",
+    "department": "Nippes",
+    "lat": 18.3907,
+    "lng": -73.4275
+  },
+  {
+    "name": "Petit Trou de Nippes",
+    "type": "commune",
+    "department": "Nippes",
+    "lat": 18.4622,
+    "lng": -73.5021
+  },
+  {
+    "name": "Plaisance du Sud",
+    "type": "commune",
+    "department": "Nippes",
+    "lat": 18.4233,
+    "lng": -73.5769
+  }
+]

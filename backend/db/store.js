@@ -94,6 +94,27 @@ function coordsForDepartment(department) {
   return DEPARTMENT_COORDS[department] || null;
 }
 
+// Liste complete des 10 departements + 140 communes reelles d'Haiti
+// (voir tools/build-haiti-zones.js), chargee une fois pour resoudre une
+// commune tapee en admin vers son departement et sa position exacte.
+let ZONE_LOOKUP = null;
+function loadZoneLookup() {
+  if (ZONE_LOOKUP) return ZONE_LOOKUP;
+  ZONE_LOOKUP = new Map();
+  try {
+    const zones = require('../../public/data/haiti-zones.json');
+    zones.forEach((z) => ZONE_LOOKUP.set(z.name.trim().toLowerCase(), z));
+  } catch (err) {
+    console.warn('Liste des zones d\'Haiti indisponible :', err.message);
+  }
+  return ZONE_LOOKUP;
+}
+
+function coordsForCity(city) {
+  if (!city) return null;
+  return loadZoneLookup().get(String(city).trim().toLowerCase()) || null;
+}
+
 function normalizeProject(row, images = []) {
   if (!row) return null;
   return {
@@ -578,8 +599,11 @@ async function createProject(data, actor) {
   for (const image of data.images || []) uploadedImages.push(await uploadDataUrl(image, 'projects'));
   const primaryImage = uploadedImages[0] || await uploadDataUrl(data.image || data.image_url || '', 'projects');
   const publishedAt = data.published_at || data.date || now();
-  // Pas de lat/lng fourni : place le point sur le chef-lieu du departement choisi.
-  const autoCoords = (!data.lat && !data.lng) ? coordsForDepartment(data.department) : null;
+  // Pas de lat/lng fourni : place le point sur la commune tapee, sinon sur le
+  // chef-lieu du departement choisi.
+  const autoZone = (!data.lat && !data.lng) ? coordsForCity(data.city) : null;
+  const autoCoords = autoZone || ((!data.lat && !data.lng) ? coordsForDepartment(data.department) : null);
+  if (autoZone && !data.department) data.department = autoZone.department;
   const payload = {
     title: data.title || '',
     title_en: data.title_en || '',
@@ -1028,11 +1052,13 @@ async function updateProject(id, data, actor) {
   ['lat', 'lng', 'budget', 'year', 'beneficiaries'].forEach((field) => {
     if (data[field] !== undefined && data[field] !== null && data[field] !== '') patch[field] = Number(data[field]);
   });
-  // Departement change et pas de lat/lng explicite fourni : replace le point
-  // sur le chef-lieu du nouveau departement plutot que de laisser l'ancien.
-  if (data.department !== undefined && patch.lat === undefined && patch.lng === undefined) {
-    const autoCoords = coordsForDepartment(data.department);
+  // Ville ou departement change et pas de lat/lng explicite fourni : replace
+  // le point sur la nouvelle commune (ou a defaut le chef-lieu du departement).
+  if ((data.city !== undefined || data.department !== undefined) && patch.lat === undefined && patch.lng === undefined) {
+    const autoZone = coordsForCity(data.city);
+    const autoCoords = autoZone || coordsForDepartment(data.department);
     if (autoCoords) { patch.lat = autoCoords.lat; patch.lng = autoCoords.lng; }
+    if (autoZone && data.department === undefined) patch.department = autoZone.department;
   }
 
   const uploaded = [];

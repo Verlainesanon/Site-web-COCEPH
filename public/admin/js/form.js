@@ -70,6 +70,14 @@ function renderField(field, value) {
       return `<div class="field-group field-wide"><div class="lang-grid">${cells}</div>${help}</div>`;
     }
 
+    case 'datalist': {
+      const listId = id + '-list';
+      const opts = (field.options || []).map((o) => `<option value="${esc(o)}"></option>`).join('');
+      return `<div class="field ${field.wide ? 'field-wide' : ''}">${label}
+        <input type="text" id="${id}" list="${listId}" value="${esc(value ?? '')}" placeholder="${esc(field.placeholder || '')}" autocomplete="off" />
+        <datalist id="${listId}">${opts}</datalist>${help}</div>`;
+    }
+
     case 'number':
       return `<div class="field">${label}
         <input type="number" id="${id}" step="${field.step || 'any'}" value="${esc(value ?? '')}" placeholder="${esc(field.placeholder || '')}" />${help}</div>`;

@@ -32,13 +32,21 @@ const BLOCS = [
 ];
 
 async function migrer() {
-  initDB();
   const acteur = { id: null, username: 'migration', role: 'owner' };
   for (const bloc of BLOCS) {
     await store.upsertContent(bloc, acteur);
-    console.log(`Migre : ${bloc.key}`);
   }
-  console.log(`${BLOCS.length} bloc(s) migre(s).`);
+  return BLOCS.length;
 }
 
-migrer().catch((err) => { console.error(err); process.exit(1); });
+module.exports = { migrer, BLOCS };
+
+// Lance directement (node tools/migrate-content-zones.js) : initialise la
+// base et affiche la progression. Importe depuis server.js au demarrage :
+// seule la fonction migrer() est utilisee, la base est deja prete.
+if (require.main === module) {
+  initDB();
+  migrer()
+    .then((n) => console.log(`${n} bloc(s) migre(s).`))
+    .catch((err) => { console.error(err); process.exit(1); });
+}

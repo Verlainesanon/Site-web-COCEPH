@@ -136,6 +136,12 @@ initDB();
 
 // N'ecoute que lance directement : les tests importent l'app et gerent leur propre port.
 if (require.main === module) {
+  // Rejoue la migration des zones de contenu a chaque demarrage : sans effet
+  // si deja faite (upsertContent est idempotent), remet les zones en place
+  // sur une base neuve (nouveau deploiement Render, bascule vers Supabase).
+  const { migrer } = require('../tools/migrate-content-zones');
+  migrer().catch((err) => console.warn('Migration des zones de contenu ignoree :', err.message));
+
   app.listen(PORT, () => {
     console.log(`COCPEH server running at http://localhost:${PORT}`);
     console.log(`API available at http://localhost:${PORT}/api`);

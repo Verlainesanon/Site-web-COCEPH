@@ -64,30 +64,31 @@
   <div class="container">
     <div class="filters-bar">
       <div class="filter-group">
-        <label class="filter-label"><i class="ph ph-map-pin"></i> Région</label>
+        <label class="filter-label"><i class="ph ph-map-pin"></i> <span data-i18n="projects.filter.region">Région</span></label>
         <select class="filter-select" id="filter-region">
-          <option value="">Toutes les régions</option>
-          <option>Ouest</option><option>Nord</option><option>Artibonite</option>
-          <option>Sud</option><option>Nippes</option><option>Nord-Est</option><option>Grand-Anse</option>
+          <option value="" data-i18n="projects.filter.region_all">Toutes les régions</option>
+          <option value="Ouest">Ouest</option><option value="Nord">Nord</option><option value="Nord-Est">Nord-Est</option>
+          <option value="Nord-Ouest">Nord-Ouest</option><option value="Artibonite">Artibonite</option><option value="Centre">Centre</option>
+          <option value="Sud">Sud</option><option value="Sud-Est">Sud-Est</option><option value="Nippes">Nippes</option><option value="Grand-Anse">Grand-Anse</option>
         </select>
       </div>
       <div class="filter-group">
-        <label class="filter-label"><i class="ph ph-tag"></i> Thématique</label>
+        <label class="filter-label"><i class="ph ph-tag"></i> <span data-i18n="projects.filter.theme">Thématique</span></label>
         <select class="filter-select" id="filter-theme">
-          <option value="">Toutes les thématiques</option>
-          <option>Éducation</option><option>Eau &amp; Santé</option><option>Santé</option>
-          <option>Agriculture</option><option>Logement</option><option>Jeunesse</option><option>Économie</option>
+          <option value="" data-i18n="projects.filter.theme_all">Toutes les thématiques</option>
+          <option value="Éducation">Éducation</option><option value="Eau & Santé">Eau &amp; Santé</option><option value="Santé">Santé</option>
+          <option value="Agriculture">Agriculture</option><option value="Logement">Logement</option><option value="Jeunesse">Jeunesse</option><option value="Économie">Économie</option>
         </select>
       </div>
       <div class="filter-group">
-        <label class="filter-label"><i class="ph ph-check-circle"></i> Statut</label>
+        <label class="filter-label"><i class="ph ph-check-circle"></i> <span data-i18n="projects.filter.status">Statut</span></label>
         <select class="filter-select" id="filter-status">
-          <option value="">Tous les statuts</option>
-          <option value="active">Actif</option><option value="completed">Complété</option>
+          <option value="" data-i18n="projects.filter.status_all">Tous les statuts</option>
+          <option value="active" data-i18n="projects.legend.active">Actif</option><option value="completed" data-i18n="projects.legend.completed">Complété</option>
         </select>
       </div>
-      <button class="btn btn-teal btn-sm" id="apply-filters"><i class="ph ph-funnel"></i> Filtrer</button>
-      <button class="btn btn-outline btn-sm" id="reset-filters"><i class="ph ph-x"></i> Réinitialiser</button>
+      <button class="btn btn-teal btn-sm" id="apply-filters" data-i18n="projects.filter.apply"><i class="ph ph-funnel"></i> Filtrer</button>
+      <button class="btn btn-outline btn-sm" id="reset-filters" data-i18n="projects.filter.reset"><i class="ph ph-x"></i> Réinitialiser</button>
     </div>
   </div>
 </section>
@@ -105,8 +106,8 @@
       <div id="projects-map"></div>
       <div class="map-controls">
         <div class="map-legend">
-          <div class="legend-item"><span class="legend-dot active"></span> Actif</div>
-          <div class="legend-item"><span class="legend-dot completed"></span> Complété</div>
+          <div class="legend-item"><span class="legend-dot active"></span> <span data-i18n="projects.legend.active">Actif</span></div>
+          <div class="legend-item"><span class="legend-dot completed"></span> <span data-i18n="projects.legend.completed">Complété</span></div>
         </div>
       </div>
     </div>
@@ -125,7 +126,7 @@
     </div>
 
     <div class="text-center mt-xl" id="load-more-container" style="display:none">
-      <button class="btn btn-outline" id="load-more"><i class="ph ph-arrow-down"></i> Voir plus de projets</button>
+      <button class="btn btn-outline" id="load-more" data-i18n="projects.load_more"><i class="ph ph-arrow-down"></i> Voir plus de projets</button>
     </div>
   </div>
 </section>
@@ -164,7 +165,7 @@ function placerMarqueurs() {
       const color = p.status === 'active' ? '#00B4D8' : '#2EC4B6';
       const icon = L.divIcon({ className: '', html: `<div style="width:16px;height:16px;border-radius:50%;background:${color};border:3px solid white;box-shadow:0 2px 10px rgba(0,0,0,0.5);cursor:pointer"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] });
       L.marker([lat, lng], { icon }).addTo(map)
-        .bindPopup(`<strong>${p.title}</strong><br><em>${p.department||''}, ${p.city||''}</em>`)
+        .bindPopup(`<strong>${p.title}</strong><br><em>${p.department ? traduireValeur('departments', p.department) : ''}, ${p.city||''}</em>`)
         .on('click', () => openProjectModal(p.id));
   });
 }
@@ -173,7 +174,22 @@ function placerMarqueurs() {
 function initialiserCarte() {
   if (window.L) {
     map = L.map('projects-map', { center: [18.9712, -72.3288], zoom: 7, scrollWheelZoom: false });
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+
+    const fondPlan = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+    const fondSatellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics'
+    });
+    const fondRelief = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      attribution: 'Map data: &copy; OpenStreetMap contributors, SRTM | &copy; OpenTopoMap'
+    });
+    L.control.layers({
+      'Plan': fondPlan,
+      'Satellite': fondSatellite,
+      'Relief': fondRelief
+    }, {}, { position: 'topleft', collapsed: true }).addTo(map);
+
     // Contour des 10 departements d'Haiti (geoBoundaries, ODbL) : repere visuel discret,
     // en dessous des marqueurs de projets, non interactif.
     fetch('/data/haiti-departements.geojson')
@@ -193,26 +209,41 @@ window.initialiserCarte = initialiserCarte;
 const themeIcons = { 'Éducation': 'graduation-cap', 'Eau & Santé': 'drop', 'Santé': 'first-aid-kit', 'Agriculture': 'plant', 'Logement': 'house', 'Jeunesse': 'soccer-ball', 'Économie': 'currency-dollar' };
 const themeColors = { 'Éducation': '#0A2342', 'Eau & Santé': '#00B4D8', 'Santé': '#2EC4B6', 'Agriculture': '#C8963E', 'Logement': '#e0b060', 'Jeunesse': '#00B4D8', 'Économie': '#2EC4B6' };
 
+// Traduit une valeur canonique (departement, theme, statut) selon la langue active.
+function traduireValeur(dico, valeur, defaut) {
+  const lang = getCurrentLang();
+  const table = window.COCPEH_I18N && window.COCPEH_I18N[dico];
+  if (!table) return valeur || defaut;
+  return (table[lang] && table[lang][valeur]) || (table.fr && table.fr[valeur]) || valeur || defaut;
+}
+function texteUI(cle) {
+  const lang = getCurrentLang();
+  const ui = window.COCPEH_I18N && window.COCPEH_I18N.ui;
+  return (ui && ui[lang] && ui[lang][cle]) || (ui && ui.fr && ui.fr[cle]);
+}
+
 // Render project card
 function renderProjectCard(p) {
   const lang = getCurrentLang();
   // Provide defaults if DB fields are empty
   const title = (lang==='en' && p.title_en) ? p.title_en : (lang==='ht' && p.title_ht) ? p.title_ht : p.title;
   const desc = (lang==='en' && p.description_en) ? p.description_en : (lang==='ht' && p.description_ht) ? p.description_ht : p.description;
-  const region = p.department || 'Non Défini';
-  
+  const region = p.department ? traduireValeur('departments', p.department) : texteUI('undefined_region');
+  const statutLabel = traduireValeur('status', p.status);
+  const themeLabel = p.theme ? traduireValeur('themes', p.theme) : traduireValeur('themes', 'General');
+
   const color = themeColors[p.theme] || '#0A2342';
   const icon = themeIcons[p.theme] || 'star';
-  
+
   return `
     <div class="project-card card" data-id="${p.id}">
       <div class="project-card-header" style="background:linear-gradient(135deg,${color}cc,${color}99)">
         <i class="ph ph-${icon}"></i>
-        <div class="project-status-badge badge ${p.status==='active'?'badge-teal':'badge-success'}">${p.status==='active'?'Actif':'Complété'}</div>
+        <div class="project-status-badge badge ${p.status==='active'?'badge-teal':'badge-success'}">${statutLabel}</div>
       </div>
       <div class="project-card-body">
         <div class="flex-between mb-sm">
-          <span class="badge badge-primary">${p.theme || 'Général'}</span>
+          <span class="badge badge-primary">${themeLabel}</span>
         </div>
         <h3 class="project-title">${title}</h3>
         <div class="project-meta">
@@ -220,7 +251,7 @@ function renderProjectCard(p) {
         </div>
         <p class="project-desc">${desc.substring(0, 100)}...</p>
         <button class="btn btn-teal btn-sm w-full mt-md" onclick="openProjectModal(${p.id})">
-          <i class="ph ph-arrow-square-out"></i> Voir la fiche
+          <i class="ph ph-arrow-square-out"></i> ${texteUI('view_details')}
         </button>
       </div>
     </div>`;
@@ -230,49 +261,54 @@ function renderProjects(data) {
   const grid = document.getElementById('projects-grid');
   const count = document.getElementById('projects-count');
   grid.innerHTML = data.map(renderProjectCard).join('');
-  count.textContent = `${data.length} projet(s) trouvé(s)`;
+  count.textContent = texteUI('results_count')(data.length);
 }
 
+let modaleOuverteId = null;
 function openProjectModal(id) {
   const p = PROJECTS_DATA.find(x => x.id === id);
   if (!p) return;
+  modaleOuverteId = id;
   const lang = getCurrentLang();
   const title = (lang==='en' && p.title_en) ? p.title_en : (lang==='ht' && p.title_ht) ? p.title_ht : p.title;
   const desc = (lang==='en' && p.description_en) ? p.description_en : (lang==='ht' && p.description_ht) ? p.description_ht : p.description;
-  
+  const region = p.department ? traduireValeur('departments', p.department) : texteUI('undefined_region');
+  const statutLabel = traduireValeur('status', p.status);
+  const themeLabel = p.theme ? traduireValeur('themes', p.theme) : traduireValeur('themes', 'General');
+
   const color = themeColors[p.theme] || '#0A2342';
   const icon = themeIcons[p.theme] || 'star';
 
   // Build Media Gallery
   let mediaHtml = '';
   if (p.images && p.images.length > 0) {
-      mediaHtml = '<div style="display:flex;gap:10px;overflow-x:auto;margin:15px 0;">' + 
-          p.images.map(img => `<img src="${img}" style="height:120px;border-radius:8px;object-fit:cover;min-width:150px"/>`).join('') + 
+      mediaHtml = '<div style="display:flex;gap:10px;overflow-x:auto;margin:15px 0;">' +
+          p.images.map(img => `<img src="${img}" style="height:120px;border-radius:8px;object-fit:cover;min-width:150px"/>`).join('') +
       '</div>';
   }
 
   document.getElementById('modal-content').innerHTML = `
     <div class="project-modal-header" style="background:linear-gradient(135deg,${color},${color}88);padding:32px;border-radius:20px 20px 0 0;margin:-40px -40px 24px">
       <i class="ph ph-${icon}" style="font-size:3rem;color:white;opacity:0.7"></i>
-      <span class="badge ${p.status==='active'?'badge-teal':'badge-success'}" style="margin-top:8px;display:inline-block">${p.status==='active'?'Actif':'Complété'}</span>
+      <span class="badge ${p.status==='active'?'badge-teal':'badge-success'}" style="margin-top:8px;display:inline-block">${statutLabel}</span>
     </div>
     <h2 id="modal-title" style="margin-bottom:16px">${title}</h2>
     <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px">
-      <span class="badge badge-primary"><i class="ph ph-tag"></i> ${p.theme || 'Général'}</span>
-      <span class="badge badge-accent"><i class="ph ph-map-pin"></i> ${p.department||''} - ${p.city||''}</span>
+      <span class="badge badge-primary"><i class="ph ph-tag"></i> ${themeLabel}</span>
+      <span class="badge badge-accent"><i class="ph ph-map-pin"></i> ${region} - ${p.city||''}</span>
     </div>
     ${mediaHtml}
     <p>${desc}</p>
     <div style="margin-top:24px;padding-top:24px;border-top:1px solid var(--light-gray);display:flex;gap:12px">
-      <a href="/pages/donate.html" class="btn btn-primary"><i class="ph ph-heart"></i> Soutenir ce projet</a>
-      <button class="btn btn-outline" onclick="document.getElementById('project-modal').classList.remove('open')">Fermer</button>
+      <a href="/pages/donate.html" class="btn btn-primary"><i class="ph ph-heart"></i> ${texteUI('support_project')}</a>
+      <button class="btn btn-outline" onclick="document.getElementById('project-modal').classList.remove('open')">${texteUI('close')}</button>
     </div>`;
   document.getElementById('project-modal').classList.add('open');
 }
 
 window.openProjectModal = openProjectModal;
-document.getElementById('modal-close')?.addEventListener('click', () => document.getElementById('project-modal').classList.remove('open'));
-document.getElementById('project-modal')?.addEventListener('click', e => { if(e.target===e.currentTarget) e.currentTarget.classList.remove('open'); });
+document.getElementById('modal-close')?.addEventListener('click', () => { document.getElementById('project-modal').classList.remove('open'); modaleOuverteId = null; });
+document.getElementById('project-modal')?.addEventListener('click', e => { if(e.target===e.currentTarget) { e.currentTarget.classList.remove('open'); modaleOuverteId = null; } });
 
 // Load Data (la carte est initialisee separement, a la demande, voir lazy.js)
 document.addEventListener('DOMContentLoaded', async () => {
@@ -350,6 +386,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   const grid = document.getElementById('projects-grid');
   document.getElementById('view-grid')?.addEventListener('click', () => { grid.classList.remove('list-view'); document.getElementById('view-grid').classList.add('active'); document.getElementById('view-list').classList.remove('active'); });
   document.getElementById('view-list')?.addEventListener('click', () => { grid.classList.add('list-view'); document.getElementById('view-list').classList.add('active'); document.getElementById('view-grid').classList.remove('active'); });
+
+  // Les cartes et la modale sont generees en JS : le balayage data-i18n de
+  // setLang() ne les touche pas, il faut les re-rendre explicitement.
+  window.addEventListener('cocpeh:langchange', () => {
+    renderProjects(PROJECTS_DATA);
+    if (modaleOuverteId !== null && document.getElementById('project-modal')?.classList.contains('open')) {
+      openProjectModal(modaleOuverteId);
+    }
+  });
 });
 </script>
 <script type="module">

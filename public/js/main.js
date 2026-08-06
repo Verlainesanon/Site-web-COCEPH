@@ -182,6 +182,13 @@ const TRANSLATIONS = {
     'mission.label': 'Notre Mission', 'mission.title': "Changer des Vies, Transformer des Communautés",
     'newsletter.title': 'Recevez Nos Actualités',
     'donate_cta.title': "Votre Don Change une Vie Aujourd'hui",
+    'projects.hero.title': 'Nos Programmes &amp; Projets',
+    'projects.filter.region': 'Région', 'projects.filter.region_all': 'Toutes les régions',
+    'projects.filter.theme': 'Thématique', 'projects.filter.theme_all': 'Toutes les thématiques',
+    'projects.filter.status': 'Statut', 'projects.filter.status_all': 'Tous les statuts',
+    'projects.filter.apply': '<i class="ph ph-funnel"></i> Filtrer', 'projects.filter.reset': '<i class="ph ph-x"></i> Réinitialiser',
+    'projects.legend.active': 'Actif', 'projects.legend.completed': 'Complété',
+    'projects.load_more': '<i class="ph ph-arrow-down"></i> Voir plus de projets',
   },
   en: {
     'nav.home': 'Home', 'nav.about': 'About', 'nav.impact': 'Impact',
@@ -196,6 +203,13 @@ const TRANSLATIONS = {
     'mission.label': 'Our Mission', 'mission.title': 'Changing Lives, Transforming Communities',
     'newsletter.title': 'Get Our News',
     'donate_cta.title': 'Your Donation Changes a Life Today',
+    'projects.hero.title': 'Our Programs &amp; Projects',
+    'projects.filter.region': 'Region', 'projects.filter.region_all': 'All regions',
+    'projects.filter.theme': 'Theme', 'projects.filter.theme_all': 'All themes',
+    'projects.filter.status': 'Status', 'projects.filter.status_all': 'All statuses',
+    'projects.filter.apply': '<i class="ph ph-funnel"></i> Filter', 'projects.filter.reset': '<i class="ph ph-x"></i> Reset',
+    'projects.legend.active': 'Active', 'projects.legend.completed': 'Completed',
+    'projects.load_more': '<i class="ph ph-arrow-down"></i> Load more projects',
   },
   ht: {
     'nav.home': 'Akèy', 'nav.about': 'Sou Nou', 'nav.impact': 'Enpak',
@@ -210,6 +224,39 @@ const TRANSLATIONS = {
     'mission.label': 'Misyon Nou', 'mission.title': 'Chanje Lavi, Transfòme Kominote',
     'newsletter.title': 'Resevwa Nouvèl Nou',
     'donate_cta.title': 'Don Ou Chanje yon Lavi Jodi a',
+    'projects.hero.title': 'Pwogram &amp; Pwojè Nou Yo',
+    'projects.filter.region': 'Rejyon', 'projects.filter.region_all': 'Tout rejyon yo',
+    'projects.filter.theme': 'Tematik', 'projects.filter.theme_all': 'Tout tematik yo',
+    'projects.filter.status': 'Estati', 'projects.filter.status_all': 'Tout estati yo',
+    'projects.filter.apply': '<i class="ph ph-funnel"></i> Filtre', 'projects.filter.reset': '<i class="ph ph-x"></i> Reyinisyalize',
+    'projects.legend.active': 'Aktif', 'projects.legend.completed': 'Konplete',
+    'projects.load_more': '<i class="ph ph-arrow-down"></i> Wè plis pwojè',
+  }
+};
+
+// Dictionnaires partages pour le contenu genere dynamiquement en JS (cartes
+// projet, modales...) : les valeurs canoniques (departement, theme, statut)
+// restent en francais en base de donnees, seul l'affichage se traduit.
+window.COCPEH_I18N = {
+  departments: {
+    fr: { 'Ouest': 'Ouest', 'Nord': 'Nord', 'Nord-Est': 'Nord-Est', 'Nord-Ouest': 'Nord-Ouest', 'Artibonite': 'Artibonite', 'Centre': 'Centre', 'Sud': 'Sud', 'Sud-Est': 'Sud-Est', 'Nippes': 'Nippes', 'Grand-Anse': 'Grand-Anse' },
+    en: { 'Ouest': 'West', 'Nord': 'North', 'Nord-Est': 'Northeast', 'Nord-Ouest': 'Northwest', 'Artibonite': 'Artibonite', 'Centre': 'Center', 'Sud': 'South', 'Sud-Est': 'Southeast', 'Nippes': 'Nippes', 'Grand-Anse': "Grand'Anse" },
+    ht: { 'Ouest': 'Lwès', 'Nord': 'Nò', 'Nord-Est': 'Nòdès', 'Nord-Ouest': 'Nòdwès', 'Artibonite': 'Latibonit', 'Centre': 'Sant', 'Sud': 'Sid', 'Sud-Est': 'Sidès', 'Nippes': 'Nip', 'Grand-Anse': 'Grandans' }
+  },
+  themes: {
+    fr: { 'Éducation': 'Éducation', 'Eau & Santé': 'Eau & Santé', 'Santé': 'Santé', 'Agriculture': 'Agriculture', 'Logement': 'Logement', 'Jeunesse': 'Jeunesse', 'Économie': 'Économie', 'General': 'Général' },
+    en: { 'Éducation': 'Education', 'Eau & Santé': 'Water & Health', 'Santé': 'Health', 'Agriculture': 'Agriculture', 'Logement': 'Housing', 'Jeunesse': 'Youth', 'Économie': 'Economy', 'General': 'General' },
+    ht: { 'Éducation': 'Edikasyon', 'Eau & Santé': 'Dlo & Sante', 'Santé': 'Sante', 'Agriculture': 'Agrikilti', 'Logement': 'Lojman', 'Jeunesse': 'Jenès', 'Économie': 'Ekonomi', 'General': 'Jeneral' }
+  },
+  status: {
+    fr: { active: 'Actif', completed: 'Complété' },
+    en: { active: 'Active', completed: 'Completed' },
+    ht: { active: 'Aktif', completed: 'Konplete' }
+  },
+  ui: {
+    fr: { view_details: 'Voir la fiche', support_project: 'Soutenir ce projet', close: 'Fermer', undefined_region: 'Non Défini', results_count: (n) => `${n} projet(s) trouvé(s)` },
+    en: { view_details: 'View details', support_project: 'Support this project', close: 'Close', undefined_region: 'Undefined', results_count: (n) => `${n} project(s) found` },
+    ht: { view_details: 'Gade fich la', support_project: 'Sipòte pwojè sa a', close: 'Fèmen', undefined_region: 'San Rejyon', results_count: (n) => `${n} pwojè jwenn` }
   }
 };
 

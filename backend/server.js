@@ -48,8 +48,8 @@ app.use(helmet({
       // bloques par le navigateur, sans erreur visible dans l'interface.
       scriptSrcAttr: ["'unsafe-inline'"],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://unpkg.com'],
-      imgSrc: ["'self'", 'data:', 'blob:', 'https:', 'https://*.tile.openstreetmap.org'],
-      connectSrc: ["'self'", 'https://*.supabase.co', 'https://api.stripe.com', 'https://api-m.paypal.com', 'https://api-m.sandbox.paypal.com', 'https://nominatim.openstreetmap.org'],
+      imgSrc: ["'self'", 'data:', 'blob:', 'https:', 'https://*.tile.openstreetmap.org', 'https://server.arcgisonline.com', 'https://*.tile.opentopomap.org'],
+      connectSrc: ["'self'", 'https://*.supabase.co', 'https://api.stripe.com', 'https://api-m.paypal.com', 'https://api-m.sandbox.paypal.com', 'https://nominatim.openstreetmap.org', 'https://server.arcgisonline.com', 'https://*.tile.opentopomap.org'],
       fontSrc: ["'self'", 'https://unpkg.com', 'data:'],
       frameSrc: ["'self'", 'https://checkout.stripe.com', 'https://www.paypal.com', 'https://www.sandbox.paypal.com']
     }

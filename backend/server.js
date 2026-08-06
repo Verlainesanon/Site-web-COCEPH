@@ -42,6 +42,11 @@ app.use(helmet({
     directives: {
       defaultSrc: ["'self'"],
       scriptSrc: ["'self'", "'unsafe-inline'", 'https://unpkg.com', 'https://cdn.jsdelivr.net'],
+      // Helmet interdit les attributs onclick="..." par defaut (script-src-attr 'none'),
+      // separement de scriptSrc. Le site utilise des onclick inline partout (boutons de
+      // langue, fermeture de modales...) : sans cette ligne, ils sont tous silencieusement
+      // bloques par le navigateur, sans erreur visible dans l'interface.
+      scriptSrcAttr: ["'unsafe-inline'"],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://unpkg.com'],
       imgSrc: ["'self'", 'data:', 'blob:', 'https:', 'https://*.tile.openstreetmap.org'],
       connectSrc: ["'self'", 'https://*.supabase.co', 'https://api.stripe.com', 'https://api-m.paypal.com', 'https://api-m.sandbox.paypal.com', 'https://nominatim.openstreetmap.org'],

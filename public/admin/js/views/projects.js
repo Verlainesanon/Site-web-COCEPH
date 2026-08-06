@@ -19,10 +19,10 @@ export default createCrudView({
   fields: [
     { type: 'i18n', label: 'Titre', required: true, keys: { fr: 'title', en: 'title_en', ht: 'title_ht' } },
     { type: 'i18n-area', label: 'Description', rows: 5, required: true, keys: { fr: 'description', en: 'description_en', ht: 'description_ht' } },
-    { name: 'department', label: 'Departement', type: 'select', options: DEPARTMENTS },
+    { name: 'department', label: 'Departement (zone)', type: 'select', options: DEPARTMENTS, help: 'Le point se place automatiquement sur le chef-lieu du departement. Renseignez latitude/longitude seulement pour un emplacement plus precis.' },
     { name: 'city', label: 'Ville ou localite', type: 'text' },
-    { name: 'lat', label: 'Latitude', type: 'number', placeholder: '18.54' },
-    { name: 'lng', label: 'Longitude', type: 'number', placeholder: '-72.33' },
+    { name: 'lat', label: 'Latitude (optionnel)', type: 'number', placeholder: '18.54' },
+    { name: 'lng', label: 'Longitude (optionnel)', type: 'number', placeholder: '-72.33' },
     { name: 'budget', label: 'Budget', type: 'number' },
     { name: 'currency', label: 'Devise', type: 'select', options: ['HTG', 'USD', 'EUR'] },
     { name: 'beneficiaries', label: 'Beneficiaires', type: 'number' },

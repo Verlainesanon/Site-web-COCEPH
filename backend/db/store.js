@@ -74,6 +74,26 @@ function normalizeNews(row) {
   };
 }
 
+// Coordonnees reelles des chefs-lieux des 10 departements d'Haiti. Sert de
+// position par defaut quand un projet n'a pas de lat/lng precis : l'admin
+// choisit juste un departement (une "zone") et le point se place tout seul.
+const DEPARTMENT_COORDS = {
+  'Ouest': { lat: 18.5392, lng: -72.3364 },
+  'Nord': { lat: 19.7592, lng: -72.2014 },
+  'Nord-Est': { lat: 19.6667, lng: -71.8333 },
+  'Nord-Ouest': { lat: 19.9333, lng: -72.8333 },
+  'Artibonite': { lat: 19.4500, lng: -72.6833 },
+  'Centre': { lat: 19.1500, lng: -72.0167 },
+  'Sud': { lat: 18.2000, lng: -73.7500 },
+  'Sud-Est': { lat: 18.2333, lng: -72.5333 },
+  'Nippes': { lat: 18.4500, lng: -73.0833 },
+  'Grand-Anse': { lat: 18.6500, lng: -74.1167 }
+};
+
+function coordsForDepartment(department) {
+  return DEPARTMENT_COORDS[department] || null;
+}
+
 function normalizeProject(row, images = []) {
   if (!row) return null;
   return {
@@ -558,6 +578,8 @@ async function createProject(data, actor) {
   for (const image of data.images || []) uploadedImages.push(await uploadDataUrl(image, 'projects'));
   const primaryImage = uploadedImages[0] || await uploadDataUrl(data.image || data.image_url || '', 'projects');
   const publishedAt = data.published_at || data.date || now();
+  // Pas de lat/lng fourni : place le point sur le chef-lieu du departement choisi.
+  const autoCoords = (!data.lat && !data.lng) ? coordsForDepartment(data.department) : null;
   const payload = {
     title: data.title || '',
     title_en: data.title_en || '',
@@ -573,8 +595,8 @@ async function createProject(data, actor) {
     city: data.city || '',
     theme: data.theme || 'General',
     year: data.year ? Number.parseInt(data.year, 10) : new Date(publishedAt).getFullYear(),
-    lat: Number(data.lat || 0),
-    lng: Number(data.lng || 0),
+    lat: Number(data.lat || autoCoords?.lat || 0),
+    lng: Number(data.lng || autoCoords?.lng || 0),
     image_url: primaryImage,
     results: data.results || '',
     budget: data.budget ? Number(data.budget) : null,
@@ -1006,6 +1028,12 @@ async function updateProject(id, data, actor) {
   ['lat', 'lng', 'budget', 'year', 'beneficiaries'].forEach((field) => {
     if (data[field] !== undefined && data[field] !== null && data[field] !== '') patch[field] = Number(data[field]);
   });
+  // Departement change et pas de lat/lng explicite fourni : replace le point
+  // sur le chef-lieu du nouveau departement plutot que de laisser l'ancien.
+  if (data.department !== undefined && patch.lat === undefined && patch.lng === undefined) {
+    const autoCoords = coordsForDepartment(data.department);
+    if (autoCoords) { patch.lat = autoCoords.lat; patch.lng = autoCoords.lng; }
+  }
 
   const uploaded = [];
   for (const image of data.images || []) uploaded.push(await uploadDataUrl(image, 'projects'));

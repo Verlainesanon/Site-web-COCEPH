@@ -147,6 +147,12 @@ if (require.main === module) {
   const { migrer } = require('../tools/migrate-content-zones');
   migrer().catch((err) => console.warn('Migration des zones de contenu ignoree :', err.message));
 
+  // Seme 10 projets d'exemple (un par departement) sur une base neuve, pour
+  // que la carte affiche des marqueurs des le premier demarrage. Ne fait
+  // rien si des projets existent deja (voir tools/seed-projects.js).
+  const { semer } = require('../tools/seed-projects');
+  semer().catch((err) => console.warn('Semis des projets ignore :', err.message));
+
   app.listen(PORT, () => {
     console.log(`COCPEH server running at http://localhost:${PORT}`);
     console.log(`API available at http://localhost:${PORT}/api`);

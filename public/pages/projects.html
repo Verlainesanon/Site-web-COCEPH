@@ -174,6 +174,17 @@ function initialiserCarte() {
   if (window.L) {
     map = L.map('projects-map', { center: [18.9712, -72.3288], zoom: 7, scrollWheelZoom: false });
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+    // Contour des 10 departements d'Haiti (geoBoundaries, ODbL) : repere visuel discret,
+    // en dessous des marqueurs de projets, non interactif.
+    fetch('/data/haiti-departements.geojson')
+      .then((r) => r.json())
+      .then((geojson) => {
+        L.geoJSON(geojson, {
+          style: { color: '#0A2342', weight: 1.5, fillColor: '#0A2342', fillOpacity: 0.04, opacity: 0.5 },
+          interactive: false
+        }).addTo(map);
+      })
+      .catch((err) => console.warn('Contours des departements indisponibles :', err.message));
     placerMarqueurs();
   }
 }

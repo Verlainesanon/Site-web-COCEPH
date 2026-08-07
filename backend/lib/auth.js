@@ -125,7 +125,11 @@ async function authenticateToken(req, res, next) {
     req.user = sanitizeUser(user);
     return next();
   } catch (err) {
-    return res.status(403).json({ error: 'Invalid or expired token.' });
+    // 401 (non-authentifie), pas 403 (interdit) : le front ne se deconnecte
+    // et ne repropose l'ecran de connexion que sur 401. Un jeton expire
+    // renvoye en 403 laissait l'utilisateur coince avec un jeton mort en
+    // localStorage, sans jamais revoir le formulaire de connexion.
+    return res.status(401).json({ error: 'Invalid or expired token.' });
   }
 }
 

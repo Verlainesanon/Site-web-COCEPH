@@ -72,9 +72,9 @@ test('une route admin sans jeton renvoie 401', async () => {
   assert.strictEqual(res.status, 401);
 });
 
-test('un jeton invalide renvoie 403', async () => {
+test('un jeton invalide renvoie 401 (pas 403, pour que le front redemande une connexion)', async () => {
   const res = await call('/api/admin/stats', { token: 'jeton.bidon.invalide' });
-  assert.strictEqual(res.status, 403);
+  assert.strictEqual(res.status, 401);
 });
 
 test('un lecteur ne peut pas creer de contenu', async () => {

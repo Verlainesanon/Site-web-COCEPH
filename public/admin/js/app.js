@@ -22,6 +22,8 @@ import volunteers from './views/volunteers.js';
 import subscribers from './views/subscribers.js';
 import media from './views/media.js';
 import audit from './views/audit.js';
+import socialLinks from './views/social-links.js';
+import siteIdentity from './views/site-identity.js';
 
 // Groupes de navigation : ajouter une vue = une ligne ici.
 const NAV = [
@@ -60,6 +62,8 @@ const NAV = [
   {
     group: 'Administration',
     items: [
+      { view: siteIdentity, minRole: 'viewer' },
+      { view: socialLinks, minRole: 'viewer' },
       { view: finances, minRole: 'viewer' },
       { view: security, minRole: 'viewer' },
       { view: audit, minRole: 'owner' }

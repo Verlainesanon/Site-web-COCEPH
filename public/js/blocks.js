@@ -53,6 +53,11 @@ export function rendreBloc(bloc, langue) {
   return rendu ? rendu(bloc, langue) : '';
 }
 
+// Cache en memoire des blocs deja recuperes (cle = URL) : un changement de
+// langue ne fait que re-rendre le HTML avec les memes donnees au lieu de
+// refaire un aller-retour reseau, ce qui evite le flash de contenu vide.
+const cacheZones = new Map();
+
 export async function hydraterZones() {
   const zones = document.querySelectorAll('[data-cms-zone]');
   if (!zones.length) return;
@@ -62,9 +67,13 @@ export async function hydraterZones() {
 
   await Promise.all(Array.from(zones).map(async (conteneur) => {
     const zone = conteneur.dataset.cmsZone;
+    const url = `/api/content/zones/${encodeURIComponent(zone)}${apercu ? '?apercu=1' : ''}`;
     try {
-      const url = `/api/content/zones/${encodeURIComponent(zone)}${apercu ? '?apercu=1' : ''}`;
-      const blocs = await (await fetch(url)).json();
+      let blocs = cacheZones.get(url);
+      if (!blocs) {
+        blocs = await (await fetch(url)).json();
+        cacheZones.set(url, blocs);
+      }
       conteneur.innerHTML = blocs.map((b) => rendreBloc(b, langue)).join('');
     } catch (err) {
       console.warn(`Zone ${zone} indisponible :`, err.message);

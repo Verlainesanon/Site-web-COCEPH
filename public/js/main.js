@@ -8,14 +8,19 @@ const LANG_KEY = 'cocpeh_lang';
 // ---- Navbar Scroll Effect ----
 const navbar = document.getElementById('navbar');
 if (navbar) {
+  let scrollTicking = false;
   const handleScroll = () => {
-    if (window.scrollY > 60) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+    scrollTicking = false;
   };
-  window.addEventListener('scroll', handleScroll, { passive: true });
+  // Un seul passage par frame plutot qu'a chaque evenement scroll (qui peut
+  // en emettre des dizaines par frame) : evite le a-coups au defilement.
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      requestAnimationFrame(handleScroll);
+      scrollTicking = true;
+    }
+  }, { passive: true });
   handleScroll();
 }
 
@@ -189,6 +194,19 @@ const TRANSLATIONS = {
     'projects.filter.apply': '<i class="ph ph-funnel"></i> Filtrer', 'projects.filter.reset': '<i class="ph ph-x"></i> Réinitialiser',
     'projects.legend.active': 'Actif', 'projects.legend.completed': 'Complété',
     'projects.load_more': '<i class="ph ph-arrow-down"></i> Voir plus de projets',
+    'projects.hero.subtitle': 'Carte interactive de toutes nos interventions en Haïti. Filtrez par région, thématique ou statut.',
+    'mission.cta': 'Découvrir notre histoire',
+    'mission.p1': "COCPEH — <strong>Collectif des Citoyens Progressistes pour l'Épanouissement et le Développement d'Haïti (COCPEH). Enregistrée au MAST sous le numéro STC-38795.</strong> — est une organisation non gouvernementale dédiée au développement durable humain, social et économique d'Haïti.",
+    'mission.p2': "Depuis plus de 12 ans, nous travaillons main dans la main avec les communautés locales, les institutions internationales et le secteur privé pour créer des solutions durables aux défis complexes que traverse Haïti.",
+    'mission.pillar1': 'Éducation', 'mission.pillar1desc': 'Accès à une éducation de qualité pour tous',
+    'mission.pillar2': 'Santé', 'mission.pillar2desc': 'Soins accessibles à toutes les communautés',
+    'mission.pillar3': 'Développement Durable', 'mission.pillar3desc': 'Impact à long terme pour les générations futures',
+    'about.hero.title': 'Notre Histoire, Notre Mission',
+    'about.hero.subtitle': 'Depuis 2012, COCPEH construit des ponts entre les communautés haïtiennes et la solidarité internationale.',
+    'about.identity.label': 'Notre Identité', 'about.identity.title': 'Qui Sommes-Nous ?',
+    'about.mission.title': 'Notre Mission', 'about.vision.title': 'Notre Vision',
+    'about.val1.title': 'Transparence', 'about.val2.title': 'Partenariat',
+    'about.val3.title': 'Durabilité', 'about.val4.title': 'Excellence',
   },
   en: {
     'nav.home': 'Home', 'nav.about': 'About', 'nav.impact': 'Impact',
@@ -210,6 +228,19 @@ const TRANSLATIONS = {
     'projects.filter.apply': '<i class="ph ph-funnel"></i> Filter', 'projects.filter.reset': '<i class="ph ph-x"></i> Reset',
     'projects.legend.active': 'Active', 'projects.legend.completed': 'Completed',
     'projects.load_more': '<i class="ph ph-arrow-down"></i> Load more projects',
+    'projects.hero.subtitle': 'Interactive map of all our interventions in Haiti. Filter by region, theme or status.',
+    'mission.cta': 'Discover our story',
+    'mission.p1': "COCPEH — <strong>Collectif des Citoyens Progressistes pour l'Épanouissement et le Développement d'Haïti (COCPEH). Registered with MAST under number STC-38795.</strong> — is a non-governmental organization dedicated to Haiti's sustainable human, social and economic development.",
+    'mission.p2': "For over 12 years, we have worked hand in hand with local communities, international institutions, and the private sector to create lasting solutions to the complex challenges facing Haiti.",
+    'mission.pillar1': 'Education', 'mission.pillar1desc': 'Access to quality education for all',
+    'mission.pillar2': 'Health', 'mission.pillar2desc': 'Accessible care for all communities',
+    'mission.pillar3': 'Sustainable Development', 'mission.pillar3desc': 'Long-term impact for future generations',
+    'about.hero.title': 'Our Story, Our Mission',
+    'about.hero.subtitle': 'Since 2012, COCPEH has been building bridges between Haitian communities and international solidarity.',
+    'about.identity.label': 'Our Identity', 'about.identity.title': 'Who We Are',
+    'about.mission.title': 'Our Mission', 'about.vision.title': 'Our Vision',
+    'about.val1.title': 'Transparency', 'about.val2.title': 'Partnership',
+    'about.val3.title': 'Sustainability', 'about.val4.title': 'Excellence',
   },
   ht: {
     'nav.home': 'Akèy', 'nav.about': 'Sou Nou', 'nav.impact': 'Enpak',
@@ -231,6 +262,19 @@ const TRANSLATIONS = {
     'projects.filter.apply': '<i class="ph ph-funnel"></i> Filtre', 'projects.filter.reset': '<i class="ph ph-x"></i> Reyinisyalize',
     'projects.legend.active': 'Aktif', 'projects.legend.completed': 'Konplete',
     'projects.load_more': '<i class="ph ph-arrow-down"></i> Wè plis pwojè',
+    'projects.hero.subtitle': 'Kat entèraktif tout entèvansyon nou yo an Ayiti. Filtre pa rejyon, tematik oswa estati.',
+    'mission.cta': 'Dekouvri istwa nou',
+    'mission.p1': "COCPEH — <strong>Collectif des Citoyens Progressistes pour l'Épanouissement et le Développement d'Haïti (COCPEH). Anrejistre nan MAST anba nimewo STC-38795.</strong> — se yon òganizasyon non gouvènmantal ki dedye a devlopman dirab imen, sosyal ak ekonomik Ayiti.",
+    'mission.p2': "Depi plis pase 12 an, nou travay men nan men ak kominote lokal yo, enstitisyon entènasyonal yo ak sektè prive a pou kreye solisyon dirab pou defi konplèks Ayiti ap fè fas ak yo.",
+    'mission.pillar1': 'Edikasyon', 'mission.pillar1desc': 'Aksè a yon edikasyon kalite pou tout moun',
+    'mission.pillar2': 'Sante', 'mission.pillar2desc': 'Swen aksesib pou tout kominote yo',
+    'mission.pillar3': 'Devlopman Dirab', 'mission.pillar3desc': 'Enpak alontèm pou jenerasyon k ap vini yo',
+    'about.hero.title': 'Istwa Nou, Misyon Nou',
+    'about.hero.subtitle': 'Depi 2012, COCPEH ap bati pon ant kominote ayisyen yo ak solidarite entènasyonal.',
+    'about.identity.label': 'Idantite Nou', 'about.identity.title': 'Ki Moun Nou Ye ?',
+    'about.mission.title': 'Misyon Nou', 'about.vision.title': 'Vizyon Nou',
+    'about.val1.title': 'Transparans', 'about.val2.title': 'Patenarya',
+    'about.val3.title': 'Dirabilite', 'about.val4.title': 'Ekselans',
   }
 };
 
@@ -259,6 +303,37 @@ window.COCPEH_I18N = {
     ht: { view_details: 'Gade fich la', support_project: 'Sipòte pwojè sa a', close: 'Fèmen', undefined_region: 'San Rejyon', results_count: (n) => `${n} pwojè jwenn` }
   }
 };
+
+// ---- Identite du site (logo, coordonnees, reseaux sociaux) ----
+// Chargee depuis l'admin (table settings + reseaux sociaux) et appliquee
+// aux emplacements marques data-org-*/data-social-links, sans toucher au
+// contenu par defaut si rien n'a ete configure (le HTML sert de repli).
+async function hydraterIdentiteSite() {
+  try {
+    const [settings, social] = await Promise.all([
+      apiGet('/settings').catch(() => []),
+      apiGet('/social').catch(() => [])
+    ]);
+    const map = Object.fromEntries((settings || []).map((s) => [s.key, s.value]));
+
+    if (map.ORG_LOGO) document.querySelectorAll('[data-org-logo]').forEach((img) => { img.src = map.ORG_LOGO; });
+    if (map.ORG_NAME) document.querySelectorAll('[data-org-name]').forEach((el) => { el.textContent = map.ORG_NAME; });
+    if (map.ORG_TAGLINE) document.querySelectorAll('[data-org-tagline]').forEach((el) => { el.textContent = map.ORG_TAGLINE; });
+    if (map.ORG_ADDRESS) document.querySelectorAll('[data-org-address]').forEach((el) => { el.textContent = map.ORG_ADDRESS; });
+    if (map.ORG_EMAIL) document.querySelectorAll('[data-org-email]').forEach((el) => { el.textContent = map.ORG_EMAIL; });
+    if (map.ORG_PHONE) document.querySelectorAll('[data-org-phone]').forEach((el) => { el.textContent = map.ORG_PHONE; });
+
+    const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const reseaux = Array.isArray(social) ? social : [];
+    document.querySelectorAll('[data-social-links]').forEach((host) => {
+      if (!reseaux.length) return; // rien de configure : laisse le conteneur vide plutot que de casser la mise en page
+      host.innerHTML = reseaux.map((r) => `<a href="${esc(r.url)}" class="social-btn" target="_blank" rel="noopener" aria-label="${esc(r.name)}"><i class="ph ph-${esc(r.icon || 'globe')}"></i></a>`).join('');
+    });
+  } catch (err) {
+    console.warn('Identite du site indisponible :', err.message);
+  }
+}
+document.addEventListener('DOMContentLoaded', hydraterIdentiteSite);
 
 function getCurrentLang() {
   return localStorage.getItem(LANG_KEY) || 'fr';

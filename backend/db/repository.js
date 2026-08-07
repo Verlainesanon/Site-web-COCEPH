@@ -205,6 +205,14 @@ const ENTITY_SPECS = {
     columns: ['title', 'url', 'mime_type', 'size_bytes', 'alt_text', 'folder', 'uploaded_by'],
     orderBy: { column: 'created_at', dir: 'desc' },
     auditName: 'media'
+  },
+  social_links: {
+    table: 'social_links',
+    columns: ['name', 'url', 'icon', 'status', 'sort_order'],
+    defaults: { status: 'draft', sort_order: 0, icon: 'globe' },
+    orderBy: { column: 'sort_order', dir: 'asc' },
+    publicFilter: { column: 'status', value: 'published' },
+    auditName: 'social_link'
   }
 };
 

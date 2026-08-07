@@ -160,7 +160,14 @@ router.get('/settings', requireRole(['viewer']), asyncHandler(async (req, res) =
 }));
 
 router.post('/settings', requireRole(['treasurer']), asyncHandler(async (req, res) => {
-  await store.upsertSettings(req.body.settings || [], req.user);
+  // Un logo televerse arrive en data: URL (comme les autres champs image du
+  // formulaire) : on l'heberge avant de stocker juste son URL en base.
+  const settings = await Promise.all((req.body.settings || []).map(async (s) => (
+    typeof s.value === 'string' && s.value.startsWith('data:')
+      ? { ...s, value: await store.uploadDataUrl(s.value, 'site') }
+      : s
+  )));
+  await store.upsertSettings(settings, req.user);
   res.json({ success: true });
 }));
 
@@ -221,7 +228,8 @@ const ENTITY_ROUTES = {
   reports: { repo: 'reports', role: 'editor' },
   volunteers: { repo: 'volunteers', role: 'viewer', writeRole: 'editor' },
   subscribers: { repo: 'subscribers', role: 'viewer', writeRole: 'editor' },
-  media: { repo: 'media', role: 'viewer', writeRole: 'editor' }
+  media: { repo: 'media', role: 'viewer', writeRole: 'editor' },
+  'social-links': { repo: 'social_links', role: 'viewer', writeRole: 'editor' }
 };
 
 Object.entries(ENTITY_ROUTES).forEach(([path, config]) => {

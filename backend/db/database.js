@@ -272,6 +272,16 @@ function initDB() {
       created_at TEXT DEFAULT CURRENT_TIMESTAMP
     );
 
+    CREATE TABLE IF NOT EXISTS social_links (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      url TEXT NOT NULL,
+      icon TEXT DEFAULT 'globe',
+      status TEXT DEFAULT 'draft',
+      sort_order INTEGER DEFAULT 0,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
+
     CREATE TABLE IF NOT EXISTS media_assets (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       title TEXT,

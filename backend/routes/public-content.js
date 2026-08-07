@@ -10,7 +10,8 @@ const PUBLIC_ENTITIES = {
   testimonials: 'testimonials',
   partners: 'partners',
   impact: 'impact',
-  reports: 'reports'
+  reports: 'reports',
+  social: 'social_links'
 };
 
 Object.entries(PUBLIC_ENTITIES).forEach(([path, repoName]) => {

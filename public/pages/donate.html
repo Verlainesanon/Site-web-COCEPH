@@ -50,14 +50,14 @@
 <header class="page-header" style="background: linear-gradient(rgba(10,35,66,0.8), rgba(10,35,66,0.8)), url('/images/Espoir.jpg') center/cover no-repeat;">
   <div class="container page-header-content">
     <nav class="breadcrumb"><a href="/">Accueil</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">Faire un Don</span></nav>
-    <h1>Votre Don Change des Vies</h1>
+    <h1 data-i18n="donate.hero.title">Votre Don Change des Vies</h1>
     <div data-cms-zone="donate.intro">
     <p>Chaque euro est tracé et transformé en impact concret en Haïti.</p>
     </div>
     <div class="header-trust-badges">
-      <div class="trust-badge"><i class="ph ph-lock"></i> Paiement sécurisé SSL</div>
-      <div class="trust-badge"><i class="ph ph-certificate"></i> Suivi de don transparent</div>
-      <div class="trust-badge"><i class="ph ph-eye"></i> Transparence totale</div>
+      <div class="trust-badge"><i class="ph ph-lock"></i> <span data-i18n="donate.trust1">Paiement sécurisé SSL</span></div>
+      <div class="trust-badge"><i class="ph ph-certificate"></i> <span data-i18n="donate.trust2">Suivi de don transparent</span></div>
+      <div class="trust-badge"><i class="ph ph-eye"></i> <span data-i18n="donate.trust3">Transparence totale</span></div>
     </div>
   </div>
 </header>
@@ -68,8 +68,8 @@
       <div class="donate-form-wrapper">
         <div class="card donate-card">
           <div class="frequency-toggle" role="group">
-            <button class="freq-btn active" data-freq="once">Don Unique</button>
-            <button class="freq-btn" data-freq="monthly"><i class="ph ph-arrows-clockwise"></i> Don Mensuel</button>
+            <button class="freq-btn active" data-freq="once" data-i18n="donate.freq.once">Don Unique</button>
+            <button class="freq-btn" data-freq="monthly" data-i18n="donate.freq.monthly"><i class="ph ph-arrows-clockwise"></i> Don Mensuel</button>
           </div>
           <div class="amount-presets" id="amount-presets">
             <button class="preset-btn" data-amount="10"><span class="preset-amount">10€</span><span class="preset-label">Kit scolaire</span></button>
@@ -84,15 +84,15 @@
             <input type="number" id="custom-amount" class="form-control" min="1" placeholder="Ex: 75"/>
           </div>
           <form id="donate-form" novalidate style="margin-top:24px">
-            <h3 style="margin-bottom:16px;font-size:1rem">Vos coordonnées</h3>
+            <h3 style="margin-bottom:16px;font-size:1rem" data-i18n="donate.form.contact_title">Vos coordonnées</h3>
             <div class="form-grid">
-              <div class="form-group"><label class="form-label" for="donor-name">Prénom &amp; Nom</label><input type="text" id="donor-name" class="form-control" placeholder="Marie Dupont"/></div>
-              <div class="form-group"><label class="form-label" for="donor-email">Email *</label><input type="email" id="donor-email" class="form-control" placeholder="email@exemple.com" required/></div>
+              <div class="form-group"><label class="form-label" for="donor-name" data-i18n="donate.form.name">Prénom &amp; Nom</label><input type="text" id="donor-name" class="form-control" placeholder="Marie Dupont"/></div>
+              <div class="form-group"><label class="form-label" for="donor-email" data-i18n="donate.form.email">Email *</label><input type="email" id="donor-email" class="form-control" placeholder="email@exemple.com" required/></div>
             </div>
             <div class="form-group">
-              <label class="form-label">Méthode de paiement</label>
+              <label class="form-label" data-i18n="donate.form.payment_method">Méthode de paiement</label>
               <div class="payment-methods" role="group">
-                <label class="payment-method active"><input type="radio" name="payment" value="stripe" checked/><i class="ph ph-credit-card"></i><span>Carte bancaire (Stripe)</span></label>
+                <label class="payment-method active"><input type="radio" name="payment" value="stripe" checked/><i class="ph ph-credit-card"></i><span data-i18n="donate.form.stripe">Carte bancaire (Stripe)</span></label>
                 <label class="payment-method"><input type="radio" name="payment" value="paypal"/><i class="ph ph-paypal-logo"></i><span>PayPal</span></label>
               </div>
             </div>
@@ -103,14 +103,14 @@
             <button type="submit" class="btn btn-primary btn-lg w-full" id="donate-submit-btn">
               <i class="ph ph-heart-straight"></i> Donner <span id="btn-amount">25€</span> maintenant
             </button>
-            <p class="text-center text-sm mt-md" style="color:var(--mid-gray)"><i class="ph ph-lock-simple"></i> SSL 256-bit · Aucune donnée bancaire stockée</p>
+            <p class="text-center text-sm mt-md" style="color:var(--mid-gray)"><i class="ph ph-lock-simple"></i> <span data-i18n="donate.form.security_note">SSL 256-bit · Aucune donnée bancaire stockée</span></p>
           </form>
         </div>
       </div>
 
       <div class="donate-sidebar">
         <div class="card impact-examples-card">
-          <h3><i class="ph ph-lightning"></i> L'impact de votre don</h3>
+          <h3><i class="ph ph-lightning"></i> <span data-i18n="donate.sidebar.impact_title">L'impact de votre don</span></h3>
           <div class="impact-examples">
             <div class="impact-example" data-amount="10"><div class="impact-ex-amount">10€</div><div class="impact-ex-desc">= 1 kit scolaire complet</div></div>
             <div class="impact-example active" data-amount="25"><div class="impact-ex-amount">25€</div><div class="impact-ex-desc">= 1 consultation médicale</div></div>
@@ -120,21 +120,21 @@
           </div>
         </div>
         <div class="card transparency-card" id="transparent">
-          <h3><i class="ph ph-chart-pie-slice"></i> Où va votre argent ?</h3>
+          <h3><i class="ph ph-chart-pie-slice"></i> <span data-i18n="donate.sidebar.allocation_title">Où va votre argent ?</span></h3>
           <div class="fund-allocation">
-            <div class="fund-item"><div class="fund-bar-wrap"><div class="fund-label">Projets terrain</div><div class="fund-pct">80%</div></div><div class="progress-bar"><div class="progress-fill" style="width:80%;background:var(--gradient-teal)"></div></div></div>
-            <div class="fund-item"><div class="fund-bar-wrap"><div class="fund-label">Coordination</div><div class="fund-pct">12%</div></div><div class="progress-bar"><div class="progress-fill" style="width:12%;background:var(--gradient-accent)"></div></div></div>
-            <div class="fund-item"><div class="fund-bar-wrap"><div class="fund-label">Communication</div><div class="fund-pct">5%</div></div><div class="progress-bar"><div class="progress-fill" style="width:5%"></div></div></div>
-            <div class="fund-item"><div class="fund-bar-wrap"><div class="fund-label">Administration</div><div class="fund-pct">3%</div></div><div class="progress-bar"><div class="progress-fill" style="width:3%"></div></div></div>
+            <div class="fund-item"><div class="fund-bar-wrap"><div class="fund-label" data-i18n="donate.fund.field">Projets terrain</div><div class="fund-pct">80%</div></div><div class="progress-bar"><div class="progress-fill" style="width:80%;background:var(--gradient-teal)"></div></div></div>
+            <div class="fund-item"><div class="fund-bar-wrap"><div class="fund-label" data-i18n="donate.fund.coordination">Coordination</div><div class="fund-pct">12%</div></div><div class="progress-bar"><div class="progress-fill" style="width:12%;background:var(--gradient-accent)"></div></div></div>
+            <div class="fund-item"><div class="fund-bar-wrap"><div class="fund-label" data-i18n="donate.fund.communication">Communication</div><div class="fund-pct">5%</div></div><div class="progress-bar"><div class="progress-fill" style="width:5%"></div></div></div>
+            <div class="fund-item"><div class="fund-bar-wrap"><div class="fund-label" data-i18n="donate.fund.admin">Administration</div><div class="fund-pct">3%</div></div><div class="progress-bar"><div class="progress-fill" style="width:3%"></div></div></div>
           </div>
-          <a href="/pages/impact.html#reports" class="btn btn-outline btn-sm mt-lg w-full"><i class="ph ph-file-pdf"></i> Rapport financier</a>
+          <a href="/pages/impact.html#reports" class="btn btn-outline btn-sm mt-lg w-full" data-i18n="donate.fund.report"><i class="ph ph-file-pdf"></i> Rapport financier</a>
         </div>
         <div class="card security-card">
-          <h3><i class="ph ph-shield-check"></i> 100% Sécurisé</h3>
+          <h3><i class="ph ph-shield-check"></i> <span data-i18n="donate.security.title">100% Sécurisé</span></h3>
           <div class="security-items">
-            <div class="security-item"><i class="ph ph-lock-key" style="color:var(--success)"></i><span>Chiffrement SSL 256-bit</span></div>
-            <div class="security-item"><i class="ph ph-credit-card" style="color:var(--teal)"></i><span>Stripe certifié PCI DSS</span></div>
-            <div class="security-item"><i class="ph ph-receipt" style="color:var(--accent)"></i><span>Confirmation de paiement vérifiée</span></div>
+            <div class="security-item"><i class="ph ph-lock-key" style="color:var(--success)"></i><span data-i18n="donate.security.ssl">Chiffrement SSL 256-bit</span></div>
+            <div class="security-item"><i class="ph ph-credit-card" style="color:var(--teal)"></i><span data-i18n="donate.security.pci">Stripe certifié PCI DSS</span></div>
+            <div class="security-item"><i class="ph ph-receipt" style="color:var(--accent)"></i><span data-i18n="donate.security.confirm">Confirmation de paiement vérifiée</span></div>
           </div>
         </div>
       </div>
@@ -145,7 +145,7 @@
 <div class="modal-overlay" id="success-modal" role="dialog" aria-modal="true">
   <div class="modal text-center" style="position:relative">
     <div class="success-icon"><i class="ph ph-check-circle"></i></div>
-    <h2>Merci pour votre générosité !</h2>
+    <h2 data-i18n="donate.modal.title">Merci pour votre générosité !</h2>
     <p>Votre demande de don de <strong id="success-amount"></strong> a été enregistrée. Le paiement est confirmé uniquement après retour du prestataire.</p>
     <button class="btn btn-primary mt-xl" onclick="document.getElementById('success-modal').classList.remove('open')">Fermer</button>
   </div>

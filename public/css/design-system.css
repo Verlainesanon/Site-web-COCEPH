@@ -75,6 +75,11 @@
 /* ---- Reset & Base ---- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* Le reset ci-dessus (box-sizing: border-box global) deforme les controles
+   de Leaflet (boutons zoom +/-, calques) : sa feuille de style est ecrite
+   pour du content-box. On le restaure uniquement dans l'arbre de la carte. */
+.leaflet-container, .leaflet-container * { box-sizing: content-box; }
+
 html {
   scroll-behavior: smooth;
   font-size: 16px;

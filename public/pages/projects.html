@@ -173,7 +173,7 @@ function placerMarqueurs() {
 // Initialisation de la carte des projets (chargee a la demande, voir lazy.js).
 function initialiserCarte() {
   if (window.L) {
-    map = L.map('projects-map', { center: [18.9712, -72.3288], zoom: 7, scrollWheelZoom: false });
+    map = L.map('projects-map', { center: [18.9712, -72.3288], zoom: 7, scrollWheelZoom: true });
 
     const fondPlan = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap contributors'

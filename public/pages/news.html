@@ -50,7 +50,7 @@
 <header class="page-header" style="background: linear-gradient(rgba(10,35,66,0.8), rgba(10,35,66,0.8)), url('/images/divertisssemnt.jpg') center/cover no-repeat;">
   <div class="container page-header-content">
     <nav class="breadcrumb"><a href="/">Accueil</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">Actualites</span></nav>
-    <h1>Actualites &amp; Blog</h1>
+    <h1 data-i18n="news.hero.title">Actualites &amp; Blog</h1>
     <div data-cms-zone="news.intro">
     <p>Les dernieres nouvelles publiees depuis le CMS COCPEH.</p>
     </div>
@@ -73,7 +73,7 @@
     <div class="grid-3 mt-xl" id="articles-grid"></div>
 
     <div class="text-center mt-xl" id="load-more-news">
-      <button class="btn btn-outline" id="load-more-btn"><i class="ph ph-arrow-down"></i> Charger plus d'articles</button>
+      <button class="btn btn-outline" id="load-more-btn" data-i18n="news.load_more"><i class="ph ph-arrow-down"></i> Charger plus d'articles</button>
     </div>
   </div>
 </section>
@@ -83,14 +83,14 @@
     <div class="newsletter-inner" data-reveal>
       <div>
         <span class="section-label">Newsletter</span>
-        <h2 class="section-title">Restez informe de notre impact</h2>
+        <h2 class="section-title" data-i18n="news.newsletter.title">Restez informe de notre impact</h2>
         <p>Recevez les nouvelles publiees par l'equipe COCPEH.</p>
       </div>
       <form class="newsletter-form" id="newsletter-form" novalidate>
         <div class="newsletter-inputs">
           <input type="text" class="form-control" id="nl-name" placeholder="Votre prenom"/>
           <input type="email" class="form-control" id="nl-email" placeholder="Votre email *" required/>
-          <button type="submit" class="btn btn-primary"><i class="ph ph-paper-plane-tilt"></i> S'inscrire</button>
+          <button type="submit" class="btn btn-primary" data-i18n="news.newsletter.submit"><i class="ph ph-paper-plane-tilt"></i> S'inscrire</button>
         </div>
       </form>
     </div>

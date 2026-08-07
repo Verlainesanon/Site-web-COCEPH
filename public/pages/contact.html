@@ -50,7 +50,7 @@
 <header class="page-header" style="background: linear-gradient(rgba(10,35,66,0.8), rgba(10,35,66,0.8)), url('/images/Contact.jpg') center/cover no-repeat;">
   <div class="container page-header-content">
     <nav class="breadcrumb"><a href="/">Accueil</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">Contact</span></nav>
-    <h1>Prenons Contact</h1>
+    <h1 data-i18n="contact.hero.title">Prenons Contact</h1>
     <div data-cms-zone="contact.intro">
     <p>Notre équipe répond dans les 48h ouvrables. Nous sommes à votre écoute.</p>
     </div>
@@ -63,7 +63,7 @@
       <!-- Contact Form -->
       <div class="contact-form-wrapper">
         <div class="card" style="padding:40px">
-          <h2 style="margin-bottom:8px">Envoyez-nous un message</h2>
+          <h2 style="margin-bottom:8px" data-i18n="contact.form.title">Envoyez-nous un message</h2>
           <p style="color:var(--mid-gray);font-size:0.9rem;margin-bottom:32px">Réponse garantie sous 48h ouvrables.</p>
           <form id="contact-form" novalidate>
             <div class="form-grid">
@@ -84,7 +84,7 @@
               <input type="checkbox" id="c-consent" style="width:18px;height:18px;accent-color:var(--teal)"/>
               <label for="c-consent" style="font-size:0.85rem;color:var(--dark-gray)">J'accepte que mes données soient traitées pour répondre à ma demande. <a href="#" style="color:var(--teal)">Politique de confidentialité</a></label>
             </div>
-            <button type="submit" class="btn btn-primary btn-lg w-full" id="contact-submit"><i class="ph ph-paper-plane-tilt"></i> Envoyer le message</button>
+            <button type="submit" class="btn btn-primary btn-lg w-full" id="contact-submit" data-i18n="contact.form.submit"><i class="ph ph-paper-plane-tilt"></i> Envoyer le message</button>
           </form>
         </div>
       </div>
@@ -92,7 +92,7 @@
       <!-- Contact Info Sidebar -->
       <div class="contact-sidebar">
         <div class="card contact-info-card">
-          <h3><i class="ph ph-map-pin" style="color:var(--accent)"></i> Adresse</h3>
+          <h3><i class="ph ph-map-pin" style="color:var(--accent)"></i> <span data-i18n="contact.card.address">Adresse</span></h3>
           <p><span data-org-address>#50, Avenue Magloire Ambroise, Port-au-Prince, Haïti</span></p>
         </div>
         <div class="card contact-info-card">
@@ -104,11 +104,11 @@
           <p><a href="https://wa.me/50937534350" style="color:var(--success)">+509 3753-4350</a><br><a href="https://wa.me/50948219280" style="color:var(--success)">+509 4821-9280</a><br><a href="https://wa.me/50948872863" style="color:var(--success)">+509 4887-2863</a><br><span style="font-size:0.85rem;color:var(--mid-gray)">Lun-Ven 8h-17h (EST)</span></p>
         </div>
         <div class="card contact-info-card">
-          <h3><i class="ph ph-globe" style="color:var(--primary)"></i> Réseaux Sociaux</h3>
+          <h3><i class="ph ph-globe" style="color:var(--primary)"></i> <span data-i18n="contact.card.social">Réseaux Sociaux</span></h3>
           <div class="footer-social" data-social-links></div>
         </div>
         <div class="card contact-info-card" style="background:var(--primary);color:white">
-          <h3 style="color:white"><i class="ph ph-question"></i> Questions Fréquentes</h3>
+          <h3 style="color:white"><i class="ph ph-question"></i> <span data-i18n="contact.card.faq">Questions Fréquentes</span></h3>
           <div class="faq-mini">
             <div class="faq-item"><strong style="color:var(--accent)">Comment faire un don ?</strong><p style="color:rgba(255,255,255,0.75);font-size:0.85rem">Via notre <a href="/pages/donate.html" style="color:var(--teal)">page de don sécurisé</a> par carte ou PayPal.</p></div>
             <div class="faq-item"><strong style="color:var(--accent)">Puis-je visiter vos projets ?</strong><p style="color:rgba(255,255,255,0.75);font-size:0.85rem">Oui ! Contactez-nous pour organiser une visite terrain.</p></div>
@@ -119,7 +119,7 @@
 
     <!-- Map -->
     <div class="contact-map-wrapper mt-xl" data-reveal>
-      <h3 style="margin-bottom:16px"><i class="ph ph-map-trifold"></i> Nous Localiser</h3>
+      <h3 style="margin-bottom:16px"><i class="ph ph-map-trifold"></i> <span data-i18n="contact.map_title">Nous Localiser</span></h3>
       <div id="contact-map"></div>
     </div>
   </div>

@@ -1006,3 +1006,17 @@ body::after {
 .bloc-image-legende figcaption { font-size: 0.85rem; color: var(--mid-gray); margin-top: var(--space-xs); }
 .bloc-citation { margin: 0 0 var(--space-md) 0; padding-left: var(--space-md); border-left: 3px solid var(--accent); font-style: italic; }
 .bloc-citation cite { display: block; margin-top: var(--space-xs); font-style: normal; font-size: 0.85rem; color: var(--mid-gray); }
+
+/* --- Mode maintenance (active depuis l'administration) --- */
+body.en-maintenance > :not(.page-maintenance) { display: none !important; }
+.page-maintenance { min-height: 100vh; display: grid; place-items: center; padding: var(--space-xl) var(--space-md); background: var(--gradient-dark); }
+.page-maintenance-carte { position: relative; overflow: hidden; width: 100%; max-width: 520px; text-align: center; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); padding: var(--space-2xl) var(--space-xl) var(--space-xl); }
+.page-maintenance-carte::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 6px; background: linear-gradient(90deg, var(--teal) 50%, var(--accent) 50%); }
+.page-maintenance-logo { display: block; width: 88px; height: 88px; margin: 0 auto var(--space-md); object-fit: cover; border-radius: var(--radius-full); box-shadow: var(--shadow-sm); }
+.page-maintenance-nom { margin: 0 0 var(--space-sm); font-family: var(--font-title); font-weight: 700; letter-spacing: 0.12em; color: var(--primary-light); }
+.page-maintenance-titre { margin: 0 0 var(--space-md); font-family: var(--font-title); font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.15; color: var(--primary-dark); }
+.page-maintenance-message { margin: 0 0 var(--space-lg); font-size: 1.05rem; line-height: 1.6; color: var(--dark-gray); white-space: pre-line; }
+.page-maintenance-contact { margin: 0; padding-top: var(--space-md); border-top: 1px solid var(--light-gray); font-size: 0.9rem; color: var(--dark-gray); }
+.page-maintenance-contact a { color: var(--teal); font-weight: 600; }
+.bandeau-maintenance-admin { position: fixed; inset: auto 0 0 0; z-index: 10000; display: flex; justify-content: center; align-items: center; gap: var(--space-md); flex-wrap: wrap; padding: var(--space-sm) var(--space-md); background: var(--warning); color: var(--charcoal); font-size: 0.9rem; font-weight: 600; text-align: center; }
+.bandeau-maintenance-admin a { color: inherit; text-decoration: underline; }

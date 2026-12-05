@@ -1,6 +1,6 @@
 // Point d'entree de l'admin : authentification, navigation, chargement paresseux des vues.
 
-import { session, login, logout, can } from './api.js';
+import { API, session, login, logout, can } from './api.js';
 import { el, esc, toast, surveillerConnexion } from './ui.js';
 import { icon } from './icons.js';
 import { themeSuivant, appliquerTheme, appliquerDensite, appliquerBarre } from './theme.js';
@@ -24,6 +24,7 @@ import media from './views/media.js';
 import audit from './views/audit.js';
 import socialLinks from './views/social-links.js';
 import siteIdentity from './views/site-identity.js';
+import maintenance from './views/maintenance.js';
 
 // Groupes de navigation : ajouter une vue = une ligne ici.
 const NAV = [
@@ -66,7 +67,8 @@ const NAV = [
       { view: socialLinks, minRole: 'viewer' },
       { view: finances, minRole: 'viewer' },
       { view: security, minRole: 'viewer' },
-      { view: audit, minRole: 'owner' }
+      { view: audit, minRole: 'owner' },
+      { view: maintenance, minRole: 'owner' }
     ]
   }
 ];
@@ -150,6 +152,24 @@ function brancherApparence() {
   );
 }
 
+// Rappel permanent dans l'en-tete tant que le site est en maintenance,
+// pour ne pas oublier de le remettre en ligne.
+async function suivreMaintenance() {
+  const indicateur = document.getElementById('indicateur-maintenance');
+  if (!indicateur) return;
+  const afficher = (etat) => { indicateur.hidden = !(etat && etat.enabled); };
+  window.addEventListener('cocpeh:maintenance', (e) => afficher(e.detail));
+  if (can('owner')) indicateur.onclick = () => navigate('maintenance');
+  else indicateur.disabled = true;
+  try {
+    const racinePublique = API.slice(0, API.length - '/admin'.length);
+    const reponse = await fetch(racinePublique + '/settings/maintenance', { cache: 'no-store' });
+    if (reponse.ok) afficher(await reponse.json());
+  } catch (err) {
+    // API injoignable : le bandeau reseau le signale deja.
+  }
+}
+
 async function showApp() {
   await chargerSprite();
   document.getElementById('login-screen').style.display = 'none';
@@ -160,6 +180,7 @@ async function showApp() {
   brancherApparence();
   surveillerConnexion(document.getElementById('bandeau-reseau'));
   renderNav();
+  suivreMaintenance();
   const initial = location.hash.slice(1);
   navigate(views.has(initial) ? initial : 'dashboard');
 }

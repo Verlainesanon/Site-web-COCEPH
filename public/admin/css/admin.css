@@ -246,3 +246,12 @@ tbody tr:hover td { background: color-mix(in srgb, var(--text) 4%, transparent);
 .zone-bloc-type { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); flex: none; width: 90px; }
 .zone-bloc-apercu { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .zone-bloc-actions { display: flex; gap: var(--space-1); flex: none; }
+
+/* --- Mode maintenance --- */
+.indicateur-maintenance { display: inline-flex; align-items: center; gap: var(--space-1); background: var(--warn); color: var(--text-inverse); font-weight: 600; font-size: var(--text-xs); padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); }
+.indicateur-maintenance[hidden] { display: none; }
+.indicateur-maintenance:disabled { cursor: default; }
+.maintenance-etat { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-4); margin-bottom: var(--space-5); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.maintenance-etat p { margin: 0; color: var(--text-muted); }
+.maintenance-etat-actif { border-color: var(--warn); }
+.maintenance-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin: var(--space-4) 0 var(--space-2); }

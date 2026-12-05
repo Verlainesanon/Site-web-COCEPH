@@ -389,7 +389,10 @@ async function hydraterIdentiteSite() {
       apiGet('/settings').catch(() => []),
       apiGet('/social').catch(() => [])
     ]);
-    const map = Object.fromEntries((settings || []).map((s) => [s.key, s.value]));
+    // /api/settings renvoie un objet { CLE: valeur } ; on accepte aussi une liste { key, value }.
+    const map = Array.isArray(settings)
+      ? Object.fromEntries(settings.map((s) => [s.key, s.value]))
+      : (settings || {});
 
     if (map.ORG_LOGO) document.querySelectorAll('[data-org-logo]').forEach((img) => { img.src = map.ORG_LOGO; });
     if (map.ORG_NAME) document.querySelectorAll('[data-org-name]').forEach((el) => { el.textContent = map.ORG_NAME; });

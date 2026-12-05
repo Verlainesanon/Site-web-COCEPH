@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Projets COCPEH — Carte interactive de tous nos programmes actifs en Haïti. Filtrez par région, thématique et statut."/>
-  <title>Nos Projets — COCPEH ONG Internationale</title>
+  <meta name="description" content="Carte des projets de COCPEH en Haïti : éducation, santé, eau potable et développement économique. Filtrez par région, thématique ou statut."/>
+  <title>Projets en Haïti : éducation, santé, eau | COCPEH</title>
   <link rel="stylesheet" href="/css/design-system.css"/>
   <link rel="stylesheet" href="/css/pages.css"/>
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
@@ -12,13 +12,13 @@
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="COCPEH"/>
   <meta property="og:locale" content="fr_HT"/>
-  <meta property="og:title" content="Nos Projets — COCPEH ONG Internationale"/>
-  <meta property="og:description" content="Projets COCPEH — Carte interactive de tous nos programmes actifs en Haïti. Filtrez par région, thématique et statut."/>
+  <meta property="og:title" content="Projets en Haïti : éducation, santé, eau | COCPEH"/>
+  <meta property="og:description" content="Carte des projets de COCPEH en Haïti : éducation, santé, eau potable et développement économique. Filtrez par région, thématique ou statut."/>
   <meta property="og:url" content="https://cocpehaiti.org/pages/projects.html"/>
   <meta property="og:image" content="https://cocpehaiti.org/images/Projet%20ecole.jpg"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Nos Projets — COCPEH ONG Internationale"/>
-  <meta name="twitter:description" content="Projets COCPEH — Carte interactive de tous nos programmes actifs en Haïti. Filtrez par région, thématique et statut."/>
+  <meta name="twitter:title" content="Projets en Haïti : éducation, santé, eau | COCPEH"/>
+  <meta name="twitter:description" content="Carte des projets de COCPEH en Haïti : éducation, santé, eau potable et développement économique. Filtrez par région, thématique ou statut."/>
   <meta name="twitter:image" content="https://cocpehaiti.org/images/Projet%20ecole.jpg"/>
   <meta name="theme-color" content="#1B4D3E"/>
   <link rel="icon" href="/images/logo.jpg"/>
@@ -283,7 +283,7 @@ function openProjectModal(id) {
   let mediaHtml = '';
   if (p.images && p.images.length > 0) {
       mediaHtml = '<div style="display:flex;gap:10px;overflow-x:auto;margin:15px 0;">' +
-          p.images.map(img => `<img src="${img}" style="height:120px;border-radius:8px;object-fit:cover;min-width:150px"/>`).join('') +
+          p.images.map(img => `<img src="${img}" alt="${String(title).replace(/"/g, '&quot;')}" loading="lazy" style="height:120px;border-radius:8px;object-fit:cover;min-width:150px"/>`).join('') +
       '</div>';
   }
 

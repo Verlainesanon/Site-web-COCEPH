@@ -51,6 +51,17 @@
       ],
       "destination": "https://cocpehaiti.org/$1",
       "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "cocephaiti.vercel.app"
+        }
+      ],
+      "destination": "https://cocpehaiti.org/$1",
+      "permanent": true
     }
   ]
 }

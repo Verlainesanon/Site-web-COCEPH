@@ -310,3 +310,26 @@ alter table password_resets enable row level security;
 create index if not exists idx_media_created on media_assets (created_at desc);
 create index if not exists idx_backup_codes_user on mfa_backup_codes (user_id);
 create index if not exists idx_audit_created on audit_logs (created_at desc);
+
+-- ============================================================
+-- Ajouts : contenu par blocs (zones de page) et reseaux sociaux
+-- Alignement sur backend/db/database.js. Idempotent.
+-- ============================================================
+
+alter table content_blocks add column if not exists zone text not null default '';
+alter table content_blocks add column if not exists sort_order integer not null default 0;
+alter table content_blocks add column if not exists block_type text not null default 'texte';
+alter table content_blocks add column if not exists niveau text not null default '';
+create index if not exists idx_content_blocks_zone on content_blocks (zone, sort_order);
+
+create table if not exists social_links (
+  id bigserial primary key,
+  name text not null,
+  url text not null,
+  icon text default 'globe',
+  status text not null default 'draft',
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now()
+);
+
+alter table social_links enable row level security;

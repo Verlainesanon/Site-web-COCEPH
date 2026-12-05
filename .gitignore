@@ -18,3 +18,6 @@ backend/db/*.db-journal
 
 # Sorties d'outils
 .playwright-mcp/
+
+# Liaison locale Vercel
+.vercel

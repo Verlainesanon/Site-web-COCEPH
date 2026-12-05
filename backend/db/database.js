@@ -370,7 +370,7 @@ function initDB() {
   seedSetting('RATE_USD', '132.5');
   seedSetting('RATE_EUR', '144.2');
   seedSetting('SITE_NAME', 'COCPEH');
-  seedSetting('CONTACT_EMAIL', 'info@cocpeh.org');
+  seedSetting('CONTACT_EMAIL', 'cocpehorg@gmail.com');
   seedSetting('CONTACT_PHONE', '');
   seedSetting('ENABLE_STRIPE', process.env.STRIPE_SECRET_KEY ? 'true' : 'false');
   seedSetting('ENABLE_PAYPAL', process.env.PAYPAL_CLIENT_ID && process.env.PAYPAL_SECRET ? 'true' : 'false');

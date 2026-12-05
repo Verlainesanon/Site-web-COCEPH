@@ -4,12 +4,31 @@
 
 | Élément | Où | Détail |
 |---|---|---|
-| Site public | Vercel | fichiers statiques de `public/` |
-| API + admin | Render | `backend/`, Node 20+, point de santé `/api/health` |
+| Site public | Vercel | fichiers statiques de `public/`, servis par le CDN |
+| API + admin | Vercel (fonction) | `api/index.js` charge l'app Express de `backend/` |
 | Base de données | Supabase (Postgres) | source de vérité en production |
 | Fichiers | Supabase Storage | bucket public `site-media` |
+| Domaine | Dynadot | `cocpehaiti.org`, enregistrements DNS pointés vers Vercel |
 
-**Pourquoi Supabase et pas SQLite en production :** le disque de Render est éphémère. Une base SQLite y serait effacée à chaque redéploiement. SQLite reste le mode de développement local, où c'est un confort.
+**Pourquoi Supabase et pas SQLite en production :** le système de fichiers d'une fonction Vercel est éphémère. Une base SQLite (dans `/tmp`) y repart de zéro à chaque nouvelle instance. SQLite reste le mode de développement local, où c'est un confort.
+
+## Déployer sur Vercel
+
+Projet Vercel : `cocephaiti`. Le dossier est lié par `.vercel/project.json` (non versionné).
+
+```powershell
+vercel deploy --prod
+```
+
+- `vercel.json` envoie `/api/*` et `/sitemap.xml` vers la fonction `api/index.js` ; tout le reste est servi depuis `public/`.
+- `api/index.js` rejoue la migration des zones de contenu au démarrage de chaque instance (idempotente).
+- `.vercelignore` exclut `mingit/`, les archives et les bases locales de l'envoi.
+- Node est fixé en 22.x dans `package.json` (binaires précompilés de `better-sqlite3`).
+- Sur Windows, `vercel link` peut échouer (EPERM sur des liens symboliques) : créer le projet avec `vercel project add <nom>` puis écrire `.vercel/project.json` à la main.
+
+Variables de production sur Vercel : `NODE_ENV`, `JWT_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `PUBLIC_SITE_URL`, `ALLOWED_ORIGINS`, `ADMIN_ALLOWED_ORIGINS`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET`. Sans Supabase : `SQLITE_DB_PATH=/tmp/cocpeh.db` (données non conservées).
+
+DNS chez Dynadot pour `cocpehaiti.org` : deux enregistrements A sur `@` (`216.198.79.1`, `64.29.17.1`) et un CNAME `www` vers la cible indiquée par `vercel domains verify www.cocpehaiti.org`.
 
 ## Lancer en local
 

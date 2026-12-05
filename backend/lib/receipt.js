@@ -19,7 +19,7 @@ function receiptNumber(donation) {
 
 function renderReceipt(donation, settings = {}) {
   const orgName = settings.SITE_NAME || 'COCPEH';
-  const email = settings.CONTACT_EMAIL || 'info@cocpeh.org';
+  const email = settings.CONTACT_EMAIL || 'cocpehorg@gmail.com';
   const number = receiptNumber(donation);
   const date = new Date(donation.created_at || Date.now()).toLocaleDateString('fr-FR');
 

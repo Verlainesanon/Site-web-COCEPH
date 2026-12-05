@@ -255,7 +255,7 @@ alter table audit_logs enable row level security;
 
 insert into settings (key, value) values
   ('SITE_NAME', 'COCPEH'),
-  ('CONTACT_EMAIL', 'info@cocpeh.org'),
+  ('CONTACT_EMAIL', 'cocpehorg@gmail.com'),
   ('CONTACT_PHONE', ''),
   ('RATE_USD', '132.5'),
   ('RATE_EUR', '144.2'),

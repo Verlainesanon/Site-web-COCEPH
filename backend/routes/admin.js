@@ -15,6 +15,7 @@ const {
   generateBackupCodes,
   hashBackupCode
 } = require('../lib/auth');
+const { CLE_ETAT, CLE_MESSAGE, CLES_RESERVEES, MESSAGE_MAX, lireMaintenance } = require('../lib/maintenance');
 
 const router = express.Router();
 
@@ -160,6 +161,10 @@ router.get('/settings', requireRole(['viewer']), asyncHandler(async (req, res) =
 }));
 
 router.post('/settings', requireRole(['treasurer']), asyncHandler(async (req, res) => {
+  // Le mode maintenance est reserve au proprietaire : il passe par sa propre route.
+  if ((req.body.settings || []).some((s) => CLES_RESERVEES.includes(s && s.key))) {
+    return res.status(403).json({ error: 'Le mode maintenance se regle depuis /api/admin/maintenance.' });
+  }
   // Un logo televerse arrive en data: URL (comme les autres champs image du
   // formulaire) : on l'heberge avant de stocker juste son URL en base.
   const settings = await Promise.all((req.body.settings || []).map(async (s) => (
@@ -169,6 +174,29 @@ router.post('/settings', requireRole(['treasurer']), asyncHandler(async (req, re
   )));
   await store.upsertSettings(settings, req.user);
   res.json({ success: true });
+}));
+
+// ------------------------------------------------------------------ Maintenance
+
+router.get('/maintenance', requireRole(['owner']), asyncHandler(async (req, res) => {
+  res.json(lireMaintenance(await store.getSettings()));
+}));
+
+router.put('/maintenance', requireRole(['owner']), asyncHandler(async (req, res) => {
+  const { enabled, message = '' } = req.body || {};
+  if (typeof enabled !== 'boolean') {
+    return res.status(400).json({ error: 'Le champ enabled doit valoir true ou false.' });
+  }
+  if (typeof message !== 'string' || message.trim().length > MESSAGE_MAX) {
+    return res.status(400).json({ error: `Le message fait ${MESSAGE_MAX} caracteres au maximum.` });
+  }
+  const texte = message.trim();
+  await store.upsertSettings([
+    { key: CLE_ETAT, value: enabled ? 'on' : 'off' },
+    { key: CLE_MESSAGE, value: texte }
+  ], req.user);
+  await store.audit(req.user, enabled ? 'site.maintenance.on' : 'site.maintenance.off', 'settings', CLE_ETAT, { message: texte });
+  res.json(lireMaintenance(await store.getSettings()));
 }));
 
 router.get('/donations', requireRole(['treasurer']), asyncHandler(async (req, res) => {

@@ -173,3 +173,61 @@ test('le sitemap liste les pages publiques', async () => {
   assert.match(xml, /<urlset/);
   assert.match(xml, /pages\/donate\.html/);
 });
+
+// Un test plus haut retrograde le premier proprietaire : on prend celui
+// qui a encore le role owner.
+async function jetonProprietaire() {
+  const comptes = [['second', 'motdepasse-tres-long-3'], ['proprietaire', 'motdepasse-tres-long-1']];
+  for (const [username, password] of comptes) {
+    const res = await call('/api/admin/login', { method: 'POST', body: { username, password } });
+    if (res.data.role === 'owner') return res.data.token;
+  }
+  throw new Error('aucun compte proprietaire disponible');
+}
+
+test('le site est en ligne par defaut', async () => {
+  const res = await call('/api/settings/maintenance');
+  assert.strictEqual(res.status, 200);
+  assert.deepStrictEqual(res.data, { enabled: false, message: '' });
+});
+
+test('le proprietaire met le site en maintenance puis le remet en ligne', async () => {
+  const token = await jetonProprietaire();
+  const on = await call('/api/admin/maintenance', { method: 'PUT', token, body: { enabled: true, message: '  Retour a 18 h.  ' } });
+  assert.strictEqual(on.status, 200);
+  assert.deepStrictEqual(on.data, { enabled: true, message: 'Retour a 18 h.' });
+
+  const publique = await call('/api/settings/maintenance');
+  assert.deepStrictEqual(publique.data, { enabled: true, message: 'Retour a 18 h.' });
+
+  const off = await call('/api/admin/maintenance', { method: 'PUT', token, body: { enabled: false } });
+  assert.strictEqual(off.data.enabled, false);
+  assert.strictEqual((await call('/api/settings/maintenance')).data.enabled, false);
+
+  const journal = await call('/api/admin/audit', { token });
+  const actions = JSON.stringify(journal.data);
+  assert.match(actions, /site\.maintenance\.on/);
+  assert.match(actions, /site\.maintenance\.off/);
+});
+
+test('seul le proprietaire peut changer le mode maintenance', async () => {
+  const token = await jetonProprietaire();
+  await call('/api/admin/users', { method: 'POST', token, body: { username: 'tresorier', password: 'motdepasse-tres-long-4', role: 'treasurer' } });
+  const tresorier = (await call('/api/admin/login', { method: 'POST', body: { username: 'tresorier', password: 'motdepasse-tres-long-4' } })).data.token;
+
+  const direct = await call('/api/admin/maintenance', { method: 'PUT', token: tresorier, body: { enabled: true } });
+  assert.strictEqual(direct.status, 403);
+
+  const detour = await call('/api/admin/settings', { method: 'POST', token: tresorier, body: { settings: [{ key: 'MAINTENANCE_MODE', value: 'on' }] } });
+  assert.strictEqual(detour.status, 403);
+  assert.strictEqual((await call('/api/settings/maintenance')).data.enabled, false);
+});
+
+test('le mode maintenance refuse une valeur invalide ou un message trop long', async () => {
+  const token = await jetonProprietaire();
+  const pasBooleen = await call('/api/admin/maintenance', { method: 'PUT', token, body: { enabled: 'oui' } });
+  assert.strictEqual(pasBooleen.status, 400);
+  const tropLong = await call('/api/admin/maintenance', { method: 'PUT', token, body: { enabled: true, message: 'x'.repeat(501) } });
+  assert.strictEqual(tropLong.status, 400);
+  assert.strictEqual((await call('/api/settings/maintenance')).data.enabled, false);
+});

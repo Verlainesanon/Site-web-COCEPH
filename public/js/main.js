@@ -5,6 +5,84 @@
 const API_BASE = window.COCPEH_API_BASE || localStorage.getItem('cocpeh_api_base') || '/api';
 const LANG_KEY = 'cocpeh_lang';
 
+// ---- Mode maintenance ----
+// Active par le proprietaire depuis l'admin. Les pages restent servies par le
+// CDN : c'est donc le navigateur qui les cache derriere une page d'attente.
+// Un administrateur connecte (jeton en localStorage) voit toujours le site,
+// avec un bandeau de rappel.
+const TEXTES_MAINTENANCE = {
+  fr: {
+    titre: 'Site en maintenance',
+    message: 'Nous mettons le site à jour. Il revient très vite, merci de votre patience.',
+    contact: 'Une question ? Écrivez-nous :'
+  },
+  en: {
+    titre: 'Site under maintenance',
+    message: 'We are updating the site. It will be back very soon. Thank you for your patience.',
+    contact: 'Any questions? Write to us:'
+  },
+  ht: {
+    titre: 'Sit la an antretyen',
+    message: 'N ap mete sit la ajou. L ap tounen byento, mèsi paske w pran pasyans.',
+    contact: 'Ou gen yon kesyon? Ekri nou:'
+  }
+};
+
+function quandPagePrete(action) {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', action, { once: true });
+  else action();
+}
+
+function afficherPageMaintenance(messagePerso) {
+  const langue = localStorage.getItem(LANG_KEY) || 'fr';
+  const t = TEXTES_MAINTENANCE[langue] || TEXTES_MAINTENANCE.fr;
+  const logo = document.querySelector('[data-org-logo]');
+  const email = (document.querySelector('[data-org-email]')?.textContent || '').trim() || 'cocpehorg@gmail.com';
+
+  const page = document.createElement('main');
+  page.className = 'page-maintenance';
+  page.innerHTML = `
+    <div class="page-maintenance-carte">
+      <img class="page-maintenance-logo" alt="Logo COCPEH" />
+      <p class="page-maintenance-nom">COCPEH</p>
+      <h1 class="page-maintenance-titre"></h1>
+      <p class="page-maintenance-message"></p>
+      <p class="page-maintenance-contact"><span></span> <a></a></p>
+    </div>`;
+  page.querySelector('img').src = logo ? logo.src : '/images/logo.jpg';
+  page.querySelector('h1').textContent = t.titre;
+  page.querySelector('.page-maintenance-message').textContent = messagePerso || t.message;
+  page.querySelector('.page-maintenance-contact span').textContent = t.contact;
+  const lien = page.querySelector('.page-maintenance-contact a');
+  lien.href = 'mailto:' + email;
+  lien.textContent = email;
+
+  document.body.appendChild(page);
+  document.body.classList.add('en-maintenance');
+  document.title = `${t.titre} | COCPEH`;
+}
+
+function afficherBandeauMaintenanceAdmin() {
+  const bandeau = document.createElement('div');
+  bandeau.className = 'bandeau-maintenance-admin';
+  bandeau.setAttribute('role', 'status');
+  bandeau.innerHTML = 'Mode maintenance actif : les visiteurs voient la page de maintenance. <a href="/admin/#maintenance">Gérer</a>';
+  document.body.appendChild(bandeau);
+}
+
+(async function verifierMaintenance() {
+  try {
+    const reponse = await fetch(`${API_BASE}/settings/maintenance`, { cache: 'no-store' });
+    if (!reponse.ok) return;
+    const etat = await reponse.json();
+    if (!etat.enabled) return;
+    const estAdmin = Boolean(localStorage.getItem('cocpeh_token'));
+    quandPagePrete(() => (estAdmin ? afficherBandeauMaintenanceAdmin() : afficherPageMaintenance(etat.message)));
+  } catch (err) {
+    // API injoignable : on laisse le site s'afficher normalement.
+  }
+})();
+
 // ---- Navbar Scroll Effect ----
 const navbar = document.getElementById('navbar');
 if (navbar) {
